@@ -12,6 +12,25 @@ export type Table = {
   pickRow?: number;
 };
 
+export const meta = {
+  title: "Underpressured image compression benchmarks",
+  description:
+    "Compare image compression and resizing in Underpressured. Read the file sizes, quality scores, processing times, test conditions, and limits.",
+  socialTitle: "How Underpressured's image processing compares",
+  socialDescription:
+    "Compare JPEG and PNG compression, linear-light resizing, and batch processing results. Read how the tests work and where their results apply.",
+} as const;
+
+export const page = {
+  title: "Benchmarks",
+  navLabel: "Benchmark topics",
+  back: { text: "← Underpressured overview", href: "/" },
+  overview: { id: "overview", title: "Overview" },
+  setup: { id: "setup", title: "Test setup" },
+  method: { id: "method", title: "Method and limits" },
+  unpublished: "The benchmark scripts, source images, and full results are not public yet.",
+} as const;
+
 export const intro =
   "These tests compare the image-processing methods in Underpressured. The results include file sizes, quality scores, and processing times. Each comparison includes the test conditions and limits. The measurements describe this test set and machine. Results on your images and Mac may differ. [SSIMULACRA2] and [Butteraugli] score each output against its source file.";
 

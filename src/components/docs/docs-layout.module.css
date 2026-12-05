@@ -41,13 +41,6 @@
     clip-path: inset(50%);
   }
 
-  .section {
-    scroll-margin-block-start: calc(var(--site-header-full-height) + 1.5rem);
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-
   @media (width <= 60rem) {
     .layout {
       grid-template-columns: minmax(0, 1fr);

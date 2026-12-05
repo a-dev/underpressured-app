@@ -1,26 +1,28 @@
 ---
-import type { Section } from "./content";
-import styles from "./help-nav.module.css";
+import styles from "./docs-nav.module.css";
+
+export type NavItem = { id: string; title: string };
+export type NavLink = { text: string; href: string };
 
 type Props = {
   label: string;
-  sections: readonly Section[];
-  extraLink: { text: string; href: string };
+  items: readonly NavItem[];
+  extraLink: NavLink;
 };
 
-const { label, sections, extraLink } = Astro.props;
+const { label, items, extraLink } = Astro.props;
 ---
 
 <nav class={styles.root} aria-label={label}>
-  <ol class={styles.list} data-help-nav>
+  <ol class={styles.list} data-docs-nav>
     {
-      sections.map((section, index) => (
+      items.map((item, index) => (
         <li>
-          <a class={styles.link} href={`#${section.id}`}>
+          <a class={styles.link} href={`#${item.id}`}>
             <span class={styles.number} aria-hidden="true">
               {String(index + 1).padStart(2, "0")}
             </span>
-            {section.title}
+            {item.title}
           </a>
         </li>
       ))
@@ -31,7 +33,7 @@ const { label, sections, extraLink } = Astro.props;
 
 <script>
   // Marks the section the reader is in. Without JavaScript, the links still jump.
-  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-help-nav] a")];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-docs-nav] a")];
   const targets = links.flatMap((link) => {
     const target = document.getElementById(link.hash.slice(1));
     return target ? [{ link, target }] : [];

@@ -1,6 +1,12 @@
 @layer ui {
   .link {
-    font-weight: 600;
     color: var(--color-fg-primary);
+    text-decoration-color: var(--color-accent-primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .link:hover {
+    color: var(--color-fg-accent);
   }
 }

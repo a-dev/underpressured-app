@@ -1,10 +1,9 @@
 ---
 import Page from "../layouts/page.astro";
-import DisplayHeading from "../components/home/display-heading.astro";
-import HelpNav from "../components/help/help-nav.astro";
+import DocsLayout from "../components/docs/docs-layout.astro";
+import DocsSection from "../components/docs/docs-section.astro";
 import HelpBlocks from "../components/help/help-blocks.astro";
 import { intro, meta, sections } from "../components/help/content";
-import styles from "./help.module.css";
 ---
 
 <Page
@@ -13,22 +12,13 @@ import styles from "./help.module.css";
   socialTitle={meta.socialTitle}
   socialDescription={meta.socialDescription}
 >
-  <div class={styles.layout}>
-    <aside class={styles.sidebar}>
-      <HelpNav label={intro.navLabel} sections={sections} extraLink={intro.whatsNew} />
-    </aside>
-
-    <article class={styles.article}>
-      <h1 class={styles.title}>{intro.title}</h1>
-
-      {
-        sections.map((section) => (
-          <section class={styles.section} id={section.id} aria-labelledby={`${section.id}-title`}>
-            <DisplayHeading id={`${section.id}-title`}>{section.title}</DisplayHeading>
-            <HelpBlocks blocks={section.blocks} />
-          </section>
-        ))
-      }
-    </article>
-  </div>
+  <DocsLayout title={intro.title} navLabel={intro.navLabel} items={sections} extraLink={intro.whatsNew}>
+    {
+      sections.map((section) => (
+        <DocsSection id={section.id} title={section.title}>
+          <HelpBlocks blocks={section.blocks} />
+        </DocsSection>
+      ))
+    }
+  </DocsLayout>
 </Page>
