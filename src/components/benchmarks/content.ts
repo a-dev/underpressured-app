@@ -1,15 +1,10 @@
+import type { Table } from "../../shared/types/table";
+
 export type Bar = {
   label: string;
   value: number;
   display: string;
   pick?: boolean;
-};
-
-export type Table = {
-  caption: string;
-  columns: readonly string[];
-  rows: readonly (readonly string[])[];
-  pickRow?: number;
 };
 
 export const meta = {

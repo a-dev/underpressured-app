@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { caveats, intro, sections, setup, stats, tools, type Table } from "./content";
+import type { Table } from "../../shared/types/table";
+import { caveats, intro, sections, setup, stats, tools } from "./content";
 import { libraries, linkify } from "./links";
 
 const cells = (table: Table) => [table.caption, ...table.rows.flatMap((row) => row.slice(1))];

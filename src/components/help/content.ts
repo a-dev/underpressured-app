@@ -4,7 +4,7 @@
  * only <a>, <kbd>, <code>, and <em>.
  */
 
-import type { ScreenshotName } from "../home/screenshots";
+import type { ScreenshotName } from "../screenshots";
 
 export type Block =
   | { type: "p"; html: string }

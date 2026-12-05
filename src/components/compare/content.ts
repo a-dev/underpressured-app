@@ -1,4 +1,4 @@
-import type { Table } from "../benchmarks/content";
+import type { Table } from "../../shared/types/table";
 
 export const lastChecked = { iso: "2026-11-19", label: "19 November 2026" } as const;
 
