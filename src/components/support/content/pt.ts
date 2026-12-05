@@ -24,7 +24,7 @@ export const page = {
     {
       id: "support-samples",
       title: "Imagens de exemplo",
-      text: "Se uma imagem de exemplo ajudar a mostrar o problema, anexe-a a um e-mail em vez de usar o formulário. Mande só imagens que você tem permissão para compartilhar e tire delas qualquer informação privada antes.",
+      text: "Se uma imagem de exemplo ajudar a mostrar o problema, anexe num e-mail em vez de usar o formulário. Mande só imagens que você tem permissão para compartilhar e tire delas qualquer informação privada antes.",
     },
   ],
   form: {

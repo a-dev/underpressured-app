@@ -9,7 +9,7 @@ export const meta = {
 
 export const page = {
   title: "获取 Underpressured 的帮助",
-  lead: "应用没有按预期工作，或者你有让它变得更好的想法？请通过下面的表单联系我们，或发送邮件至",
+  lead: "应用没有按预期工作，或者你有改进应用的想法？请通过下面的表单联系我们，或发送邮件至",
   email: {
     text: siteConfig.supportEmail,
     href: siteConfig.supportMailto,

@@ -28,7 +28,7 @@ export const footer = {
 export const notFound = {
   title: "Underpressured, page introuvable",
   heading: "Cette page n’existe pas.",
-  text: "Le lien est peut-être périmé, ou l’adresse contient une erreur. Revenez à l’accueil pour découvrir Underpressured et ses mesures de performance.",
+  text: "Le lien est peut-être périmé, ou l’adresse contient une erreur. Revenez à l’accueil pour voir Underpressured et ses mesures.",
   navLabel: "Page introuvable",
   home: "Retour à Underpressured",
   support: "Contacter l’assistance",

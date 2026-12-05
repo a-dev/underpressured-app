@@ -31,12 +31,12 @@ export const page = {
 } as const;
 
 export const intro = [
-  "このページでは、Macで画像を小さくする10個のツールを比べています。ImageOptim、Clop、Zipic、Squooshなどです。それぞれ、得意なこと、注意点、価格をまとめました。Underpressuredは私が作っているアプリですが、ほかのアプリのほうが合う場面もはっきり書いています。",
+  "Macで画像を小さくする10個のツールを比べました。ImageOptim、Clop、Zipic、Squooshなど、それぞれの得意なこと、注意点、価格をまとめています。Underpressuredは私が作っているアプリですが、ほかのアプリのほうが合う場面も隠さず書きました。",
 ] as const;
 
 export const note = {
   disclosure:
-    "Underpressuredを作っているのは私です。掲載や除外のためにお金を受け取ったことはありません。ほかのアプリについての情報は、そのアプリの公式サイト（説明の末尾にリンクがあります）と私自身の使用経験にもとづいています。",
+    "Underpressuredを作っているのは私です。掲載や除外のためにお金を受け取ったことはありません。ほかのアプリについての情報は、各アプリの公式サイト（説明の末尾にリンクがあります）と私自身の使用経験にもとづいています。",
   checkedLabel: "最終確認日",
   checkedFollowUp:
     "価格は変わることがあるので、購入前に各サイトで確認してください。間違いを見つけたら[お知らせください](/support)。修正します。",
@@ -186,7 +186,7 @@ export const tools: readonly Tool[] = [
     url: "https://imageoptim.com/mac",
     icon: "/images/compare/imageoptim.png",
     summary:
-      "ImageOptimは、Mac向けの画像最適化アプリとしておそらく最も有名です。無料のオープンソース（GPL）で、長年使われてきました。画像をドロップすると、MozJPEG、pngquant、Zopfli、Pngcrush、SVGOなどの定番ツールでその場で再圧縮します。デフォルトはロスレスで、非可逆圧縮は設定で切り替えます。",
+      "Mac向けの画像最適化アプリとして、おそらく一番有名です。無料のオープンソース（GPL）で、長年使われてきました。画像をドロップすると、MozJPEG、pngquant、Zopfli、Pngcrush、SVGOなどの定番ツールでその場で再圧縮します。デフォルトはロスレスで、非可逆圧縮は設定で切り替えます。",
     good: [
       "JPEG、PNG、GIF、SVGのロスレス最適化。",
       "PNGの設定が豊富です。私の経験では、時間をかけて設定を試せば、PNGをほぼ限界まで小さくできます。",
@@ -195,7 +195,7 @@ export const tools: readonly Tool[] = [
       "macOS 11以降で動作し、IntelのMacにも対応しています。",
     ],
     mind: [
-      "ファイルの形式はそのままなので、サイズ変更や形式変換はできません。",
+      "形式を変えずに圧縮する仕組みなので、サイズ変更や形式変換はできません。",
       "オリジナルに上書きし、プリセットの保存もできません。",
     ],
   },
@@ -211,7 +211,7 @@ export const tools: readonly Tool[] = [
       "画質と解像度の設定、EXIFを残すか削除するかの選択、広色域のカラープロファイルに対応しています。",
       "MacとWindowsで使えます。",
     ],
-    mind: ["Appleの形式を変換するアプリなので、手元のJPEGやPNGを圧縮することはできません。"],
+    mind: ["Appleの形式を変換するアプリなので、手元のJPEGやPNGは圧縮できません。"],
   },
   {
     id: "clop",
@@ -253,8 +253,7 @@ export const tools: readonly Tool[] = [
     name: "Compresto",
     url: "https://compresto.app/",
     icon: "/images/compare/compresto.png",
-    summary:
-      "動画、画像、GIF、PDFを1つのアプリで圧縮できる有料のMacアプリです。Setappでも提供されています。",
+    summary: "動画、画像、GIF、PDFをまとめて圧縮できる有料のMacアプリです。Setappでも使えます。",
     good: [
       "1つのアプリで多くのファイル形式を扱えます。画像と同じくらい動画も圧縮するなら便利です。",
       "macOS 13以降で、監視フォルダと、Appleシリコンで高速化したローカル処理に対応しています。",
@@ -269,7 +268,7 @@ export const tools: readonly Tool[] = [
     name: "JPEGmini",
     url: "https://www.jpegmini.com/",
     icon: "/images/compare/jpegmini.png",
-    summary: "写真家に人気の、歴史ある商用の写真最適化アプリです。",
+    summary: "写真家に長年愛用されている商用の最適化アプリです。",
     good: [
       "写真の見た目を保つことを目指した、JPEGとHEICの最適化。",
       "上位プランでは、Lightroom、Photoshop、Capture One用のプラグインがあります。",
@@ -370,7 +369,7 @@ export const underpressured = {
 } as const;
 
 export const fit =
-  "Underpressuredは、できるだけ少ない判断でフォルダ内の画像を小さくするために作りました。写真やスクリーンショットを何度も処理し、毎回同じ結果がほしい人向けです。設定を一度プリセットとして保存したら、あとはフォルダをドロップするだけ。サイズ変更、形式変換、圧縮を1回で済ませ、コピーを書き出すときはフォルダ構成を保ち、ファイルを大きくすることはありません。無料のオープンソースで、何もアップロードしません。";
+  "Underpressuredは、できるだけ迷わずにフォルダ内の画像を軽くするために作りました。写真やスクリーンショットを何度も処理して、毎回同じ結果がほしい人向けです。設定を一度プリセットに保存すれば、あとはフォルダをドロップするだけ。サイズ変更、形式変換、圧縮を一度で済ませ、コピーを書き出すときはフォルダ構成をそのまま保ちます。元のファイルより大きくはしません。無料のオープンソースで、何もアップロードしません。";
 
 export const limits: readonly string[] = [
   "**MacがIntelチップ搭載、またはmacOS 26以前の場合。**Underpressuredは動きませんが、ImageOptim、Clop、Zipic、XnConvertなら動きます。",
@@ -385,7 +384,7 @@ export const faq: readonly Faq[] = [
   {
     question: "MacでImageOptimの代わりになる無料アプリは？",
     answer:
-      "macOS 27を搭載したAppleシリコンのMacなら、UnderpressuredがImageOptimと同じく無料のオープンソースで、サイズ変更、形式変換、プリセットの保存も備えています。古いMacやIntelのMacなら、今でもImageOptimが無料の選択肢として一番です。画像が1枚だけなら、どのブラウザでも使えるSquooshがあります。",
+      "macOS 27のAppleシリコンMacなら、UnderpressuredがImageOptimと同じく無料のオープンソースで、サイズ変更、形式変換、プリセットの保存も備えています。古いMacやIntelのMacなら、今でもImageOptimが無料の選択肢として一番です。画像が1枚だけなら、どのブラウザでも使えるSquooshがあります。",
   },
   {
     question: "UnderpressuredはImageOptimの代わりになりますか？",

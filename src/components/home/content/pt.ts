@@ -43,7 +43,7 @@ export const moves = {
   steps: [
     {
       title: "Escolha uma predefinição",
-      text: "JPEG equilibrado, Web, Pequena, Capturas de tela PNG ou uma sua. Troque entre elas com ⌘1, ⌘2 e assim por diante.",
+      text: "JPEG equilibrado, Web, Pequena, Capturas de tela PNG ou uma criada por você. Troque entre elas com ⌘1, ⌘2 em diante.",
       shot: {
         name: "02-preset-web",
         alt: "A barra de predefinições com Web selecionada, acima de uma área vazia para soltar arquivos.",
@@ -70,7 +70,7 @@ export const moves = {
 
 export const formats = {
   titleLines: ["Entra: quase tudo", "Sai: JPEG ou PNG"],
-  lead: "Solte qualquer um de sete formatos comuns e receba JPEG ou PNG, que qualquer navegador, app ou CMS abre. Arquivos JPEG e PNG também podem manter o formato.",
+  lead: "Solte qualquer um dos sete formatos mais comuns e saia com JPEG ou PNG, que abrem em qualquer navegador, app ou CMS. Arquivos JPEG e PNG também podem manter o formato original.",
   inputLabel: "Você solta",
   outputLabel: "Você recebe",
   inputs: [
@@ -94,7 +94,7 @@ export const formats = {
     {
       name: "PNG",
       codec: "quantizr · oxipng",
-      text: "Para capturas de tela e gráficos. O modo com perdas escolhe uma paleta menor sem cair abaixo do seu piso de qualidade. O modo sem perdas mantém cada pixel.",
+      text: "Para capturas de tela e gráficos. O modo com perdas escolhe uma paleta menor sem ficar abaixo da sua qualidade mínima. O modo sem perdas mantém cada pixel.",
       stat: "28%",
       statText: "a menos nas capturas de tela sem perdas, pixels intactos",
     },
@@ -121,7 +121,7 @@ export const bands = [
   {
     id: "destination",
     title: "Substituir, mandar para o Lixo ou manter os dois",
-    text: "Sobrescreva os originais, mande-os para o Lixo ou deixe-os como estão e salve cópias numa pasta de exportação. Pastas que você soltar mantêm a estrutura lá dentro.",
+    text: "Sobrescreva os originais, mande para o Lixo ou deixe como estão e salve cópias numa pasta de exportação. As pastas que você soltar mantêm a estrutura lá dentro.",
     bullets: [
       "O app salva cada arquivo primeiro numa cópia temporária e só troca pelo original quando a gravação dá certo. Se ela falhar, o original fica intacto.",
       "Datas, etiquetas do Finder e permissões são mantidas.",
@@ -135,10 +135,10 @@ export const bands = [
   {
     id: "results",
     title: "Veja o que você ganhou",
-    text: "A lista de arquivos mostra uma pré-visualização de cada imagem otimizada, o novo tamanho e a porcentagem economizada. Abra no Quick Look, abra o arquivo ou mostre-o no Finder.",
+    text: "A lista de arquivos mostra uma pré-visualização de cada imagem otimizada, o novo tamanho e a porcentagem economizada. Veja no Quick Look, abra o arquivo ou mostre no Finder.",
     bullets: [
       "Se um arquivo de saída foi movido ou apagado, a linha avisa.",
-      "Filtre os arquivos com falha ou pulados e leia o motivo em linguagem simples.",
+      "Filtre os arquivos com falha ou pulados e veja o motivo sem jargão.",
       "Receba uma notificação ou veja o ícone saltar no Dock quando um lote longo termina em segundo plano.",
     ],
     shot: {
@@ -156,7 +156,7 @@ export const privacy = {
   title: "Suas fotos não saem de casa",
   text: "Tudo roda no seu Mac. O Underpressured não envia imagens nem coleta dados pessoais, e não pede conta. O código-fonte está no GitHub, então você não precisa acreditar só na nossa palavra.",
   links: [
-    { text: "Política de Privacidade →", href: "/privacy" },
+    { text: "Política de privacidade →", href: "/privacy" },
     { text: "Código-fonte →", href: links.source },
   ],
 } as const;
@@ -189,7 +189,7 @@ export const faq = {
     {
       question: "App Store ou GitHub?",
       answer:
-        "É o mesmo app. A versão da App Store roda no sandbox e se atualiza pela App Store. A versão do GitHub se atualiza sozinha.",
+        "É o mesmo app. A versão da App Store roda no sandbox e atualiza pela App Store. A versão do GitHub atualiza sozinha.",
     },
     {
       question: "Que Mac eu preciso ter?",

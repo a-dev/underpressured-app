@@ -45,11 +45,11 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        text: "Cada vez que você solta algo, nasce um lote. O lote guarda a predefinição e o destino que estavam selecionados quando você o adicionou. Então dá para soltar uma pasta com Web, trocar para Pequena e soltar a próxima pasta enquanto a primeira ainda está rodando.",
+        text: "Cada vez que você solta algo, nasce um lote. O lote guarda a predefinição e o destino selecionados naquela hora. Então dá para soltar uma pasta com Web, trocar para Pequena e soltar a próxima enquanto a primeira ainda está rodando.",
       },
       {
         type: "p",
-        text: 'Dentro de uma pasta solta, o app pula arquivos ocultos, links simbólicos e pacotes como os de apps. Também pula arquivos que não são imagens e os conta no resumo. Um arquivo oculto que você solta sozinho é processado. Se um arquivo já estiver aguardando ou em processamento, a segunda cópia é pulada com a mensagem "Já está na fila".',
+        text: 'Dentro de uma pasta que você soltou, o app pula arquivos ocultos, links simbólicos e pacotes como os de apps. Também pula arquivos que não são imagens e os conta no resumo. Um arquivo oculto que você solta sozinho é processado. Se um arquivo já estiver aguardando ou em processamento, a segunda cópia é pulada com a mensagem "Já está na fila".',
       },
       {
         type: "p",
@@ -180,7 +180,7 @@ export const sections: readonly Section[] = [
       { type: "h3", text: "Exportar cópias" },
       {
         type: "p",
-        text: "Os originais ficam como estão, e os resultados vão para uma pasta de exportação que você escolhe. Uma pasta solta mantém as subpastas dentro da pasta de exportação. Arquivos soltos avulsos vão para o nível de cima da pasta de exportação. O app não percorre a pasta de exportação, mesmo que ela esteja dentro de uma pasta que você soltou.",
+        text: "Os originais ficam como estão, e os resultados vão para uma pasta de exportação que você escolhe. Quando você solta uma pasta, as subpastas são mantidas dentro da pasta de exportação. Arquivos adicionados avulsos vão direto para a raiz da pasta de exportação. O app não percorre a pasta de exportação, mesmo que ela esteja dentro de uma pasta que você soltou.",
       },
       {
         type: "p",
@@ -216,7 +216,7 @@ export const sections: readonly Section[] = [
       {
         type: "shot",
         name: "12-grant-access",
-        alt: "Um painel de pastas com o texto “Para salvar as imagens convertidas ao lado dos originais, o Underpressured precisa de acesso a “Trip photos”.” Ele mostra três arquivos HEIC na pasta Trip photos e os botões Cancelar e Conceder acesso.",
+        alt: "Um painel de pastas com o texto \"Para salvar as imagens convertidas ao lado dos originais, o Underpressured precisa de acesso a 'Trip photos'.\" Ele mostra três arquivos HEIC na pasta Trip photos e os botões Cancelar e Conceder acesso.",
       },
     ],
   },
@@ -252,7 +252,7 @@ export const sections: readonly Section[] = [
       {
         type: "shot",
         name: "13-conversion-hint",
-        alt: "A lista de arquivos com o preset Web, que mantém o formato original. Três fotos HEIC aparecem como Pulada, cada uma com a dica de escolher JPEG ou PNG para converter.",
+        alt: "A lista de arquivos com a predefinição Web, que mantém o formato original. Três fotos HEIC aparecem como Pulada, cada uma com a dica de escolher JPEG ou PNG para converter.",
       },
       {
         type: "p",
@@ -267,7 +267,7 @@ export const sections: readonly Section[] = [
         type: "list",
         items: [
           "Os arquivos JPEG são salvos com o [jpegli], um codificador JPEG do Google. Ele grava JPEGs progressivos na qualidade da predefinição.",
-          'O PNG com perdas usa o quantizr para reduzir o número de cores. O app só fica com a versão reduzida se ela ficar acima de um piso de qualidade definido pela Qualidade. Se não ficar, o PNG mantém todas as cores e a linha mostra "todas as cores mantidas". Com Qualidade 98 ou mais, a saída PNG é sem perdas.',
+          'O PNG com perdas usa o quantizr para reduzir o número de cores. O app só fica com a versão reduzida se ela ficar acima da qualidade mínima definida pela Qualidade. Se não ficar, o PNG mantém todas as cores e a linha mostra "todas as cores mantidas". Com Qualidade 98 ou mais, a saída PNG é sem perdas.',
           "O PNG sem perdas usa o [oxipng], que deixa o arquivo menor sem mudar nenhum pixel.",
           "O redimensionamento usa o vImage da Apple com um filtro Lanczos em luz linear.",
         ],
@@ -283,7 +283,7 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        text: "As fotos ficam na orientação certa, mantendo ou não os metadados. Quando o app altera os pixels, ele os gira de acordo com a etiqueta de orientação da câmera.",
+        text: "As fotos ficam na orientação certa, mantendo ou não os metadados. Quando o app altera os pixels, ele gira a imagem de acordo com a orientação registrada pela câmera.",
       },
     ],
   },
@@ -357,7 +357,7 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        text: 'Cada arquivo que o app salva recebe uma marca de otimização com os ajustes usados. Se você soltar o mesmo arquivo de novo com os mesmos ajustes, o app o pula com a mensagem "Já está otimizada com estas configurações". Se o arquivo mudou desde então, ou se você usar outros ajustes, o app o processa de novo.',
+        text: 'Cada arquivo que o app salva recebe uma marca de otimização com os ajustes usados. Se você soltar o mesmo arquivo com os mesmos ajustes, o app pula o arquivo com a mensagem "Já está otimizada com estas configurações". Se o arquivo mudou desde então, ou se você trocar os ajustes, ele é processado de novo.',
       },
       { type: "h3", text: "Limpar" },
       {
@@ -392,12 +392,12 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        text: "Chega uma notificação por execução. Uma execução dura até tudo o que você adicionou ficar pronto, então várias soltas seguidas terminam numa única notificação. A versão do GitHub também tem uma seção Atualizações nesta aba.",
+        text: "Chega uma notificação por execução. Uma execução dura até tudo o que você adicionou ficar pronto, então soltar vários lotes em seguida gera uma única notificação. A versão do GitHub também tem uma seção Atualizações nesta aba.",
       },
       { type: "h3", text: "Suporte" },
       {
         type: "p",
-        text: "A aba Suporte tem links para este site, o e-mail de suporte, as issues no GitHub, as contribuições com traduções e a Política de Privacidade.",
+        text: "A aba Suporte tem links para este site, o e-mail de suporte, as issues no GitHub, as contribuições com traduções e a Política de privacidade.",
       },
       {
         type: "shot",
@@ -412,7 +412,7 @@ export const sections: readonly Section[] = [
     blocks: [
       {
         type: "p",
-        text: "O Underpressured processa todas as imagens no seu Mac. Ele não envia imagens, não pede conta e não coleta analytics. Os detalhes estão na [Política de Privacidade](/privacy).",
+        text: "O Underpressured processa todas as imagens no seu Mac. Ele não envia imagens, não pede conta e não coleta analytics. Os detalhes estão na [Política de privacidade](/privacy).",
       },
       { type: "h3", text: "Mac App Store ou GitHub" },
       {
@@ -421,7 +421,7 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        text: "Na primeira vez que você abre a versão da Mac App Store, ela assume as predefinições e os ajustes da versão do GitHub. Depois disso, a versão do GitHub começa com os ajustes padrão. Escolha a pasta de exportação mais uma vez na versão da Mac App Store para que ela possa gravar lá.",
+        text: "Na primeira vez que você abre a versão da Mac App Store, ela puxa as predefinições e os ajustes da versão do GitHub. Depois disso, a versão do GitHub volta aos ajustes padrão. Escolha a pasta de exportação mais uma vez na versão da Mac App Store para que ela possa gravar lá.",
       },
       { type: "h3", text: "Atualizações na versão do GitHub" },
       {
@@ -552,7 +552,7 @@ export const sections: readonly Section[] = [
             ],
             [
               "A saída foi salva, mas não foi possível remover o original",
-              "O arquivo convertido foi salvo, mas o original continua lá. Apague-o você mesmo.",
+              "O arquivo convertido foi salvo, mas o original continua lá. Apague o arquivo manualmente.",
             ],
             [
               "Não foi possível manter a qualidade JPEG sem perdas",
@@ -573,7 +573,7 @@ export const sections: readonly Section[] = [
       { type: "h3", text: "Alguns arquivos não apareceram" },
       {
         type: "p",
-        text: 'Arquivos que não são imagens, arquivos ocultos e links simbólicos dentro de uma pasta solta ficam de fora de propósito. O resumo conta os arquivos ignorados. Se o app não conseguiu abrir algo que você soltou, o rodapé mostra "Não foi possível ler alguns caminhos". Clique na mensagem para ver quais caminhos e por quê.',
+        text: 'Arquivos que não são imagens, arquivos ocultos e links simbólicos dentro de uma pasta que você soltou ficam de fora de propósito. O resumo conta os arquivos ignorados. Se o app não conseguiu abrir algo que você soltou, o rodapé mostra "Não foi possível ler alguns caminhos". Clique na mensagem para ver quais caminhos e por quê.',
       },
       { type: "h3", text: "Ainda com problemas" },
       {

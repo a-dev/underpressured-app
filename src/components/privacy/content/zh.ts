@@ -15,7 +15,7 @@ export const page = {
     label: "最后更新：2026 年 10 月 29 日",
   },
   intro:
-    "Underpressured 是一款压缩、缩放和转换图像的 Mac 应用。本政策适用于应用的两个版本：Mac App Store 版，以及从 GitHub 下载或通过 Homebrew 安装的版本。本政策也适用于你发给支持的消息。",
+    "Underpressured 是一款压缩、缩放和转换图像的 Mac 应用。本政策适用于应用的两个版本：Mac App Store 版，以及从 GitHub 下载或通过 Homebrew 安装的版本。本政策也适用于你发送的支持消息。",
 } as const;
 
 export const sections: readonly PrivacySection[] = [
@@ -54,14 +54,14 @@ export const sections: readonly PrivacySection[] = [
     title: "网络连接",
     paragraphs: [
       "**Mac App Store 版**：应用不建立任何网络连接。更新通过 Mac App Store 提供。",
-      `**GitHub 和 Homebrew 版**：应用只在检查更新时连接互联网，并且只在你开启自动检查或自己选择**检查更新…**时才会连接。检查更新时，应用会从 GitHub Pages（\`a-dev.github.io\`）下载一个文件。如果你安装更新，应用会从 GitHub Releases 下载更新。这些请求在标准请求头中包含应用名称、应用版本和 macOS 版本。应用不会发送关于你、你的 Mac 或你的文件的任何其他信息。和任何网络请求一样，GitHub 会收到你的 IP 地址。请参阅 [GitHub 隐私声明](${referenceLinks["GitHub Privacy Statement"]})。`,
+      `**GitHub 和 Homebrew 版**：应用只在检查更新时联网，且仅在你开启自动检查或手动选择**检查更新…**时连接。检查更新时，应用会从 GitHub Pages（\`a-dev.github.io\`）下载一个文件。如果你安装更新，应用会从 GitHub Releases 下载更新。这些请求在标准请求头中包含应用名称、应用版本和 macOS 版本。应用不会发送关于你、你的 Mac 或你的文件的任何其他信息。和任何网络请求一样，GitHub 会收到你的 IP 地址。请参阅 [GitHub 隐私声明](${referenceLinks["GitHub Privacy Statement"]})。`,
     ],
   },
   {
     id: "crash-reports",
     title: "崩溃报告",
     paragraphs: [
-      "应用没有自己的崩溃报告工具。如果你在 macOS 中开启了**与应用开发者共享**（系统设置 > 隐私与安全性 > 分析与改进），Apple 可能会与我们共享崩溃报告。Apple 会先移除可识别身份的信息。这项设置由你在 macOS 中控制。",
+      "应用没有自己的崩溃报告工具。如果你在 macOS 中开启了**与应用开发者共享**（系统设置 > 隐私与安全性 > 分析与改进），Apple 可能会与我们共享崩溃报告。Apple 会先移除可识别身份的信息。你可以在 macOS 中控制这项设置。",
     ],
   },
   {
@@ -80,7 +80,7 @@ export const sections: readonly PrivacySection[] = [
     id: "your-rights",
     title: "你的权利",
     paragraphs: [
-      `由于应用不收集个人数据，除了你发给支持的消息，我们不持有关于你的任何数据。根据你所在地区的法律（例如欧盟和英国的 GDPR，或加利福尼亚州的 CCPA），你可以要求查看或删除这些数据。请发送邮件至 [${siteConfig.supportEmail}](${siteConfig.supportMailto})。`,
+      `由于应用不收集个人数据，除了你发送的支持消息，我们不持有关于你的任何数据。根据你所在地区的法律（例如欧盟和英国的 GDPR，或加利福尼亚州的 CCPA），你可以要求查看或删除这些数据。请发送邮件至 [${siteConfig.supportEmail}](${siteConfig.supportMailto})。`,
     ],
   },
   {

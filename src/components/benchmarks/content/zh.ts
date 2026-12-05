@@ -4,7 +4,7 @@ import type { Section } from "./types";
 export const meta = {
   title: "Underpressured 图像压缩基准测试",
   description:
-    "比较 Underpressured 的图像压缩和缩放效果。查看文件大小、质量分数和处理时间，以及测试环境和测试的局限。",
+    "比较 Underpressured 的图像压缩和缩放效果。查看文件大小、质量分数和处理时间，以及测试环境和局限。",
   socialTitle: "Underpressured 的图像处理表现如何",
   socialDescription:
     "比较 JPEG 和 PNG 压缩、线性光缩放和批量处理的结果。了解测试方法，以及结果适用的范围。",
@@ -43,7 +43,7 @@ export const setup = [
   },
   {
     term: "图像",
-    text: "40 个来自 Wikimedia Commons 的开放许可文件，包括 20 张 1200 万到 5000 万像素的照片、10 张界面屏幕截图、5 个带透明度的 PNG，以及 5 个边界情况，例如 16 位灰度图。",
+    text: "40 个来自 Wikimedia Commons 的开放许可文件，包括 20 张 1200 万到 5000 万像素的照片、10 张界面屏幕截图、5 个带透明度的 PNG，以及 5 个边界用例，例如 16 位灰度图。",
   },
   {
     term: "SSIMULACRA2",
@@ -74,7 +74,7 @@ export const sections: readonly Section[] = [
     },
     table: {
       caption:
-        "20 张照片中每个文件的中位数。大小为 jpegli 大小除以 ImageIO 大小。成对的数值为 jpegli / ImageIO。",
+        "20 张照片中每个文件的中位数。“大小”列为 jpegli 与 ImageIO 文件大小的比值。成对数值为 jpegli / ImageIO。",
       columns: ["目标", "文件数", "大小", "质量", "Butteraugli"],
       rows: [
         ["70", "20", "0.862", "57.5 / 41", "3.17 / 3.85"],
@@ -92,12 +92,12 @@ export const sections: readonly Section[] = [
     id: "png-lossy",
     label: "PNG，有损",
     title: "quantizr 对比 pngquant",
-    lead: "两个量化器都在 10 张屏幕截图和 5 个带透明度的 PNG 上运行。每次运行使用 16、32、64、128 或 256 色的调色板，以及 0、0.5 或 1 的抖动级别。然后由 [oxipng] 优化每个输出。每个文件的结果取达到目标的最小输出。",
+    lead: "两个量化器都在 10 张屏幕截图和 5 个带透明度的 PNG 上运行。每次运行使用 16、32、64、128 或 256 色的调色板，以及 0、0.5 或 1 的抖动级别，再用 [oxipng] 优化每个输出。每个文件取达到目标分数的最小输出作为结果。",
     verdict:
       "在两者都达标的文件上，[quantizr] 在 80 分和 85 分时文件小 11% 到 13%。quantizr 的许可证也更宽松。",
     chart: {
       title: "quantizr 文件大小占 [pngquant] 的比例",
-      note: "两个量化器都达标的文件的中位数。pngquant 为 100%。",
+      note: "两个量化器均达标文件的中位数。pngquant 为 100%。",
       max: 110,
       bars: [
         { label: "80 分", value: 87.3, display: "87% · 11 个文件", pick: true },
@@ -122,8 +122,8 @@ export const sections: readonly Section[] = [
       ],
     },
     notes: [
-      "固定的调色板大小行不通。同样是 64 色，分数可能从 33 到 80 以上，取决于图像。",
-      "应用会从小到大尝试调色板，保留第一个达到 jpegli 在相同质量下分数的调色板。如果没有调色板达到该分数，或文件没有变小，图像就保留全彩。",
+      "固定的调色板大小行不通。同样是 64 色，分数在 33 到 80 以上不等，视图像而定。",
+      "应用会从小到大尝试调色板，保留第一个能达到同质量 jpegli 分数的调色板。如果没有调色板达到该分数，或文件没有变小，图像就保留全彩。",
       "使用“网页”预设的默认质量时，10 张屏幕截图中有 4 张保留全彩。文字和界面渐变需要超过 256 种颜色。",
       "pngquant 使用 GPL-3 许可证。它只用于比较，不是应用的一部分。",
     ],
@@ -169,7 +169,7 @@ export const sections: readonly Section[] = [
     id: "resize",
     label: "缩放",
     title: "在线性光中缩放",
-    lead: "测试比较了在 macOS 上缩小图像的四种方式：线性光中的 [vImage]、伽马空间中的 vImage、ImageIO 缩略图和 [Core Graphics]。目标尺寸为长边 2048 px 和 1280 px。参照是一个手写的、在线性光中工作的 Lanczos-4 滤波器。",
+    lead: "测试比较了在 macOS 上缩小图像的四种方式：线性光中的 [vImage]、伽马空间中的 vImage、ImageIO 缩略图和 [Core Graphics]。目标尺寸为长边 2048 px 和 1280 px。参照为手写的线性光 Lanczos-4 滤波器。",
     verdict: "线性光中的 vImage Lanczos 在每张图像上都得分最高。",
     chart: {
       title: "与参照相比的 SSIMULACRA2，照片缩放至 2048 px",
@@ -229,7 +229,7 @@ export const sections: readonly Section[] = [
     notes: [
       "相当于每秒约 22 张照片。峰值内存约为 0.8 GB。",
       "在基础款 M1 上，同一批照片估计需要 5.3 秒。如果内存带宽带来的拖慢超出预期，估计为 6.7 秒。两者都不到 30 秒目标的四分之一。",
-      "队列不是瓶颈。它在 89 毫秒内调度 10,000 个项目。",
+      "队列不是瓶颈。调度 10,000 个项目只需 89 毫秒。",
     ],
   },
 ];
@@ -248,6 +248,6 @@ export const tools = {
 
 export const caveats = [
   "大多数计时来自单次运行，而且这台机器同时还在跑其他基准测试。10% 以内的差异应视为噪声。各次运行的排名都没有变化。",
-  "这些分数衡量的是每个输出与源文件的接近程度，不衡量审美。我也亲眼检查了 PNG 结果。",
+  "这些分数衡量的是每个输出与源文件的接近程度，不衡量审美。我也用肉眼检查了 PNG 结果。",
   "所有输入都已在磁盘缓存中。测试没有涵盖 HEIC 或 RAW 解码。",
 ];

@@ -7,7 +7,7 @@ export const meta = {
     "Comparez la compression et le redimensionnement d’images dans Underpressured. Tailles de fichiers, scores de qualité et temps de traitement, avec le protocole de test et ses limites.",
   socialTitle: "Le traitement d’images d’Underpressured face aux alternatives",
   socialDescription:
-    "Comparez les résultats de compression JPEG et PNG, de redimensionnement en lumière linéaire et de traitement par lots. Découvrez comment les tests ont été menés et ce qu’ils permettent de conclure.",
+    "Comparez les résultats de compression JPEG et PNG, de redimensionnement en lumière linéaire et de traitement par lots, avec le protocole de test et ce que les chiffres montrent.",
 } as const;
 
 export const page = {
@@ -51,11 +51,11 @@ export const setup = [
   },
   {
     term: "Images",
-    text: "40 fichiers sous licence libre issus de Wikimedia Commons. Le jeu comprend 20 photos de 12 à 50 Mpx, 10 captures d’écran d’interface, 5 PNG avec transparence et 5 cas limites, comme du niveaux de gris 16 bits.",
+    text: "40 fichiers sous licence libre issus de Wikimedia Commons. Le jeu comprend 20 photos de 12 à 50 Mpx, 10 captures d’écran d’interface, 5 PNG avec transparence et 5 cas limites, comme un fichier en niveaux de gris 16 bits.",
   },
   {
     term: "SSIMULACRA2",
-    text: "Mesure à quel point le fichier de sortie ressemble à la source. Plus le score est élevé, mieux c’est, et 100 signifie identique. À partir de 90, aucune différence n’est visible à 100 %.",
+    text: "Mesure à quel point le fichier de sortie ressemble à la source. Plus le score est élevé, mieux c’est (100 signifie identique). À partir de 90, aucune différence n’est visible à 100 %.",
   },
   {
     term: "Butteraugli",

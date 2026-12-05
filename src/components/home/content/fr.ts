@@ -33,7 +33,7 @@ export const hero = {
   },
   shot: {
     name: "05-finished",
-    alt: "La fenêtre d’Underpressured après un lot : une liste de photos, chacune avec son aperçu, son ancienne et sa nouvelle taille, et le pourcentage gagné. Le pied de fenêtre indique 19 images et 32 Mo économisés.",
+    alt: "La fenêtre d’Underpressured après un lot : une liste de photos, chacune avec son aperçu, ses tailles avant/après et le pourcentage gagné. Le pied de fenêtre indique 19 images et 32 Mo économisés.",
   },
 } as const;
 
@@ -138,12 +138,12 @@ export const bands = [
     text: "La liste des fichiers affiche un aperçu de chaque image optimisée, sa nouvelle taille et le pourcentage gagné. Ouvrez-la dans Quick Look, dans une app ou affichez-la dans le Finder.",
     bullets: [
       "Si un fichier de sortie a été déplacé ou supprimé, sa ligne vous le signale.",
-      "Filtrez les fichiers en échec ou ignorés, et lisez pourquoi, en termes simples.",
+      "Filtrez les fichiers en échec ou ignorés pour voir la raison en clair.",
       "Recevez une notification, ou faites rebondir l’icône du Dock, quand un long lot se termine en arrière-plan.",
     ],
     shot: {
       name: "07-missing-output",
-      alt: "Les résultats d’un dossier de photos de voyage : chaque ligne montre un aperçu, la taille avant et après, et le pourcentage gagné.",
+      alt: "Les résultats d’un dossier de photos de voyage : chaque ligne montre un aperçu, la taille avant/après et le pourcentage gagné.",
     },
     extraShot: {
       name: "08-filter-failed",
@@ -169,7 +169,7 @@ export const whatsNew = {
     "Un rebond facultatif de l’icône du Dock à la fin d’un lot",
     "Des notifications même quand l’app est au premier plan, si vous le souhaitez",
     "Annuler interrompt tout de suite l’analyse d’un dossier",
-    "Les gros PNG avec perte restent dans les limites de mémoire",
+    "Les gros PNG avec perte tiennent dans la limite de mémoire",
   ],
   link: { text: "Historique complet des versions →", href: links.changelog },
 } as const;
@@ -198,7 +198,7 @@ export const faq = {
     {
       question: "En quoi est-ce différent d’ImageOptim ou de Clop ?",
       answer:
-        "La [page de comparaison](/compare) passe en revue le prix, les formats et la confidentialité, et dit quand une autre app est le meilleur choix.",
+        "La [page de comparaison](/compare) passe en revue le prix, les formats et la confidentialité, et précise quand une autre app convient mieux.",
     },
     {
       question: "C’est vraiment gratuit ?",

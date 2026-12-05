@@ -28,7 +28,7 @@ export const footer = {
 export const notFound = {
   title: "Underpressured、ページが見つかりません",
   heading: "このページは見つかりません。",
-  text: "リンクが古いか、アドレスが間違っている可能性があります。ホームに戻ると、Underpressuredの紹介とベンチマーク結果を読めます。",
+  text: "リンクが古いか、アドレスが間違っているかもしれません。ホームから、Underpressuredの紹介やベンチマーク結果を見られます。",
   navLabel: "ページが見つかりません",
   home: "Underpressuredのホームへ戻る",
   support: "サポートに連絡",

@@ -5,7 +5,7 @@ import type { PrivacySection } from "./types";
 export const meta = {
   title: "Politique de confidentialité d’Underpressured",
   description:
-    "Underpressured ne collecte aucune donnée personnelle. Vos images restent sur votre Mac. Découvrez comment l’app traite les fichiers, les mises à jour, les rapports de plantage et les e-mails d’assistance.",
+    "Underpressured ne collecte aucune donnée personnelle. Vos images restent sur votre Mac. Détails sur le traitement des fichiers, les mises à jour, les rapports de plantage et les e-mails d’assistance.",
 } as const;
 
 export const page = {
@@ -53,8 +53,8 @@ export const sections: readonly PrivacySection[] = [
     id: "network-connections",
     title: "Connexions réseau",
     paragraphs: [
-      "**Version Mac App Store :** l’app n’établit aucune connexion réseau. Les mises à jour passent par le Mac App Store.",
-      `**Version GitHub et Homebrew :** l’app ne se connecte à Internet que pour rechercher des mises à jour, et seulement si vous activez la recherche automatique ou choisissez vous-même **Rechercher des mises à jour…**. Une recherche télécharge un fichier depuis GitHub Pages (\`a-dev.github.io\`). Si vous installez une mise à jour, l’app la télécharge depuis GitHub Releases. Ces requêtes contiennent le nom et la version de l’app ainsi que la version de macOS, dans l’en-tête standard de la requête. L’app n’envoie aucune autre information sur vous, votre Mac ou vos fichiers. GitHub reçoit votre adresse IP, comme pour toute requête web. Voir la [déclaration de confidentialité de GitHub](${referenceLinks["GitHub Privacy Statement"]}).`,
+      "**Version Mac App Store :** l’app n’établit aucune connexion réseau. Les mises à jour passent par le Mac App Store.",
+      `**Version GitHub et Homebrew :** l’app ne se connecte à Internet que pour rechercher des mises à jour, et seulement si vous activez la recherche automatique ou choisissez vous-même **Rechercher des mises à jour…**. Une recherche télécharge un fichier depuis GitHub Pages (\`a-dev.github.io\`). Si vous installez une mise à jour, l’app la télécharge depuis GitHub Releases. Ces requêtes contiennent le nom et la version de l’app ainsi que la version de macOS, dans l’en-tête standard de la requête. L’app n’envoie aucune autre information sur vous, votre Mac ou vos fichiers. GitHub reçoit votre adresse IP, comme pour toute requête web. Voir la [déclaration de confidentialité de GitHub](${referenceLinks["GitHub Privacy Statement"]}).`,
     ],
   },
   {

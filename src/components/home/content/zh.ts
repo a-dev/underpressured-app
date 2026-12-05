@@ -18,7 +18,7 @@ export const meta = {
 
 export const hero = {
   titleLines: ["统统", "压缩"],
-  lead: "Underpressured 一次就能缩小 Mac 上整个文件夹的图像。它负责压缩、转换为 JPEG 或 PNG、调整尺寸，然后列出每个文件节省了多少空间。",
+  lead: "Underpressured 一次就能缩小 Mac 上整个文件夹的图像。它可以压缩、转换为 JPEG 或 PNG、调整尺寸，然后列出每个文件节省了多少空间。",
   promise: "无需账户，不上传文件，没有订阅。",
   appStoreAlt: "在 Mac App Store 下载",
   github: "从 GitHub 下载",
@@ -51,15 +51,15 @@ export const moves = {
       text: "把文件或整个文件夹拖到窗口里。应用会跳过隐藏文件和非图像文件。",
       shot: {
         name: "04-processing",
-        alt: "处理中的批次：19 张图像已完成 11 张，每个完成的行都显示节省的空间。",
+        alt: "处理中的批次：19 张图像已完成 11 张，已完成的每一行都显示节省的空间。",
       },
     },
     {
       title: "查看结果",
-      text: "每行显示预览、新的大小和节省的百分比。预设会保持选中，所以下次只需两步。",
+      text: "每行显示预览、新大小和节省的百分比。预设会保持选中，所以下次只需两步。",
       shot: {
         name: "05-finished",
-        alt: "完成的批量处理：每行都显示预览、新的大小和节省的百分比。",
+        alt: "完成的批量处理：每行都显示预览、新大小和节省的百分比。",
       },
     },
   ],
@@ -84,7 +84,7 @@ export const formats = {
     {
       name: "JPEG",
       codec: "jpegli",
-      text: "适合照片。按预设的质量写出渐进式 JPEG。无损模式会重写 JPEG，但不改动任何像素。",
+      text: "适合照片。按预设质量生成渐进式 JPEG。无损模式会重写 JPEG，但不改动任何像素。",
       stat: "−11%",
       statText: "视觉质量相同时，比 Apple ImageIO 小",
     },
@@ -132,10 +132,10 @@ export const bands = [
   {
     id: "results",
     title: "结果一目了然",
-    text: "文件列表显示每张优化后图像的预览、新的大小和节省的百分比。可以用 Quick Look 查看、直接打开，或在 Finder 中显示。",
+    text: "文件列表显示每张优化后图像的预览、新大小和节省的百分比。可以用 Quick Look 查看、直接打开，或在 Finder 中显示。",
     bullets: [
       "如果输出文件被移动或删除，对应的行会提示你。",
-      "可以只筛选失败或跳过的文件，并用直白的话说明原因。",
+      "可筛选失败或跳过的文件，原因写得直白易懂。",
       "耗时较长的批量处理在后台完成时，会发送通知或弹跳 Dock 图标。",
     ],
     shot: {

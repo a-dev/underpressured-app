@@ -3,13 +3,13 @@ import { siteConfig } from "../../../shared/config/site";
 import type { PrivacySection } from "./types";
 
 export const meta = {
-  title: "Política de Privacidade do Underpressured",
+  title: "Política de privacidade do Underpressured",
   description:
     "O Underpressured não coleta dados pessoais. As imagens ficam no seu Mac. Veja como o app lida com arquivos, atualizações, relatórios de falhas e e-mails de suporte.",
 } as const;
 
 export const page = {
-  title: "Política de Privacidade",
+  title: "Política de privacidade",
   updated: {
     iso: "2026-10-29",
     label: "Última atualização: 29 de outubro de 2026",
@@ -30,8 +30,8 @@ export const sections: readonly PrivacySection[] = [
     id: "your-images-and-files",
     title: "Suas imagens e arquivos",
     paragraphs: [
-      "Todo o processamento das imagens acontece no seu Mac. O app nunca envia imagens, nomes de arquivos, nomes de pastas nem metadados de imagens.",
-      "O app só abre os arquivos e pastas que você entrega a ele: arrastando-os para a janela ou para o ícone no Dock, escolhendo-os no painel Abrir ou usando Abrir com no Finder. Ele grava os resultados só ao lado desses arquivos ou numa pasta de exportação que você escolher.",
+      "Todo o processamento acontece no seu Mac. O app nunca envia imagens, nomes de arquivos, nomes de pastas nem metadados.",
+      "O app só abre os arquivos e pastas que você escolher: arrastando para a janela ou para o ícone no Dock, selecionando no painel Abrir ou usando Abrir com no Finder. Os resultados só são gravados ao lado desses arquivos ou na pasta de exportação que você definir.",
       "Se uma predefinição estiver com **Manter metadados** ativado, os arquivos de saída mantêm metadados como EXIF, localização GPS, IPTC e XMP. Desative a opção para remover esses metadados, incluindo a localização, dos arquivos que o app grava. Isso faz diferença quando você publica imagens.",
     ],
   },
@@ -54,7 +54,7 @@ export const sections: readonly PrivacySection[] = [
     title: "Conexões de rede",
     paragraphs: [
       "**Versão da Mac App Store:** o app não faz nenhuma conexão de rede. As atualizações chegam pela Mac App Store.",
-      `**Versão do GitHub e do Homebrew:** o app só se conecta à internet para buscar atualizações, e só se você ativar a busca automática ou escolher **Buscar atualizações…** por conta própria. A busca baixa um arquivo do GitHub Pages (\`a-dev.github.io\`). Se você instalar uma atualização, o app a baixa do GitHub Releases. Essas requisições levam o nome e a versão do app e a versão do macOS no cabeçalho padrão da requisição. O app não envia mais nenhuma informação sobre você, seu Mac ou seus arquivos. O GitHub recebe seu endereço IP em qualquer requisição web. Veja a [Declaração de Privacidade do GitHub](${referenceLinks["GitHub Privacy Statement"]}).`,
+      `**Versão do GitHub e do Homebrew:** o app só se conecta à internet para buscar atualizações, e só se você ativar a busca automática ou escolher **Buscar atualizações…** por conta própria. A busca baixa um arquivo do GitHub Pages (\`a-dev.github.io\`). Se você instalar uma atualização, o app baixa o arquivo do GitHub Releases. Essas requisições levam o nome e a versão do app e a versão do macOS no cabeçalho padrão. O app não envia mais nenhuma informação sobre você, seu Mac ou seus arquivos. O GitHub recebe seu endereço IP em qualquer requisição web. Veja a [Declaração de Privacidade do GitHub](${referenceLinks["GitHub Privacy Statement"]}).`,
     ],
   },
   {
@@ -68,7 +68,7 @@ export const sections: readonly PrivacySection[] = [
     id: "email-and-support",
     title: "E-mail e suporte",
     paragraphs: [
-      `Se você mandar um e-mail, usar o formulário de suporte ou abrir uma issue no GitHub, recebemos o que você enviar, como seu e-mail, nome e mensagem. Usamos isso só para responder e para melhorar o app. Não vendemos nem repassamos para ninguém. O formulário de suporte encaminha sua mensagem pelo [Web3Forms](${referenceLinks["Web3Forms Privacy"]}), que a entrega por e-mail. Você pode pedir a qualquer momento que apaguemos suas mensagens. As issues do GitHub são públicas e seguem os termos do GitHub.`,
+      `Se você mandar um e-mail, usar o formulário de suporte ou abrir uma issue no GitHub, recebemos o que você enviar, como seu e-mail, nome e mensagem. Usamos isso só para responder e para melhorar o app. Não vendemos nem repassamos para ninguém. O formulário de suporte encaminha sua mensagem pelo [Web3Forms](${referenceLinks["Web3Forms Privacy"]}), que entrega a mensagem por e-mail. Você pode pedir a qualquer momento que apaguemos suas mensagens. As issues do GitHub são públicas e seguem os termos do GitHub.`,
     ],
   },
   {

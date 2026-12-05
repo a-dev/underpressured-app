@@ -12,7 +12,7 @@ export const footer = {
   label: "تذييل الصفحة",
   links: [
     { href: "/help", label: "المساعدة", hint: "أدلة وإجابات" },
-    { href: "/compare", label: "المقارنة", hint: "كيف يقف أمام غيره" },
+    { href: "/compare", label: "المقارنة", hint: "مقارنة بالبدائل" },
     {
       href: "/benchmarks",
       label: "اختبارات الأداء",
@@ -28,7 +28,7 @@ export const footer = {
 export const notFound = {
   title: "Underpressured، الصفحة غير موجودة",
   heading: "هذه الصفحة غير موجودة.",
-  text: "ربما صار الرابط قديمًا، أو في العنوان خطأ. ارجع إلى الصفحة الرئيسية لتقرأ عن Underpressured واختبارات أدائه.",
+  text: "لعلّ الرابط قديم أو في العنوان خطأ. عد إلى الصفحة الرئيسية لتتعرف على Underpressured واختبارات أدائه.",
   navLabel: "الصفحة غير موجودة",
   home: "العودة إلى Underpressured",
   support: "تواصل مع الدعم",

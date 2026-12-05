@@ -27,7 +27,7 @@ export const intro =
 export const stats = [
   {
     value: "−11%",
-    label: "de tamanho nos arquivos JPEG em relação ao [ImageIO], com a mesma qualidade",
+    label: "no tamanho dos JPEGs em relação ao [ImageIO], com a mesma qualidade",
   },
   {
     value: "4,45 s",

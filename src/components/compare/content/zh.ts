@@ -167,7 +167,7 @@ export const tools: readonly Tool[] = [
     url: "https://imageoptim.com/mac",
     icon: "/images/compare/imageoptim.png",
     summary:
-      "ImageOptim 可能是 Mac 上最知名的图像优化工具。它免费开源（GPL），已经存在多年。把图像拖进去，它会用 MozJPEG、pngquant、Zopfli、Pngcrush、SVGO 等知名工具原地重新压缩。它默认无损压缩，有损压缩需要在设置里开启。",
+      "ImageOptim 可能是 Mac 上最知名的图像优化工具。它免费开源（GPL），已经推出多年。把图像拖进去，它会用 MozJPEG、pngquant、Zopfli、Pngcrush、SVGO 等知名工具原地重新压缩。它默认无损压缩，有损压缩需要在设置里开启。",
     good: [
       "无损优化 JPEG、PNG、GIF 和 SVG。",
       "PNG 设置很多。根据我的经验，如果你愿意花时间调试，PNG 文件几乎能压到最小。",
@@ -200,7 +200,7 @@ export const tools: readonly Tool[] = [
     url: "https://lowtechguys.com/clop/",
     icon: "/images/compare/clop.png",
     summary:
-      "一款在你拷贝和拖动文件时就压缩文件的 Mac 工具。拷贝一张图像，Clop 会直接在剪贴板里压缩它，粘贴出来的就是更小的文件。把文件拖到它的拖放区（可以在光标处唤出），就能压缩或转换。它也能处理视频和 PDF，所有操作都在本地运行。",
+      "一款在你拷贝或拖动文件时即时压缩的 Mac 工具。拷贝一张图像，Clop 会直接在剪贴板里压缩它，粘贴出来的就是更小的文件。把文件拖到它的拖放区（可以在光标处唤出），就能压缩或转换。它也能处理视频和 PDF，所有操作都在本地运行。",
     good: [
       "剪贴板压缩和拖放区都设计得很周到。",
       "监视文件夹，设置好就不用再管。",
@@ -211,7 +211,7 @@ export const tools: readonly Tool[] = [
     mind: [
       "根据它的价格表，免费版每次最多处理 5 个拖入的文件。批量模式和自动剪贴板优化都只在 Pro 版提供。",
       "应用本身闭源，但它使用的编码器是开源的。",
-      "它的好几个想法我都喜欢。不过对我来说，处理一个简单任务时，它的面板和选项要我花的心思太多了。这是个人口味问题，你可以试试免费版，自己判断。",
+      "它的好几个想法我都喜欢。不过对我来说，处理一个简单任务时，它的面板和选项要我花的心思太多了。这纯属个人偏好，你可以试试免费版，自己判断。",
     ],
   },
   {
@@ -234,7 +234,7 @@ export const tools: readonly Tool[] = [
     name: "Compresto",
     url: "https://compresto.app/",
     icon: "/images/compare/compresto.png",
-    summary: "一款付费 Mac 应用，在一个地方压缩视频、图像、GIF 和 PDF。Setapp 上也有。",
+    summary: "一款付费 Mac 应用，能同时压缩视频、图像、GIF 和 PDF。Setapp 上也有。",
     good: [
       "一个应用处理多种文件类型，如果你压缩视频和压缩图像一样频繁，会很方便。",
       "支持监视文件夹，在 macOS 13+ 上本地处理，并利用 Apple 芯片加速。",
@@ -249,7 +249,7 @@ export const tools: readonly Tool[] = [
     name: "JPEGmini",
     url: "https://www.jpegmini.com/",
     icon: "/images/compare/jpegmini.png",
-    summary: "一款历史悠久的商业照片优化工具，在摄影师中很受欢迎。",
+    summary: "一款推出多年的商业照片优化工具，很受摄影师欢迎。",
     good: [
       "优化 JPEG 和 HEIC，尽量让照片看起来不变。",
       "高级版提供 Lightroom、Photoshop 和 Capture One 插件。",
@@ -314,11 +314,11 @@ export const tools: readonly Tool[] = [
       "你也许根本不需要另装应用。从 macOS 12 Monterey 开始，Finder 提供“转换图像”快速操作。选中图像，右键点按，选择“快速操作”，再选择“转换图像”。然后选择 JPEG、PNG 或 HEIF，选择尺寸（小、中、大或实际大小），以及是否保留元数据。“预览”可以用质量滑块导出单张图像。",
     good: [
       "免费，macOS 12 及更高版本已经自带。",
-      "偶尔处理几个文件足够用，而且“预览”提供单张图像导出的时间要长得多。",
+      "偶尔处理几个文件足够用，而且“预览”支持单张图像导出还要早得多。",
     ],
     mind: [
       "可调选项很少：“转换图像”不能指定精确的像素尺寸，也没有质量设置。",
-      "每次运行之间不保存任何设置，而且 Apple 的标准编码器并没有为压出最小的文件而调校。",
+      "每次用完不会保存设置，而且 Apple 的标准编码器并非为了压出最小文件而调校。",
     ],
   },
 ];
@@ -344,12 +344,12 @@ export const underpressured = {
     "目前只能输出 JPEG 和 PNG。",
     "不支持 GIF、SVG、RAW、动画图像、视频或 PDF。",
     "没有监视文件夹、剪贴板自动化、命令行工具或快捷指令操作。",
-    "这是一款年轻的应用。如果你需要更多功能，请通过支持页面反馈，我会尽量加上。",
+    "这款应用还很新。如果你需要更多功能，请通过支持页面反馈，我会尽量加上。",
   ],
 } as const;
 
 export const fit =
-  "我开发 Underpressured，是为了用尽可能少的决定缩小一个文件夹的图像。它适合反复处理照片或屏幕截图、每次都想要相同结果的人。先把设置存成预设，之后拖入文件夹即可。它一次完成缩放、转换和压缩，导出副本时保留文件夹结构，也绝不会让文件变大。它免费开源，不上传任何内容。";
+  "我开发 Underpressured，是想让你尽量少做决定，就能缩小整个文件夹的图像。它适合反复处理照片或屏幕截图、每次都想要相同结果的人。先把设置存成预设，之后拖入文件夹即可。它一次完成缩放、转换和压缩，导出副本时保留文件夹结构，也绝不会让文件变大。它免费开源，不上传任何内容。";
 
 export const limits: readonly string[] = [
   "**你的 Mac 使用 Intel 芯片，或运行 macOS 26 及更早版本。** Underpressured 无法在上面运行，但 ImageOptim、Clop、Zipic 和 XnConvert 可以。",
@@ -374,7 +374,7 @@ export const faq: readonly Faq[] = [
   {
     question: "Underpressured 的压缩效果比其他应用更好吗？",
     answer:
-      "这取决于图像和设置。我的基准测试把 Underpressured 的编码器与 Apple 的编码器和 pngquant 做了比较。我还没有和其他应用做过同条件测试，所以不会这样宣称。[查看基准测试](/benchmarks)。",
+      "这取决于图像和设置。我的基准测试将 Underpressured 的编码器与 Apple 编码器及 pngquant 做了对比。我还没有和其他应用做过同条件测试，所以不会这样宣称。[查看基准测试](/benchmarks)。",
   },
   {
     question: "不安装任何软件，能在 Mac 上压缩图像吗？",
@@ -395,4 +395,4 @@ export const faq: readonly Faq[] = [
 export const outro =
   "如果还拿不定主意，可以用两款应用分别处理同一文件夹的副本，比较结果。Underpressured 会显示每个文件的大小变化。";
 
-export const tryDownload = `从 [Mac App Store](${siteConfig.urls.appStore}) 或 [GitHub releases](${siteConfig.urls.githubReleases}) 获取 Underpressured。如果它不适合你的工作，希望本页能帮你找到合适的应用。`;
+export const tryDownload = `从 [Mac App Store](${siteConfig.urls.appStore}) 或 [GitHub Releases](${siteConfig.urls.githubReleases}) 获取 Underpressured。如果它不适合你的工作，希望本页能帮你找到合适的应用。`;

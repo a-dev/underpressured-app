@@ -12,7 +12,7 @@ export const footer = {
   label: "Rodapé",
   links: [
     { href: "/help", label: "Ajuda", hint: "Guias e respostas" },
-    { href: "/compare", label: "Comparativo", hint: "Frente a outros apps" },
+    { href: "/compare", label: "Comparativo", hint: "Comparado a outros apps" },
     { href: "/benchmarks", label: "Benchmarks", hint: "Velocidade e tamanho" },
     {
       href: "/support",
@@ -28,7 +28,7 @@ export const footer = {
 export const notFound = {
   title: "Underpressured, página não encontrada",
   heading: "Esta página não existe.",
-  text: "O link pode estar desatualizado ou o endereço pode estar errado. Volte à página inicial para ler sobre o Underpressured e os benchmarks.",
+  text: "O link pode estar desatualizado ou o endereço errado. Volte à página inicial para conhecer o Underpressured e ver os benchmarks.",
   navLabel: "Página não encontrada",
   home: "Voltar ao Underpressured",
   support: "Falar com o suporte",

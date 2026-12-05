@@ -7,7 +7,7 @@ export const meta = {
     "Comment utiliser Underpressured sur Mac : préréglages, Remplacer les originaux et Exporter des copies, formats pris en charge, résultats, réglages, raccourcis et signification de chaque message.",
   socialTitle: "Aide Underpressured",
   socialDescription:
-    "Découvrez comment Underpressured compresse, convertit et redimensionne les images sur votre Mac, et que faire quand une image est ignorée ou échoue.",
+    "Comment Underpressured compresse, convertit et redimensionne les images sur votre Mac, et que faire quand une image est ignorée ou échoue.",
 } as const;
 
 export const intro = {
@@ -189,7 +189,7 @@ export const sections: readonly Section[] = [
       {
         type: "shot",
         name: "11-export-folder-menu",
-        alt: "La fenêtre d’Underpressured avec JPEG équilibré et Exporter des copies sélectionnés. Le menu Dossier d’exportation : Optimized est ouvert et propose Choisir un autre dossier…, Afficher dans le Finder et Oublier le dossier.",
+        alt: "La fenêtre d’Underpressured avec JPEG équilibré et Exporter des copies sélectionnés. Le menu Dossier d’exportation : Optimized est ouvert et propose Choisir un autre dossier…, Afficher dans le Finder et Oublier le dossier.",
       },
       {
         type: "p",
@@ -216,7 +216,7 @@ export const sections: readonly Section[] = [
       {
         type: "shot",
         name: "12-grant-access",
-        alt: "Un panneau de dossier qui indique « Pour enregistrer les images converties à côté des originaux, Underpressured a besoin d’accéder à « Trip photos ». » Il montre trois fichiers HEIC dans le dossier Trip photos, avec les boutons Annuler et Autoriser l’accès.",
+        alt: "Un panneau de dossier qui indique « Pour enregistrer les images converties à côté des originaux, Underpressured a besoin d’accéder à “Trip photos”. » Il montre trois fichiers HEIC dans le dossier Trip photos, avec les boutons Annuler et Autoriser l’accès.",
       },
     ],
   },
@@ -252,7 +252,7 @@ export const sections: readonly Section[] = [
       {
         type: "shot",
         name: "13-conversion-hint",
-        alt: "La liste des fichiers avec le préréglage Web, qui conserve le format d’origine. Trois photos HEIC sont marquées Ignorée, chacune avec une indication pour choisir JPEG ou PNG afin de les convertir.",
+        alt: "La liste des fichiers avec le préréglage Web, qui conserve le format d’origine. Trois photos HEIC sont marquées Ignorée, chacune avec une indication invitant à choisir JPEG ou PNG pour les convertir.",
       },
       {
         type: "p",
@@ -293,12 +293,12 @@ export const sections: readonly Section[] = [
     blocks: [
       {
         type: "p",
-        text: "Chaque ligne affiche un aperçu, le nom du fichier et son dossier, la taille avant et après, et la variation en pourcentage. La plupart des lignes affichent un nombre négatif : c’est la part de la taille d’origine que vous avez gagnée. Un nombre positif signifie que le fichier a grossi, ce qui peut arriver lors d’une conversion ou d’un redimensionnement.",
+        text: "Chaque ligne affiche un aperçu, le nom du fichier et son dossier, la taille avant/après et la variation en pourcentage. La plupart des lignes affichent un nombre négatif : c’est la part de la taille d’origine que vous avez gagnée. Un nombre positif signifie que le fichier a grossi, ce qui peut arriver lors d’une conversion ou d’un redimensionnement.",
       },
       {
         type: "shot",
         name: "07-missing-output",
-        alt: "Les résultats d’un dossier de photos de voyage. Chaque ligne a une vignette, la taille avant et après, et le pourcentage gagné. Une ligne porte une icône d’information grise, car son fichier a été déplacé.",
+        alt: "Les résultats d’un dossier de photos de voyage. Chaque ligne a une vignette, la taille avant/après et le pourcentage gagné. Une ligne porte une icône d’information grise, car son fichier a été déplacé.",
       },
       {
         type: "p",
@@ -402,7 +402,7 @@ export const sections: readonly Section[] = [
       {
         type: "shot",
         name: "14-settings-support",
-        alt: "Réglages, onglet Assistance. Sous Obtenir de l’aide : Documentation (underpressured.app), E-mail (support@underpressured.app), Signaler un problème sur GitHub…, une note sur les traductions avec Contribuer à la traduction…, et Politique de confidentialité.",
+        alt: "Réglages, onglet Assistance. Sous Obtenir de l’aide : Documentation (underpressured.app), E-mail (support@underpressured.app), Signaler un problème sur GitHub…, une note sur les traductions avec Contribuer à la traduction… et Politique de confidentialité.",
       },
     ],
   },

@@ -15,7 +15,7 @@ export const meta = {
     "ImageOptim, Clop, Zipic, iMazing Converter, Squoosh et d’autres, comparés sur le prix, les formats, la confidentialité et la façon de travailler. Avec les cas où Underpressured n’est pas le bon choix.",
   socialTitle: title,
   socialDescription:
-    "Underpressured et dix autres outils d’images pour Mac côte à côte : prix, formats, confidentialité, et quand préférer l’un des autres.",
+    "Underpressured et dix autres outils d’images pour Mac côte à côte : prix, formats, confidentialité et les cas où préférer une autre app.",
 } as const;
 
 export const page = {
@@ -31,7 +31,7 @@ export const page = {
 } as const;
 
 export const intro = [
-  "Cette page compare dix outils qui allègent les images sur Mac, dont ImageOptim, Clop, Zipic et Squoosh. Pour chacun, vous trouverez ce qu’il fait bien, les points à surveiller et le prix. Underpressured est l’app que je développe, et la page dit aussi quand une autre app vous ira mieux.",
+  "Cette page compare dix outils qui allègent les images sur Mac, dont ImageOptim, Clop, Zipic et Squoosh. Pour chacun, vous trouverez ses points forts, ses limites et son prix. Je développe Underpressured, et j’indique aussi quand une autre app vous conviendra mieux.",
 ] as const;
 
 export const note = {
@@ -97,7 +97,7 @@ export const table: Table = {
     ],
     [
       "Clop",
-      "Version gratuite, Pro 15 € une fois",
+      "Version gratuite, Pro 15 € une fois",
       "Non",
       "Mac, macOS 14+",
       "Oui",
@@ -157,7 +157,7 @@ export const table: Table = {
     ],
     [
       "XnConvert",
-      "Gratuit pour un usage personnel, 15 € pour les entreprises",
+      "Gratuit pour un usage personnel, 15 € pour les entreprises",
       "Non",
       "Mac, Windows, Linux",
       "Oui",
@@ -227,7 +227,7 @@ export const tools: readonly Tool[] = [
       "Des dossiers surveillés pour les tâches qu’on règle une fois pour toutes.",
       "Compression de vidéos et de PDF, et export en WebP, AVIF et JPEG XL.",
       "Des chaînes de traitement et des zones de préréglages pour les tâches répétitives, plus des raccourcis clavier pour redimensionner.",
-      "Il existe une version gratuite, et la version Pro coûte 15 € une fois pour toutes.",
+      "Il existe une version gratuite, et la version Pro coûte 15 € une fois pour toutes.",
     ],
     mind: [
       "La version gratuite accepte jusqu’à 5 fichiers déposés à la fois. Le mode par lots est réservé à la version Pro, tout comme l’optimisation automatique du presse-papiers, d’après sa grille tarifaire.",
@@ -280,7 +280,7 @@ export const tools: readonly Tool[] = [
       "Automatisations par dossiers surveillés.",
     ],
     mind: [
-      "La version Pro coûte 59 $ une fois, et les plug-ins et automatisations sont en supplément. La version gratuite permet 50 images par jour après une période d’essai.",
+      "La version Pro coûte 59 $ une fois, et les plug-ins et automatisations sont en supplément. La version gratuite est limitée à 50 images par jour après une période d’essai.",
       "Il ne traite que les photos : pas de prise en charge du PNG.",
     ],
   },
@@ -326,8 +326,8 @@ export const tools: readonly Tool[] = [
       "Fonctionne sous Windows, macOS et Linux.",
     ],
     mind: [
-      "Il est gratuit pour un usage privé ou éducatif ; les entreprises ont besoin d’une licence (15 € par poste).",
-      "L’interface est chargée et ne ressemble pas à une app Mac, et la compression n’y est qu’une action parmi d’autres.",
+      "Il est gratuit pour un usage privé ou éducatif ; les entreprises ont besoin d’une licence (15 € par poste).",
+      "L’interface est chargée et ne ressemble pas à une app Mac ; la compression n’y est qu’une action parmi d’autres.",
     ],
   },
   {
@@ -336,10 +336,10 @@ export const tools: readonly Tool[] = [
     url: "https://www.macrumors.com/how-to/convert-images-macos-finder/",
     icon: "/images/compare/finder.png",
     summary:
-      "Vous n’avez peut-être besoin d’aucune autre app. Depuis macOS 12 Monterey, le Finder propose une action rapide Convertir l’image. Sélectionnez des images, faites un clic droit, puis choisissez Actions rapides, puis Convertir l’image. Choisissez JPEG, PNG ou HEIF, une taille (petite, moyenne, grande ou taille réelle), et si vous gardez les métadonnées. Aperçu peut exporter une image à la fois avec un curseur de qualité.",
+      "Vous n’avez peut-être besoin d’aucune autre app. Depuis macOS 12 Monterey, le Finder propose une action rapide Convertir l’image. Sélectionnez des images, faites un clic droit, puis ouvrez Actions rapides > Convertir l’image. Indiquez le format (JPEG, PNG ou HEIF), la taille (petite, moyenne, grande ou taille réelle) et si vous gardez les métadonnées. Aperçu peut aussi exporter une image à la fois avec un curseur de qualité.",
     good: [
       "Gratuit et déjà installé sur macOS 12 et versions ultérieures.",
-      "Suffisant pour quelques fichiers de temps en temps ; Aperçu permet d’exporter une image depuis bien plus longtemps.",
+      "Suffisant pour quelques fichiers de temps en temps ; Aperçu sait exporter une image depuis bien plus longtemps.",
     ],
     mind: [
       "Peu de réglages : ni taille exacte en pixels, ni réglage de qualité dans Convertir l’image.",
@@ -374,7 +374,7 @@ export const underpressured = {
 } as const;
 
 export const fit =
-  "J’ai créé Underpressured pour alléger un dossier d’images avec le moins de décisions possible. Il s’adresse à ceux qui traitent des photos ou des captures d’écran encore et encore, et qui veulent le même résultat à chaque fois. Enregistrez vos réglages une fois dans un préréglage, puis déposez un dossier. L’app redimensionne, convertit et compresse en une seule passe, garde l’arborescence quand vous exportez des copies, et ne rend jamais un fichier plus lourd. Elle est gratuite, open source, et n’envoie rien en ligne.";
+  "J’ai créé Underpressured pour alléger un dossier d’images avec le moins de décisions possible. Il s’adresse à ceux qui traitent des photos ou des captures d’écran à répétition et veulent le même résultat à chaque fois. Enregistrez vos réglages une fois dans un préréglage, puis déposez un dossier. L’app redimensionne, convertit et compresse en une seule passe, garde l’arborescence quand vous exportez des copies et ne rend jamais un fichier plus lourd. Elle est gratuite, open source et n’envoie rien en ligne.";
 
 export const limits: readonly string[] = [
   "**Votre Mac a une puce Intel ou tourne sous macOS 26 ou une version antérieure.** Underpressured ne s’y lancera pas, mais ImageOptim, Clop, Zipic et XnConvert, si.",
@@ -387,7 +387,7 @@ export const limits: readonly string[] = [
 
 export const faq: readonly Faq[] = [
   {
-    question: "Quelle est une bonne alternative gratuite à ImageOptim sur Mac ?",
+    question: "Quelle alternative gratuite à ImageOptim choisir sur Mac ?",
     answer:
       "Sur un Mac Apple silicon sous macOS 27, Underpressured est gratuit et open source comme ImageOptim, et il ajoute le redimensionnement, la conversion de format et les préréglages enregistrés. Sur un Mac plus ancien ou Intel, ImageOptim reste le meilleur choix gratuit. Squoosh fonctionne dans n’importe quel navigateur si vous n’avez qu’une image.",
   },
@@ -420,4 +420,4 @@ export const faq: readonly Faq[] = [
 export const outro =
   "Si vous hésitez encore, lancez deux apps sur des copies du même dossier et comparez les résultats. Underpressured affiche la variation de taille de chaque fichier.";
 
-export const tryDownload = `Téléchargez Underpressured sur le [Mac App Store](${siteConfig.urls.appStore}) ou dans les [versions GitHub](${siteConfig.urls.githubReleases}). S’il ne convient pas à votre façon de travailler, j’espère que cette page vous aura aidé à trouver l’app qui vous ira.`;
+export const tryDownload = `Téléchargez Underpressured sur le [Mac App Store](${siteConfig.urls.appStore}) ou depuis les [versions GitHub](${siteConfig.urls.githubReleases}). S’il ne convient pas à votre façon de travailler, j’espère que cette page vous aura aidé à trouver l’app qu’il vous faut.`;

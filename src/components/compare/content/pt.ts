@@ -53,7 +53,7 @@ export const underpressuredLink = {
 } as const;
 
 export const table: Table = {
-  caption: "Compressores de imagem para Mac num relance",
+  caption: "Compressores de imagem para Mac lado a lado",
   columns: [
     "App",
     "Preço",
@@ -186,7 +186,7 @@ export const tools: readonly Tool[] = [
     url: "https://imageoptim.com/mac",
     icon: "/images/compare/imageoptim.png",
     summary:
-      "O ImageOptim é provavelmente o otimizador de imagens mais conhecido do Mac. É gratuito, de código aberto (GPL) e existe há muitos anos. Você solta as imagens nele e ele as recomprime no lugar com um conjunto de ferramentas conhecidas: MozJPEG, pngquant, Zopfli, Pngcrush, SVGO e outras. Por padrão ele trabalha sem perdas, e a compressão com perdas é um ajuste.",
+      "O ImageOptim é provavelmente o otimizador de imagens mais conhecido do Mac. É gratuito, de código aberto (GPL) e existe há muitos anos. Você solta as imagens nele e ele recomprime os arquivos no lugar com um conjunto de ferramentas conhecidas: MozJPEG, pngquant, Zopfli, Pngcrush, SVGO e outras. Por padrão ele trabalha sem perdas, e a compressão com perdas é um ajuste.",
     good: [
       "Otimização sem perdas de JPEG, PNG, GIF e SVG.",
       "Tem muitos ajustes para PNG. Pela minha experiência, se você topa gastar tempo testando, dá para deixar os PNGs praticamente no menor tamanho possível.",
@@ -219,7 +219,7 @@ export const tools: readonly Tool[] = [
     url: "https://lowtechguys.com/clop/",
     icon: "/images/compare/clop.png",
     summary:
-      "Um utilitário para Mac que comprime arquivos enquanto você copia e arrasta. Copie uma imagem e o Clop a comprime direto na área de transferência, então você cola um arquivo menor. Arraste arquivos para a área de soltar dele, que você pode chamar junto ao cursor, para comprimir ou converter. Ele também trabalha com vídeo e PDF, e tudo roda localmente.",
+      "Um utilitário para Mac que comprime arquivos enquanto você copia e arrasta. Copie uma imagem e o Clop comprime direto na área de transferência, então você já cola um arquivo menor. Arraste arquivos para a área de soltar que aparece perto do cursor para comprimir ou converter. Ele também trabalha com vídeo e PDF, e tudo roda localmente.",
     good: [
       "A compressão na área de transferência e a área de arrastar e soltar, as duas bem pensadas.",
       "Pastas monitoradas para tarefas que você configura e esquece.",
@@ -230,7 +230,7 @@ export const tools: readonly Tool[] = [
     mind: [
       "A versão gratuita aceita até 5 arquivos soltos por vez. Pela tabela de preços, o modo em lote é só do Pro, assim como a otimização automática da área de transferência.",
       "O app tem código fechado, embora os codificadores que ele usa sejam abertos.",
-      "Gosto de várias ideias dele. Para mim, porém, os painéis e as opções pedem mais atenção do que quero dar a uma tarefa rápida. É questão de gosto, então teste a versão gratuita e decida.",
+      "Gosto de várias ideias dele. Mas, para mim, os painéis e as opções pedem mais atenção do que quero dar a uma tarefa rápida. É questão de gosto, então teste a versão gratuita e decida.",
     ],
   },
   {
@@ -295,7 +295,7 @@ export const tools: readonly Tool[] = [
       "A API serve para sites que processam uploads automaticamente.",
     ],
     mind: [
-      "Suas imagens vão para os servidores do TinyPNG, e o site diz que as guarda por até 48 horas.",
+      "Suas imagens vão para os servidores do TinyPNG, e o site diz que guarda os arquivos por até 48 horas.",
       "A ferramenta web gratuita aceita 20 imagens por vez, de até 5 MB cada, e acima disso, só com assinatura.",
     ],
   },
@@ -325,7 +325,7 @@ export const tools: readonly Tool[] = [
     ],
     mind: [
       "É gratuito para uso pessoal e educacional, e empresas precisam de licença (€15 por usuário).",
-      "A interface é carregada e não parece de um app de Mac, e a compressão é só uma ação entre muitas.",
+      "A interface é carregada, não tem cara de app de Mac, e a compressão é só uma ação entre muitas.",
     ],
   },
   {
@@ -334,7 +334,7 @@ export const tools: readonly Tool[] = [
     url: "https://www.macrumors.com/how-to/convert-images-macos-finder/",
     icon: "/images/compare/finder.png",
     summary:
-      "Talvez você nem precise de outro app. Desde o macOS 12 Monterey, o Finder tem a ação rápida Converter Imagem. Selecione as imagens, clique com o botão direito e escolha Ações Rápidas > Converter Imagem. Escolha JPEG, PNG ou HEIF, um tamanho (pequeno, médio, grande ou tamanho real) e se quer manter os metadados. O Pré-Visualização exporta uma imagem por vez com um controle de qualidade.",
+      "Talvez você nem precise de outro app. Desde o macOS 12 Monterey, o Finder tem a ação rápida Converter Imagem. Selecione as imagens, clique com o botão direito e vá em Ações Rápidas > Converter Imagem. Depois escolha JPEG, PNG ou HEIF, um tamanho (pequeno, médio, grande ou tamanho real) e se quer manter os metadados. O Pré-Visualização exporta uma imagem por vez com um controle de qualidade.",
     good: [
       "Gratuito e já instalado no macOS 12 ou posterior.",
       "Dá conta de alguns arquivos de vez em quando, e o Pré-Visualização exporta imagens avulsas há muito mais tempo.",
@@ -355,11 +355,11 @@ export const underpressured = {
   good: [
     "A interface é simples, com uma janela e poucas escolhas, então não há nada para aprender antes do primeiro lote.",
     "As predefinições guardam formato, qualidade, limite de tamanho e metadados. Quatro já vêm no app, e você pode ter até 20 e trocar entre elas com ⌘1 a ⌘9.",
-    "Você escolhe o que acontece com os originais: substituir, mover para o Lixo ou deixar como estão e exportar cópias para outra pasta, com as mesmas subpastas. Nomes repetidos ganham um sufixo, então nada é sobrescrito sem você esperar.",
+    "Você escolhe o que acontece com os originais: substituir, mover para o Lixo ou deixar como estão e exportar cópias para outra pasta, com as mesmas subpastas. Nomes repetidos ganham um sufixo, então nada é sobrescrito por engano.",
     "Cada resultado vai primeiro para um arquivo temporário, e os arquivos salvos mantêm as datas originais, as etiquetas do Finder e as permissões.",
     "Codifica JPEG com jpegli, PNG com perdas com quantizr e PNG sem perdas com oxipng, e redimensiona com Lanczos em luz linear.",
     "Lê HEIC, WebP, AVIF, TIFF e JPEG XL e grava JPEG ou PNG, então também converte fotos de iPhone.",
-    "Se o resultado ficar maior que o original, o original fica, e arquivos que ele já otimizou são pulados na próxima vez.",
+    "Se o resultado ficar maior, o original é mantido, e arquivos já otimizados são pulados na próxima vez.",
     "Não tem limites, contas nem analytics, e tudo roda no seu Mac.",
   ],
   mind: [
@@ -367,7 +367,7 @@ export const underpressured = {
     "Por enquanto, só grava JPEG e PNG.",
     "Não trabalha com GIF, SVG, RAW, imagens animadas, vídeo nem PDF.",
     "Não tem pastas monitoradas, automação da área de transferência, ferramenta de linha de comando nem ações para o Atalhos.",
-    "É um app novo. Se precisar de mais coisas, mande sua opinião pela página de Suporte que eu tento incluir.",
+    "É um app novo. Se precisar de mais coisas, mande sua opinião pela página de suporte que eu tento incluir.",
   ],
 } as const;
 
@@ -377,7 +377,7 @@ export const fit =
 export const limits: readonly string[] = [
   "**Seu Mac tem chip Intel ou usa o macOS 26 ou anterior.** O Underpressured não roda nele, mas o ImageOptim, o Clop, o Zipic e o XnConvert rodam.",
   "**Você precisa de saída em WebP, AVIF ou HEIC.** Por enquanto, o Underpressured só grava JPEG e PNG. Veja o Clop, o Zipic, o Squoosh ou o TinyPNG.",
-  "**Você quer comprimir imagens no momento em que copia ou arrasta.** O Clop foi feito em torno disso.",
+  "**Você quer comprimir imagens no momento em que copia ou arrasta.** O Clop foi feito justamente para isso.",
   "**Você trabalha com vídeo, GIFs, SVG ou PDFs.** O Clop, o Compresto e o Zipic cobrem esses formatos. O ImageOptim lida com GIF e SVG.",
   "**Você edita fotos no Lightroom ou no Photoshop e quer otimizar na exportação.** O JPEGmini tem plugins para os dois.",
   "**Você só precisa converter algumas fotos do iPhone.** A ação Converter Imagem do Finder já está no seu Mac.",
@@ -397,7 +397,7 @@ export const faq: readonly Faq[] = [
   {
     question: "O Underpressured comprime melhor que outros apps?",
     answer:
-      "Depende das imagens e dos ajustes. Meus benchmarks comparam os codificadores do Underpressured com o codificador da Apple e com o pngquant. Ainda não fiz um teste equivalente contra outros apps, então não afirmo isso. [Veja os benchmarks](/benchmarks).",
+      "Depende das imagens e dos ajustes. Meus benchmarks comparam os codificadores do Underpressured com o codificador da Apple e com o pngquant. Ainda não fiz um teste equivalente contra outros apps, então não dá para afirmar isso. [Veja os benchmarks](/benchmarks).",
   },
   {
     question: "Dá para comprimir imagens no Mac sem instalar nada?",
