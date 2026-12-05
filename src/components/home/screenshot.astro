@@ -1,0 +1,26 @@
+---
+import { Image } from "astro:assets";
+import { screenshot, type ScreenshotName } from "./screenshots";
+import styles from "./screenshot.module.css";
+
+type Props = {
+  name: ScreenshotName;
+  alt: string;
+  sizes: string;
+  variant?: "card" | "thick";
+  priority?: boolean;
+  class?: string;
+};
+
+const { name, alt, sizes, variant = "card", priority = false, class: className } = Astro.props;
+---
+
+<Image
+  class:list={[styles.root, variant === "thick" && styles.thick, className]}
+  src={screenshot(name)}
+  alt={alt}
+  widths={[480, 880, 1320, 1760]}
+  sizes={sizes}
+  loading={priority ? "eager" : "lazy"}
+  fetchpriority={priority ? "high" : "auto"}
+/>

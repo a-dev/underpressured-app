@@ -1,0 +1,30 @@
+---
+import DisplayHeading from "./display-heading.astro";
+import Screenshot from "./screenshot.astro";
+import { moves } from "./content";
+import styles from "./moves.module.css";
+---
+
+<section class={styles.root} aria-labelledby="moves-title">
+  <div class={styles.band}>
+    <DisplayHeading id="moves-title" tone="on-accent">{moves.title}</DisplayHeading>
+    <p class={styles.lead}>{moves.lead}</p>
+    <p class={styles.note}>{moves.note}</p>
+  </div>
+  <ol class={styles.steps}>
+    {
+      moves.steps.map((step, index) => (
+        <li>
+          <Screenshot name={step.shot.name} alt={step.shot.alt} sizes="(min-width: 56rem) 22rem, calc(100vw - 4rem)" />
+          <div class={styles.body}>
+            <span class={styles.number} aria-hidden="true">
+              {index + 1}
+            </span>
+            <h3 class={styles.title}>{step.title}</h3>
+            <p class={styles.text}>{step.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

@@ -1,0 +1,9 @@
+@layer ui {
+  .root {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-fg-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+}

@@ -1,0 +1,65 @@
+---
+import DisplayHeading from "./display-heading.astro";
+import { formats } from "./content";
+import styles from "./formats.module.css";
+
+const cardTones = [styles.cardJpeg, styles.cardPng];
+---
+
+<section class={styles.root} aria-labelledby="formats-title">
+  <DisplayHeading id="formats-title" lines={formats.titleLines} />
+  <p class={styles.lead}>{formats.lead}</p>
+
+  <div class={styles.chart}>
+    <div class={styles.group}>
+      <p class:list={[styles.label, styles.inputLabel]}>{formats.inputLabel}</p>
+      <ul class={styles.chips}>
+        {
+          formats.inputs.map((input) => (
+            <li class={styles.chipRow}>
+              <span class:list={[styles.chip, input.keepsFormat && styles.chipKeeps]}>{input.name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class={styles.process}>
+      <p class={styles.actions}>{formats.actions.map((action) => <span>{action}</span>)}</p>
+      <span class={styles.line} aria-hidden="true"></span>
+      <p class={styles.note}>{formats.resizeNote.map((line) => <span>{line}</span>)}</p>
+    </div>
+
+    <div class={styles.group}>
+      <p class:list={[styles.label, styles.outputLabel]}>{formats.outputLabel}</p>
+      <ul class={styles.cards}>
+        {
+          formats.outputs.map((output, index) => (
+            <li class:list={[styles.card, cardTones[index]]}>
+              <div class={styles.cardBody}>
+                <DisplayHeading as="h3" size="card">
+                  {output.name}
+                </DisplayHeading>
+                <p class={styles.codec}>{output.codec}</p>
+                <p class={styles.cardText}>{output.text}</p>
+              </div>
+              <p class={styles.stat}>
+                <strong class={styles.statValue}>{output.stat}</strong>
+                <span>{output.statText}</span>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class={styles.footer}>
+    <p class={styles.legend}>
+      <span class={styles.swatch} aria-hidden="true"></span>
+      {formats.legend}
+    </p>
+    <p>{formats.unsupported}</p>
+    <a class={styles.measured} href={formats.measured.href}>{formats.measured.text}</a>
+  </div>
+</section>

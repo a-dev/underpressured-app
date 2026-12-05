@@ -1,0 +1,41 @@
+---
+import DisplayHeading from "./display-heading.astro";
+import Kicker from "./kicker.astro";
+import Screenshot from "./screenshot.astro";
+import StarList from "./star-list.astro";
+import { bands } from "./content";
+import styles from "./feature-bands.module.css";
+
+const tones = [styles.toneCanvas, styles.toneSubtle, styles.toneSurface];
+const shotSizes = "(min-width: 56rem) 34rem, calc(100vw - 4rem)";
+---
+
+<div class={styles.root}>
+  {
+    bands.map((band, index) => (
+      <section
+        id={band.id}
+        class:list={[styles.band, tones[index % tones.length], index % 2 === 1 && styles.reversed]}
+        aria-labelledby={`${band.id}-title`}
+      >
+        <div class={styles.copy}>
+          <Kicker>{band.kicker}</Kicker>
+          <DisplayHeading id={`${band.id}-title`}>{band.title}</DisplayHeading>
+          <p class={styles.text}>{band.text}</p>
+          <StarList class={styles.bullets} items={band.bullets} />
+        </div>
+        <div class={styles.media}>
+          <Screenshot name={band.shot.name} alt={band.shot.alt} sizes={shotSizes} />
+          {"extraShot" in band && (
+            <Screenshot
+              class={styles.extra}
+              name={band.extraShot.name}
+              alt={band.extraShot.alt}
+              sizes="(min-width: 56rem) 22rem, 66vw"
+            />
+          )}
+        </div>
+      </section>
+    ))
+  }
+</div>

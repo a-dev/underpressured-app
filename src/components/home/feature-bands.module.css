@@ -1,0 +1,78 @@
+@layer ui {
+  .root {
+    margin-block-start: 6rem;
+  }
+
+  /* The outset paints the band to the viewport edges without widening the page. */
+  .band {
+    --_band: var(--color-bg-canvas);
+
+    scroll-margin-block-start: var(--site-header-full-height);
+
+    display: grid;
+    grid-template-areas:
+      "copy"
+      "media";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: center;
+
+    padding-block: 5rem;
+    border-image: linear-gradient(var(--_band) 0 0) fill 0 / 0 / 0 100vw;
+  }
+
+  .tone-canvas {
+    --_band: var(--color-bg-canvas);
+  }
+
+  .tone-subtle {
+    --_band: var(--color-bg-subtle);
+  }
+
+  .tone-surface {
+    --_band: var(--color-bg-surface);
+  }
+
+  .copy {
+    display: grid;
+    grid-area: copy;
+    gap: 1.25rem;
+  }
+
+  .text {
+    font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+    line-height: 1.55;
+    color: var(--color-fg-muted);
+  }
+
+  .bullets {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .media {
+    display: flex;
+    grid-area: media;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .extra {
+    rotate: 2deg;
+    inline-size: 66%;
+    margin-block-start: 2rem;
+  }
+
+  @media (width >= 56rem) {
+    .band {
+      grid-template-areas: "copy media";
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+      gap: 4rem;
+    }
+
+    .reversed {
+      grid-template-areas: "media copy";
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    }
+  }
+}

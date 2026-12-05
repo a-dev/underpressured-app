@@ -1,0 +1,41 @@
+@layer ui {
+  .root {
+    --_shadow: var(--color-accent-secondary);
+
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--color-fg-primary);
+    text-shadow: 0.06em 0.06em 0 var(--_shadow);
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  /* Sized to the nearest container, so the longest word fits its column. */
+  .size-hero {
+    font-size: min(7.5rem, 19cqi);
+    line-height: 0.92;
+  }
+
+  .size-section {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+  }
+
+  .size-card {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+  }
+
+  .tone-on-accent {
+    --_shadow: var(--color-bg-canvas);
+  }
+
+  .tone-on-inverse {
+    --_shadow: var(--color-fg-on-inverse);
+
+    color: var(--color-accent-primary);
+  }
+
+  .line {
+    display: block;
+  }
+}

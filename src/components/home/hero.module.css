@@ -1,0 +1,126 @@
+@layer ui {
+  .root {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+
+    padding-block: 2rem 1rem;
+  }
+
+  .copy {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .lead {
+    max-inline-size: 36rem;
+    font-size: clamp(1.125rem, 1.8vw, 1.3125rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .promise {
+    font-size: clamp(1.125rem, 1.8vw, 1.3125rem);
+    font-weight: 700;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: center;
+
+    margin-block-start: 0.5rem;
+  }
+
+  .app-store {
+    display: inline-flex;
+    border-radius: 0.5rem;
+  }
+
+  .app-store-badge {
+    inline-size: auto;
+    block-size: 3rem;
+  }
+
+  .github {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+
+    block-size: 3rem;
+    padding-inline: 1.125rem;
+    border: 3px solid var(--color-border-strong);
+    border-radius: 0.625rem;
+
+    font-weight: 600;
+    color: var(--color-fg-primary);
+    text-decoration: none;
+
+    background-color: var(--color-bg-surface);
+    box-shadow: 0.25rem 0.25rem 0 var(--color-border-strong);
+
+    transition:
+      translate 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .github:hover {
+    translate: 0.125rem 0.125rem;
+    box-shadow: 0.125rem 0.125rem 0 var(--color-border-strong);
+  }
+
+  .github-mark {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    fill: currentcolor;
+  }
+
+  .meta {
+    font-size: 0.875rem;
+    color: var(--color-fg-muted);
+  }
+
+  .meta-link {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+
+  .media {
+    position: relative;
+    padding-block-end: 2.5rem;
+  }
+
+  .shot {
+    rotate: -2deg;
+  }
+
+  .sticker {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 1rem;
+    rotate: 4deg;
+
+    max-inline-size: 15rem;
+    padding: 0.625rem 1rem;
+    border: 3px solid var(--color-border-strong);
+
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    line-height: 1.1;
+    color: var(--color-fg-primary);
+
+    background-color: var(--color-accent-primary);
+  }
+
+  @media (width >= 64rem) {
+    .root {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 4rem;
+    }
+  }
+}

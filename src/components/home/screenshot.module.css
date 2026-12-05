@@ -1,0 +1,18 @@
+@layer ui {
+  .root {
+    --_offset: 0.5rem;
+
+    inline-size: 100%;
+    block-size: auto;
+    border: 3px solid var(--color-border-strong);
+
+    background-color: var(--color-bg-canvas);
+    box-shadow: var(--_offset) var(--_offset) 0 var(--color-border-strong);
+  }
+
+  .thick {
+    --_offset: 0.875rem;
+
+    border-width: 4px;
+  }
+}

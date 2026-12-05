@@ -32,14 +32,13 @@ The Astro checker runs with pinned TypeScript 6 packages, following Quizbun’s 
 | ---------------------------------------------------- | ----------------------------------------------------- |
 | `src/pages/`                                         | Routes: `/`, `/benchmarks`, `/support`, 404.          |
 | `src/components/home/`, `src/components/benchmarks/` | Page sections. Each `content.ts` holds the page text. |
+| `src/assets/screenshots/<locale>/light/`             | App screenshots, already compressed.                  |
 | `src/shared/styles/`                                 | Palette, colors, and global CSS.                      |
 | `src/shared/config/support.ts`                       | Web3Forms access key.                                 |
-| `public/videos/`                                     | Published videos.                                     |
 | `docs/design/`                                       | Icon, palette, and original video recordings.         |
 
 ## Docs
 
 - [Deployment](docs/deployment.md): CI, Cloudflare setup, rollback.
 - [Support form](docs/support-form.md): Web3Forms integration.
-- [Videos](docs/videos.md): compress and publish feature videos.
 - [AGENTS.md](AGENTS.md): code and CSS rules.

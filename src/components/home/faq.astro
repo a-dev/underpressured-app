@@ -1,56 +1,29 @@
 ---
+import DisplayHeading from "./display-heading.astro";
+import { faq } from "./content";
 import styles from "./faq.module.css";
 ---
 
 <section class={styles.root} aria-labelledby="faq-title">
-  <h2 id="faq-title" class={styles.title}>Common questions</h2>
+  <DisplayHeading id="faq-title">{faq.title}</DisplayHeading>
   <div class={styles.list}>
-    <div class={styles.item}>
-      <h3 class={styles.question}>Is Underpressured free and open source?</h3>
-      <p class={styles.answer}>Yes. Underpressured is free and open source.</p>
-    </div>
-    <div class={styles.item}>
-      <h3 class={styles.question}>Which languages does the app support?</h3>
-      <p class={styles.answer}>
-        The app supports English, Spanish, Brazilian Portuguese, German, French,
-        Arabic, Japanese, and Simplified Chinese.
-      </p>
-    </div>
-    <div class={styles.item}>
-      <h3 class={styles.question}>Which Mac does it require?</h3>
-      <p class={styles.answer}>
-        Underpressured requires a Mac with Apple Silicon and macOS 27 or later.
-      </p>
-    </div>
-    <div class={styles.item}>
-      <h3 class={styles.question}>Is Underpressured available now?</h3>
-      <p class={styles.answer}>
-        Yes. Download it from the{" "}
-        <a
-          class={styles.link}
-          href="https://apps.apple.com/app/underpressured/id6828201625"
-          >Mac App Store</a
-        > or{" "}
-        <a
-          class={styles.link}
-          href="https://github.com/a-dev/underpressured/releases/latest"
-          >GitHub releases</a
-        >.
-      </p>
-    </div>
-    <div class={styles.item}>
-      <h3 class={styles.question}>How does it compare with ImageOptim, Clop, and other apps?</h3>
-      <p class={styles.answer}>
-        The <a class={styles.link} href="/compare">comparison page</a> covers price,
-        formats, privacy, and when another app is the better choice.
-      </p>
-    </div>
-    <div class={styles.item}>
-      <h3 class={styles.question}>Where can I read about the benchmarks?</h3>
-      <p class={styles.answer}>
-        The <a class={styles.link} href="/benchmarks">benchmarks page</a> explains
-        the test setup, results, and limits.
-      </p>
-    </div>
+    {
+      faq.items.map((item) => (
+        <div class={styles.item}>
+          <h3 class={styles.question}>{item.question}</h3>
+          <p class={styles.answer}>
+            {item.answer.map((part) =>
+              typeof part === "string" ? (
+                part
+              ) : (
+                <a class={styles.link} href={part.href}>
+                  {part.text}
+                </a>
+              ),
+            )}
+          </p>
+        </div>
+      ))
+    }
   </div>
 </section>

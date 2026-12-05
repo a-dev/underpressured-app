@@ -1,0 +1,15 @@
+@layer ui {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    padding-inline-start: 1.5em;
+
+    list-style-type: "✶\2002";
+  }
+
+  .item::marker {
+    font-weight: 700;
+  }
+}
