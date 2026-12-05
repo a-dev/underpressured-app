@@ -184,10 +184,9 @@ export const sections: readonly Section[] = [
         text: "El botón de carpeta junto a Exportar copias abre un menú con Elegir otra carpeta…, Mostrar en Finder y Olvidar carpeta. Olvidar carpeta vuelve a Reemplazar originales. Si la carpeta de exportación está en un disco desconectado, las imágenes fallan con «La carpeta de exportación no está disponible». Vuelve a conectar el disco o elige otra carpeta.",
       },
       {
-        type: "pendingScreenshot",
-        file: "11-export-folder-menu.png",
-        caption:
-          "El menú de la carpeta de exportación: Elegir otra carpeta…, Mostrar en Finder y Olvidar carpeta.",
+        type: "shot",
+        name: "11-export-folder-menu",
+        alt: "La ventana de Underpressured con JPEG equilibrado y Exportar copias seleccionados. El menú Carpeta de exportación: Optimized está abierto y muestra Elegir otra carpeta…, Mostrar en Finder y Olvidar carpeta.",
       },
       {
         type: "p",
@@ -212,10 +211,9 @@ export const sections: readonly Section[] = [
         text: "La app no lo pide cuando arrastras una carpeta entera, cuando usas Exportar copias o cuando el formato no cambia. Solo pide acceso a la carpeta de exportación una vez, si no puede escribir en la carpeta que usabas, por ejemplo después de pasarte desde la versión de GitHub.",
       },
       {
-        type: "pendingScreenshot",
-        file: "12-grant-access.png",
-        caption:
-          "El panel que pide acceso a una carpeta, con el mensaje «Para guardar las imágenes convertidas junto a los originales, Underpressured necesita acceso a…» y el botón Conceder acceso.",
+        type: "shot",
+        name: "12-grant-access",
+        alt: "Un panel de carpetas con el texto «Para guardar las imágenes convertidas junto a los originales, Underpressured necesita acceso a «Trip photos».» Muestra tres archivos HEIC en la carpeta Trip photos y los botones Cancelar y Conceder acceso.",
       },
     ],
   },
@@ -249,10 +247,9 @@ export const sections: readonly Section[] = [
         text: "Con Original, una imagen HEIC o WebP se omite con un mensaje como «Aún no se puede guardar en formato HEIC. Elige JPEG o PNG para convertir la imagen». Elige un preajuste que guarde en JPEG o PNG y vuelve a arrastrar la imagen.",
       },
       {
-        type: "pendingScreenshot",
-        file: "13-conversion-hint.png",
-        caption:
-          "La lista de archivos con el preajuste Web después de arrastrar fotos HEIC. Las filas se omiten con «Aún no se puede guardar en formato HEIC. Elige JPEG o PNG para convertir la imagen».",
+        type: "shot",
+        name: "13-conversion-hint",
+        alt: "La lista de archivos con el preajuste Web, que mantiene el formato original. Tres fotos HEIC aparecen como Omitida, cada una con la indicación de elegir JPEG o PNG para convertirlas.",
       },
       {
         type: "p",
@@ -397,10 +394,9 @@ export const sections: readonly Section[] = [
         text: "La pestaña Soporte enlaza a este sitio web, al correo de soporte, a las incidencias de GitHub, a las colaboraciones de traducción y a la política de privacidad.",
       },
       {
-        type: "pendingScreenshot",
-        file: "14-settings-support.png",
-        caption:
-          "Ajustes, pestaña Soporte: Documentación, Correo electrónico, Informar de un problema en GitHub…, Colaborar en la traducción… y Política de privacidad.",
+        type: "shot",
+        name: "14-settings-support",
+        alt: "Ajustes, pestaña Soporte. En Obtener ayuda: Documentación (underpressured.app), Correo electrónico (support@underpressured.app), Informar de un problema en GitHub…, una nota sobre las traducciones con Colaborar en la traducción… y Política de privacidad.",
       },
     ],
   },
@@ -427,10 +423,9 @@ export const sections: readonly Section[] = [
         text: "La app busca actualizaciones solo si permites la comprobación automática o cuando eliges Underpressured > Buscar actualizaciones…. Lee un archivo de actualizaciones en GitHub Pages y descarga desde GitHub Releases. Siempre pregunta antes de instalar. Si hay imágenes en proceso, espera a que la cola termine antes de instalar y reiniciar.",
       },
       {
-        type: "pendingScreenshot",
-        file: "15-settings-updates.png",
-        caption:
-          "Ajustes, pestaña General en la versión de GitHub, con la sección Actualizaciones y Buscar actualizaciones automáticamente.",
+        type: "shot",
+        name: "15-settings-updates",
+        alt: "Ajustes, pestaña General en la versión de GitHub, desplazada hasta el final. Debajo de Lista de archivos y Preajustes, la sección Actualizaciones tiene activada la opción Buscar actualizaciones automáticamente y un botón Buscar actualizaciones….",
       },
     ],
   },

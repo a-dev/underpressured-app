@@ -187,10 +187,9 @@ export const sections: readonly Section[] = [
         text: "Le bouton de dossier à côté d’Exporter des copies ouvre un menu avec Choisir un autre dossier…, Afficher dans le Finder et Oublier le dossier. Oublier le dossier repasse en mode Remplacer les originaux. Si le dossier d’exportation est sur un disque déconnecté, les images échouent avec « Dossier d’exportation indisponible ». Reconnectez le disque ou choisissez un autre dossier.",
       },
       {
-        type: "pendingScreenshot",
-        file: "11-export-folder-menu.png",
-        caption:
-          "Le menu du dossier d’exportation : Choisir un autre dossier…, Afficher dans le Finder et Oublier le dossier.",
+        type: "shot",
+        name: "11-export-folder-menu",
+        alt: "La fenêtre d’Underpressured avec JPEG équilibré et Exporter des copies sélectionnés. Le menu Dossier d’exportation : Optimized est ouvert et propose Choisir un autre dossier…, Afficher dans le Finder et Oublier le dossier.",
       },
       {
         type: "p",
@@ -215,10 +214,9 @@ export const sections: readonly Section[] = [
         text: "L’app ne demande rien quand vous déposez un dossier entier, quand vous utilisez Exporter des copies ou quand le format ne change pas. Elle ne demande l’accès au dossier d’exportation qu’une fois, si elle ne peut pas écrire dans le dossier utilisé précédemment, par exemple après être passée de la version GitHub à celle du Mac App Store.",
       },
       {
-        type: "pendingScreenshot",
-        file: "12-grant-access.png",
-        caption:
-          "Le panneau qui demande l’accès à un dossier, avec le message « Pour enregistrer les images converties à côté des originaux, Underpressured a besoin d’accéder à… » et le bouton Autoriser l’accès.",
+        type: "shot",
+        name: "12-grant-access",
+        alt: "Un panneau de dossier qui indique « Pour enregistrer les images converties à côté des originaux, Underpressured a besoin d’accéder à « Trip photos ». » Il montre trois fichiers HEIC dans le dossier Trip photos, avec les boutons Annuler et Autoriser l’accès.",
       },
     ],
   },
@@ -252,10 +250,9 @@ export const sections: readonly Section[] = [
         text: "Avec Original, une image HEIC ou WebP est ignorée avec un message comme « Impossible d’écrire au format HEIC pour l’instant. Choisissez JPEG ou PNG pour convertir l’image ». Choisissez un préréglage qui enregistre en JPEG ou en PNG, puis déposez de nouveau l’image.",
       },
       {
-        type: "pendingScreenshot",
-        file: "13-conversion-hint.png",
-        caption:
-          "La liste des fichiers avec le préréglage Web après le dépôt de photos HEIC. Les lignes sont ignorées avec « Impossible d’écrire au format HEIC pour l’instant. Choisissez JPEG ou PNG pour convertir l’image ».",
+        type: "shot",
+        name: "13-conversion-hint",
+        alt: "La liste des fichiers avec le préréglage Web, qui conserve le format d’origine. Trois photos HEIC sont marquées Ignorée, chacune avec une indication pour choisir JPEG ou PNG afin de les convertir.",
       },
       {
         type: "p",
@@ -403,10 +400,9 @@ export const sections: readonly Section[] = [
         text: "L’onglet Assistance renvoie vers ce site, l’e-mail d’assistance, les issues GitHub, les contributions aux traductions et la politique de confidentialité.",
       },
       {
-        type: "pendingScreenshot",
-        file: "14-settings-support.png",
-        caption:
-          "Réglages, onglet Assistance : Documentation, E-mail, Signaler un problème sur GitHub…, Contribuer à la traduction… et Politique de confidentialité.",
+        type: "shot",
+        name: "14-settings-support",
+        alt: "Réglages, onglet Assistance. Sous Obtenir de l’aide : Documentation (underpressured.app), E-mail (support@underpressured.app), Signaler un problème sur GitHub…, une note sur les traductions avec Contribuer à la traduction…, et Politique de confidentialité.",
       },
     ],
   },
@@ -433,10 +429,9 @@ export const sections: readonly Section[] = [
         text: "L’app ne recherche des mises à jour que si vous autorisez la recherche automatique, ou quand vous choisissez Underpressured > Rechercher des mises à jour…. Elle lit un flux sur GitHub Pages et télécharge depuis GitHub Releases. Elle demande toujours avant d’installer. Si des images sont en cours de traitement, elle attend que la file d’attente soit vide pour installer et redémarrer.",
       },
       {
-        type: "pendingScreenshot",
-        file: "15-settings-updates.png",
-        caption:
-          "Réglages, onglet Général dans la version GitHub, avec la section Mises à jour et Rechercher automatiquement les mises à jour.",
+        type: "shot",
+        name: "15-settings-updates",
+        alt: "Réglages, onglet Général dans la version GitHub, défilé jusqu’en bas. Sous Liste des fichiers et Préréglages, la section Mises à jour a l’option Rechercher automatiquement les mises à jour activée et un bouton Rechercher des mises à jour….",
       },
     ],
   },

@@ -187,9 +187,9 @@ export const sections: readonly Section[] = [
         text: "“导出副本”旁边的文件夹按钮会打开一个菜单，包含“选择其他文件夹…”“在 Finder 中显示”和“忘记此文件夹”。“忘记此文件夹”会切换回“替换原文件”。如果导出文件夹所在的磁盘已断开连接，图像会以“导出文件夹不可用”失败。请重新连接磁盘，或选择其他文件夹。",
       },
       {
-        type: "pendingScreenshot",
-        file: "11-export-folder-menu.png",
-        caption: "导出文件夹菜单：“选择其他文件夹…”“在 Finder 中显示”和“忘记此文件夹”。",
+        type: "shot",
+        name: "11-export-folder-menu",
+        alt: "Underpressured 窗口，已选择均衡 JPEG 和“导出副本”。“导出文件夹：Optimized”菜单已打开，列出“选择其他文件夹…”“在 Finder 中显示”和“忘记此文件夹”。",
       },
       {
         type: "p",
@@ -214,10 +214,9 @@ export const sections: readonly Section[] = [
         text: "拖入整个文件夹、使用“导出副本”或格式不变时，应用不会询问。对于导出文件夹，只有在无法写入你之前使用的文件夹时（例如从 GitHub 版换过来之后），应用才会询问一次。",
       },
       {
-        type: "pendingScreenshot",
-        file: "12-grant-access.png",
-        caption:
-          "请求访问文件夹的面板，显示消息“要将转换后的图像保存在原文件旁边，Underpressured 需要访问…”和“授予访问权限”按钮。",
+        type: "shot",
+        name: "12-grant-access",
+        alt: "文件夹面板，显示“要将转换后的图像保存在原文件旁边，Underpressured 需要访问“Trip photos”。”面板中是 Trip photos 文件夹里的三个 HEIC 文件，以及“取消”和“授予访问权限”按钮。",
       },
     ],
   },
@@ -246,10 +245,9 @@ export const sections: readonly Section[] = [
         text: "使用原始格式时，HEIC 或 WebP 图像会被跳过，并显示“暂不支持保存为 HEIC 格式。请选择 JPEG 或 PNG 进行转换”之类的消息。请选择保存为 JPEG 或 PNG 的预设，然后重新拖入图像。",
       },
       {
-        type: "pendingScreenshot",
-        file: "13-conversion-hint.png",
-        caption:
-          "使用“网页”预设拖入 HEIC 照片后的文件列表。这些行显示“暂不支持保存为 HEIC 格式。请选择 JPEG 或 PNG 进行转换”并被跳过。",
+        type: "shot",
+        name: "13-conversion-hint",
+        alt: "使用保留原始格式的“网页”预设时的文件列表。三张 HEIC 照片标为“已跳过”，每行都提示选择 JPEG 或 PNG 进行转换。",
       },
       {
         type: "p",
@@ -391,9 +389,9 @@ export const sections: readonly Section[] = [
         text: "“支持”标签页提供本网站、支持邮箱、GitHub issue、翻译贡献和隐私政策的链接。",
       },
       {
-        type: "pendingScreenshot",
-        file: "14-settings-support.png",
-        caption: "设置的“支持”标签页：文档、电子邮件、在 GitHub 上报告问题…、参与翻译…和隐私政策。",
+        type: "shot",
+        name: "14-settings-support",
+        alt: "设置的“支持”标签页。“获取帮助”下有：文档（underpressured.app）、电子邮件（support@underpressured.app）、“在 GitHub 上报告问题…”、关于翻译的说明和“参与翻译…”，以及“隐私政策”。",
       },
     ],
   },
@@ -420,9 +418,9 @@ export const sections: readonly Section[] = [
         text: "只有在你允许自动检查，或选择“Underpressured”>“检查更新…”时，应用才会检查更新。它会读取 GitHub Pages 上的更新源，并从 GitHub Releases 下载。安装前它总会先询问。如果有图像正在处理，它会等队列处理完再安装并重启。",
       },
       {
-        type: "pendingScreenshot",
-        file: "15-settings-updates.png",
-        caption: "GitHub 版设置的“通用”标签页，包含“更新”部分和“自动检查更新”。",
+        type: "shot",
+        name: "15-settings-updates",
+        alt: "GitHub 版本中设置的“通用”标签页，已滚动到底部。在文件列表和预设下方，“更新”部分已打开“自动检查更新”，并有“检查更新…”按钮。",
       },
     ],
   },

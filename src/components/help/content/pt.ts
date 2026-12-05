@@ -187,10 +187,9 @@ export const sections: readonly Section[] = [
         text: 'O botão de pasta ao lado de Exportar cópias abre um menu com Escolher outra pasta…, Mostrar no Finder e Esquecer pasta. Esquecer pasta volta para Substituir originais. Se a pasta de exportação estiver num disco desconectado, as imagens falham com a mensagem "Pasta de exportação indisponível". Reconecte o disco ou escolha outra pasta.',
       },
       {
-        type: "pendingScreenshot",
-        file: "11-export-folder-menu.png",
-        caption:
-          "O menu da pasta de exportação: Escolher outra pasta…, Mostrar no Finder e Esquecer pasta.",
+        type: "shot",
+        name: "11-export-folder-menu",
+        alt: "A janela do Underpressured com JPEG equilibrado e Exportar cópias selecionados. O menu Pasta de exportação: Optimized está aberto e mostra Escolher outra pasta…, Mostrar no Finder e Esquecer pasta.",
       },
       {
         type: "p",
@@ -215,10 +214,9 @@ export const sections: readonly Section[] = [
         text: "O app não pede acesso quando você solta uma pasta inteira, quando usa Exportar cópias ou quando o formato não muda. Ele pede acesso à pasta de exportação uma única vez, se não conseguir gravar na pasta que você usava antes, por exemplo depois de trocar a versão do GitHub pela da App Store.",
       },
       {
-        type: "pendingScreenshot",
-        file: "12-grant-access.png",
-        caption:
-          'O painel que pede acesso a uma pasta, com a mensagem "Para salvar as imagens convertidas ao lado dos originais, o Underpressured precisa de acesso a…" e o botão Conceder acesso.',
+        type: "shot",
+        name: "12-grant-access",
+        alt: "Um painel de pastas com o texto “Para salvar as imagens convertidas ao lado dos originais, o Underpressured precisa de acesso a “Trip photos”.” Ele mostra três arquivos HEIC na pasta Trip photos e os botões Cancelar e Conceder acesso.",
       },
     ],
   },
@@ -252,10 +250,9 @@ export const sections: readonly Section[] = [
         text: 'Com Original, uma imagem HEIC ou WebP é pulada com uma mensagem como "Ainda não é possível salvar no formato HEIC. Escolha JPEG ou PNG para converter a imagem". Escolha uma predefinição que salve JPEG ou PNG e solte a imagem de novo.',
       },
       {
-        type: "pendingScreenshot",
-        file: "13-conversion-hint.png",
-        caption:
-          'A lista de arquivos com a predefinição Web depois de soltar fotos HEIC. As linhas aparecem como puladas, com a mensagem "Ainda não é possível salvar no formato HEIC. Escolha JPEG ou PNG para converter a imagem".',
+        type: "shot",
+        name: "13-conversion-hint",
+        alt: "A lista de arquivos com o preset Web, que mantém o formato original. Três fotos HEIC aparecem como Pulada, cada uma com a dica de escolher JPEG ou PNG para converter.",
       },
       {
         type: "p",
@@ -403,10 +400,9 @@ export const sections: readonly Section[] = [
         text: "A aba Suporte tem links para este site, o e-mail de suporte, as issues no GitHub, as contribuições com traduções e a Política de Privacidade.",
       },
       {
-        type: "pendingScreenshot",
-        file: "14-settings-support.png",
-        caption:
-          "Ajustes, aba Suporte: Documentação, E-mail, Relatar um problema no GitHub…, Contribuir com uma tradução… e Política de Privacidade.",
+        type: "shot",
+        name: "14-settings-support",
+        alt: "Ajustes, aba Suporte. Em Obter ajuda: Documentação (underpressured.app), E-mail (support@underpressured.app), Relatar um problema no GitHub…, uma nota sobre traduções com Contribuir com uma tradução… e Política de Privacidade.",
       },
     ],
   },
@@ -433,10 +429,9 @@ export const sections: readonly Section[] = [
         text: "O app só busca atualizações se você permitir a busca automática ou quando você escolhe Underpressured > Buscar atualizações…. Ele lê um feed no GitHub Pages e baixa do GitHub Releases. Sempre pergunta antes de instalar. Se houver imagens em processamento, espera a fila terminar para instalar e reiniciar.",
       },
       {
-        type: "pendingScreenshot",
-        file: "15-settings-updates.png",
-        caption:
-          "Ajustes, aba Geral na versão do GitHub, com a seção Atualizações e a opção Buscar atualizações automaticamente.",
+        type: "shot",
+        name: "15-settings-updates",
+        alt: "Ajustes, aba Geral na versão do GitHub, rolada até o fim. Abaixo de Lista de arquivos e Presets, a seção Atualizações tem a opção Buscar atualizações automaticamente ativada e um botão Buscar atualizações….",
       },
     ],
   },

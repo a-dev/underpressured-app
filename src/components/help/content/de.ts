@@ -187,10 +187,9 @@ export const sections: readonly Section[] = [
         text: "Die Ordnertaste neben „Kopien exportieren“ öffnet ein Menü mit „Anderen Ordner auswählen…“, „Im Finder anzeigen“ und „Ordner vergessen“. „Ordner vergessen“ schaltet zurück auf „Originale ersetzen“. Liegt der Exportordner auf einer getrennten Festplatte, schlagen Bilder mit „Exportordner nicht verfügbar“ fehl. Schließ die Festplatte wieder an oder wähle einen anderen Ordner.",
       },
       {
-        type: "pendingScreenshot",
-        file: "11-export-folder-menu.png",
-        caption:
-          "Das Menü des Exportordners: „Anderen Ordner auswählen…“, „Im Finder anzeigen“ und „Ordner vergessen“.",
+        type: "shot",
+        name: "11-export-folder-menu",
+        alt: "Das Underpressured-Fenster mit Ausgewogenes JPEG und Kopien exportieren. Das Menü Exportordner: Optimized ist geöffnet und zeigt Anderen Ordner auswählen…, Im Finder anzeigen und Ordner vergessen.",
       },
       {
         type: "p",
@@ -218,10 +217,9 @@ export const sections: readonly Section[] = [
         text: "Die App fragt nicht, wenn du einen ganzen Ordner ablegst, „Kopien exportieren“ verwendest oder das Format gleich bleibt. Nach dem Exportordner fragt sie nur einmal, wenn sie nicht in den zuvor verwendeten Ordner schreiben kann, etwa nach dem Wechsel von der GitHub-Version.",
       },
       {
-        type: "pendingScreenshot",
-        file: "12-grant-access.png",
-        caption:
-          "Das Fenster, das um Zugriff auf einen Ordner bittet, mit der Meldung „Um konvertierte Bilder neben den Originalen zu speichern, braucht Underpressured Zugriff auf …“ und der Taste „Zugriff gewähren“.",
+        type: "shot",
+        name: "12-grant-access",
+        alt: "Ein Ordnerfenster mit dem Text „Um konvertierte Bilder neben den Originalen zu speichern, braucht Underpressured Zugriff auf „Trip photos“.“ Es zeigt drei HEIC-Dateien im Ordner Trip photos sowie die Tasten Abbrechen und Zugriff gewähren.",
       },
     ],
   },
@@ -255,10 +253,9 @@ export const sections: readonly Section[] = [
         text: "Mit „Original“ wird ein HEIC- oder WebP-Bild mit einer Meldung wie „HEIC kann noch nicht geschrieben werden. Wähle JPEG oder PNG zum Konvertieren“ übersprungen. Nimm eine Voreinstellung, die JPEG oder PNG speichert, und leg das Bild erneut ab.",
       },
       {
-        type: "pendingScreenshot",
-        file: "13-conversion-hint.png",
-        caption:
-          "Die Dateiliste mit der Voreinstellung „Web“ nach dem Ablegen von HEIC-Fotos. Die Zeilen sind übersprungen mit „HEIC kann noch nicht geschrieben werden. Wähle JPEG oder PNG zum Konvertieren“.",
+        type: "shot",
+        name: "13-conversion-hint",
+        alt: "Die Dateiliste mit dem Preset Web, das das Originalformat behält. Drei HEIC-Fotos sind als Übersprungen markiert, jeweils mit dem Hinweis, JPEG oder PNG zum Konvertieren zu wählen.",
       },
       {
         type: "p",
@@ -406,10 +403,9 @@ export const sections: readonly Section[] = [
         text: "Der Bereich „Support“ verlinkt auf diese Website, die Support-E-Mail, GitHub-Issues, Übersetzungsbeiträge und die Datenschutzerklärung.",
       },
       {
-        type: "pendingScreenshot",
-        file: "14-settings-support.png",
-        caption:
-          "Einstellungen, Bereich „Support“: „Dokumentation“, „E-Mail“, „Problem auf GitHub melden…“, „Übersetzung beitragen…“ und „Datenschutzerklärung“.",
+        type: "shot",
+        name: "14-settings-support",
+        alt: "Einstellungen, Tab Support. Unter Hilfe: Dokumentation (underpressured.app), E-Mail (support@underpressured.app), Problem auf GitHub melden…, ein Hinweis zu Übersetzungen mit Übersetzung beitragen… und Datenschutzerklärung.",
       },
     ],
   },
@@ -436,10 +432,9 @@ export const sections: readonly Section[] = [
         text: "Die App sucht nur nach Updates, wenn du die automatische Suche erlaubst oder „Underpressured“ > „Nach Updates suchen…“ wählst. Sie liest einen Feed auf GitHub Pages und lädt von GitHub Releases. Vor der Installation fragt sie immer nach. Werden gerade Bilder verarbeitet, wartet sie, bis die Warteschlange abgearbeitet ist, und installiert erst dann und startet neu.",
       },
       {
-        type: "pendingScreenshot",
-        file: "15-settings-updates.png",
-        caption:
-          "Einstellungen, Bereich „Allgemein“ in der GitHub-Version, mit dem Abschnitt „Updates“ und „Automatisch nach Updates suchen“.",
+        type: "shot",
+        name: "15-settings-updates",
+        alt: "Einstellungen, Tab Allgemein in der GitHub-Version, ganz nach unten gescrollt. Unter Dateiliste und Presets enthält der Bereich Updates die eingeschaltete Option Automatisch nach Updates suchen und die Taste Nach Updates suchen….",
       },
     ],
   },

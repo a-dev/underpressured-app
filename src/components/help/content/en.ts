@@ -184,10 +184,9 @@ export const sections: readonly Section[] = [
         text: "The folder button next to Export Copies opens a menu with Choose Another Folder…, Show in Finder, and Forget Folder. Forget Folder switches back to Replace Originals. If the Export folder is on a disk that is disconnected, images fail with “Export folder unavailable”. Reconnect the disk, or choose another folder.",
       },
       {
-        type: "pendingScreenshot",
-        file: "11-export-folder-menu.png",
-        caption:
-          "The Export folder menu: Choose Another Folder…, Show in Finder, and Forget Folder.",
+        type: "shot",
+        name: "11-export-folder-menu",
+        alt: "The Underpressured window with Balanced JPEG and Export Copies selected. The Export folder: Optimized menu is open and lists Choose Another Folder…, Show in Finder, and Forget Folder.",
       },
       {
         type: "p",
@@ -212,10 +211,9 @@ export const sections: readonly Section[] = [
         text: "The app doesn’t ask when you drop a whole folder, when you use Export Copies, or when the format stays the same. It asks for the Export folder only once, if it can’t write to the folder you used before, for example after you move from the GitHub version.",
       },
       {
-        type: "pendingScreenshot",
-        file: "12-grant-access.png",
-        caption:
-          "The panel that asks for access to a folder, with the message “To save converted images next to the originals, Underpressured needs access to…” and the Grant Access button.",
+        type: "shot",
+        name: "12-grant-access",
+        alt: "A folder panel that reads “To save converted images next to the originals, Underpressured needs access to “Trip photos”.” It shows three HEIC files in the Trip photos folder, with Cancel and Grant Access buttons.",
       },
     ],
   },
@@ -244,10 +242,9 @@ export const sections: readonly Section[] = [
         text: "With Original, a HEIC or WebP image is skipped with a message such as “Can’t write HEIC yet. Choose JPEG or PNG to convert”. Pick a preset that saves JPEG or PNG and drop the image again.",
       },
       {
-        type: "pendingScreenshot",
-        file: "13-conversion-hint.png",
-        caption:
-          "The file list with the Web preset after dropping HEIC photos. The rows are skipped with “Can’t write HEIC yet. Choose JPEG or PNG to convert”.",
+        type: "shot",
+        name: "13-conversion-hint",
+        alt: "The file list with the Web preset, which keeps the Original format. Three HEIC photos are marked Skipped, each with the hint “Can't write HEIC yet. Choose JPEG or PNG to convert”. The footer reads 3 images, nothing optimized, 3 skipped.",
       },
       {
         type: "p",
@@ -389,10 +386,9 @@ export const sections: readonly Section[] = [
         text: "The Support tab links to this website, the support email, GitHub issues, translation contributions, and the privacy policy.",
       },
       {
-        type: "pendingScreenshot",
-        file: "14-settings-support.png",
-        caption:
-          "Settings, Support tab: Documentation, Email, Report an Issue on GitHub…, Contribute a Translation…, and Privacy Policy.",
+        type: "shot",
+        name: "14-settings-support",
+        alt: "Settings, Support tab. Under Get Help: Documentation (underpressured.app), Email (support@underpressured.app), Report an Issue on GitHub…, a note about translation reviews with Contribute a Translation…, and Privacy Policy.",
       },
     ],
   },
@@ -419,10 +415,9 @@ export const sections: readonly Section[] = [
         text: "The app checks for updates only if you allow automatic checks, or when you choose Underpressured > Check for Updates…. It reads a feed on GitHub Pages and downloads from GitHub Releases. It always asks before installing. If images are processing, it waits until the queue is done before it installs and restarts.",
       },
       {
-        type: "pendingScreenshot",
-        file: "15-settings-updates.png",
-        caption:
-          "Settings, General tab in the GitHub version, with the Updates section and Automatically check for updates.",
+        type: "shot",
+        name: "15-settings-updates",
+        alt: "Settings, General tab in the GitHub version, scrolled to the end. Below File List and Presets, the Updates section has Automatically check for updates turned on and a Check for Updates… button.",
       },
     ],
   },

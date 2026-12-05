@@ -11,13 +11,18 @@ export const screenshotNames = [
   "08-filter-failed",
   "09-replace-originals",
   "10-settings-general",
+  "11-export-folder-menu",
+  "12-grant-access",
+  "13-conversion-hint",
+  "14-settings-support",
+  "15-settings-updates",
 ] as const;
 
 export type ScreenshotName = (typeof screenshotNames)[number];
 
 /** List only the site languages and the used files: every match ships, used or not. */
 export const screenshotFiles = import.meta.glob<{ default: ImageMetadata }>(
-  "../assets/screenshots/{en-US,es-ES,de-DE,pt-BR,fr-FR,ja,zh-Hans,ar-SA}/{light,dark}/{02-preset-web,03-preset-popover,04-processing,05-finished,07-missing-output,08-filter-failed,09-replace-originals,10-settings-general}.png",
+  "../assets/screenshots/{en-US,es-ES,de-DE,pt-BR,fr-FR,ja,zh-Hans,ar-SA}/{light,dark}/{02-preset-web,03-preset-popover,04-processing,05-finished,07-missing-output,08-filter-failed,09-replace-originals,10-settings-general,11-export-folder-menu,12-grant-access,13-conversion-hint,14-settings-support,15-settings-updates}.png",
   { eager: true },
 );
 

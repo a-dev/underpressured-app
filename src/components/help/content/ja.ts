@@ -187,10 +187,9 @@ export const sections: readonly Section[] = [
         text: "「コピーを書き出す」の隣にあるフォルダボタンを押すと、「別のフォルダを選択…」「Finderで表示」「フォルダの記憶を解除」のメニューが開きます。「フォルダの記憶を解除」を選ぶと「オリジナルを置き換える」に戻ります。書き出し先フォルダのあるディスクが接続されていない場合、画像は「書き出し先フォルダを利用できません」で失敗します。ディスクを接続し直すか、別のフォルダを選んでください。",
       },
       {
-        type: "pendingScreenshot",
-        file: "11-export-folder-menu.png",
-        caption:
-          "書き出し先フォルダのメニュー。「別のフォルダを選択…」「Finderで表示」「フォルダの記憶を解除」がある。",
+        type: "shot",
+        name: "11-export-folder-menu",
+        alt: "バランス JPEG と「コピーを書き出す」を選んだ Underpressured のウインドウ。「書き出し先フォルダ：Optimized」メニューが開き、「別のフォルダを選択…」「Finderで表示」「フォルダの記憶を解除」が表示されています。",
       },
       {
         type: "p",
@@ -215,10 +214,9 @@ export const sections: readonly Section[] = [
         text: "フォルダごとドロップした場合、「コピーを書き出す」を使う場合、形式が変わらない場合は、アクセスを求めません。書き出し先フォルダについては、以前使っていたフォルダに書き込めないとき（GitHub版から移行した直後など）に一度だけ求めます。",
       },
       {
-        type: "pendingScreenshot",
-        file: "12-grant-access.png",
-        caption:
-          "フォルダへのアクセスを求めるパネル。「変換した画像をオリジナルの隣に保存するには、Underpressuredに…へのアクセスを許可する必要があります。」というメッセージと、「アクセスを許可」ボタンがある。",
+        type: "shot",
+        name: "12-grant-access",
+        alt: "「変換した画像をオリジナルの隣に保存するには、Underpressuredに「Trip photos」へのアクセスを許可する必要があります。」と表示されたフォルダパネル。Trip photos フォルダ内の HEIC ファイル 3 つと、「キャンセル」「アクセスを許可」ボタンが見えます。",
       },
     ],
   },
@@ -252,10 +250,9 @@ export const sections: readonly Section[] = [
         text: "「元の形式」では、HEICやWebPの画像は「HEIC形式での保存にはまだ対応していません。JPEGかPNGを選んで変換してください」のようなメッセージとともにスキップされます。JPEGかPNGで保存するプリセットを選び、画像をもう一度ドロップしてください。",
       },
       {
-        type: "pendingScreenshot",
-        file: "13-conversion-hint.png",
-        caption:
-          "HEICの写真をドロップしたあとの、「Web」プリセットでのファイルリスト。各行は「HEIC形式での保存にはまだ対応していません。JPEGかPNGを選んで変換してください」としてスキップされている。",
+        type: "shot",
+        name: "13-conversion-hint",
+        alt: "元の形式を保つ Web プリセットのファイルリスト。3 つの HEIC 写真が「スキップ済み」になり、変換するには JPEG か PNG を選ぶよう案内が表示されています。",
       },
       {
         type: "p",
@@ -400,10 +397,9 @@ export const sections: readonly Section[] = [
         text: "「サポート」タブには、このWebサイト、サポートのメール、GitHubのIssue、翻訳への協力、プライバシーポリシーへのリンクがあります。",
       },
       {
-        type: "pendingScreenshot",
-        file: "14-settings-support.png",
-        caption:
-          "設定の「サポート」タブ。「ドキュメント」「メール」「GitHubで問題を報告…」「翻訳に協力…」「プライバシーポリシー」がある。",
+        type: "shot",
+        name: "14-settings-support",
+        alt: "設定の「サポート」タブ。「ヘルプを表示」に、ドキュメント（underpressured.app）、メール（support@underpressured.app）、「GitHubで問題を報告…」、翻訳についての説明と「翻訳に協力…」、「プライバシーポリシー」が並んでいます。",
       },
     ],
   },
@@ -430,10 +426,9 @@ export const sections: readonly Section[] = [
         text: "アプリがアップデートを確認するのは、自動確認を許可した場合か、「Underpressured」>「アップデートを確認…」を選んだときだけです。GitHub Pagesのフィードを読み、GitHub Releasesからダウンロードします。インストールの前には必ず確認します。画像の処理中は、キューが終わるのを待ってからインストールして再起動します。",
       },
       {
-        type: "pendingScreenshot",
-        file: "15-settings-updates.png",
-        caption:
-          "GitHub版の設定の「一般」タブ。「アップデート」セクションと「アップデートを自動的に確認」がある。",
+        type: "shot",
+        name: "15-settings-updates",
+        alt: "GitHub 版の設定「一般」タブを最後までスクロールした状態。ファイルリストとプリセットの下の「アップデート」セクションで、「アップデートを自動的に確認」がオンになり、「アップデートを確認…」ボタンがあります。",
       },
     ],
   },
