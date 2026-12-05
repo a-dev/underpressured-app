@@ -1,5 +1,6 @@
 ---
 import atoms from "#styles/atoms.module.css";
+import DataTable from "../data-table.astro";
 import RichText from "../rich-text.astro";
 import Screenshot from "../screenshot.astro";
 import type { Block } from "./content";
@@ -34,30 +35,7 @@ const shotSizes = "(width <= 60rem) calc(100vw - 4rem), 52rem";
             </ul>
           );
         case "table":
-          return (
-            <div class={styles.tableWrap}>
-              <table class={styles.table}>
-                <thead>
-                  <tr>
-                    {block.head.map((cell) => (
-                      <th scope="col">{cell}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {block.rows.map((row) => (
-                    <tr>
-                      {row.map((cell) => (
-                        <td>
-                          <RichText text={cell} />
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          );
+          return <DataTable table={block.table} hideCaption />;
         case "shot":
           return (
             <Screenshot class={styles.shot} name={block.name} alt={block.alt} sizes={shotSizes} />

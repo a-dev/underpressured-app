@@ -9,7 +9,7 @@ import { benchmarkLibraryLinks, referenceLinks } from "../config/links";
 import type { Table } from "../types/table";
 import { parseRichText, toPlainText } from "./rich-text";
 
-const tableTexts = (table: Table) => [table.caption, ...table.rows.flatMap((row) => row.slice(1))];
+const tableTexts = (table: Table) => [table.caption, ...table.rows.flat()];
 
 const benchmarkTexts = [
   benchmarks.intro,
@@ -35,7 +35,7 @@ const helpTexts = help.sections.flatMap((section) =>
       case "list":
         return [...block.items];
       case "table":
-        return block.rows.flat();
+        return tableTexts(block.table);
       case "shot":
       case "pending":
         return [];

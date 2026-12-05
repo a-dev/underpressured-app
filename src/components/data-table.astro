@@ -1,4 +1,5 @@
 ---
+import atoms from "#styles/atoms.module.css";
 import type { Table } from "../shared/types/table";
 import RichText from "./rich-text.astro";
 import styles from "./data-table.module.css";
@@ -6,82 +7,54 @@ import styles from "./data-table.module.css";
 interface Props {
   table: Table;
   hideCaption?: boolean;
+  cellWrap?: Table["cellWrap"];
 }
 
 const { caption, columns, rows, pickRow } = Astro.props.table;
 const { hideCaption = false } = Astro.props;
+const cellWrap = Astro.props.cellWrap ?? Astro.props.table.cellWrap ?? "nowrap";
+
+const CELL_WRAP = {
+  nowrap: undefined,
+  wrap: styles.cellWrap,
+} as const;
+const cellWrapClass = CELL_WRAP[cellWrap];
 ---
 
 <div class={styles.root}>
-  <div
-    class={styles.scroller}
-    data-table-scroller
-    tabindex="0"
-  >
-  <table class={styles.table}>
-    <caption class:list={[styles.caption, hideCaption && styles.captionHidden]}><RichText text={caption} /></caption>
-    <thead>
-      <tr>
-        {columns.map((column) => <th scope="col" class={styles.head}>{column}</th>)}
-      </tr>
-    </thead>
-    <tbody class={styles.body}>
-      {
-        rows.map((row, index) => (
-          <tr class:list={[index === pickRow && styles.pick]}>
-            {row.map((cell, column) =>
-              column === 0 ? (
-                <th scope="row" class={styles.rowHead}>
-                  {cell}
-                </th>
-              ) : (
-                <td class={styles.cell}><RichText text={cell} /></td>
-              ),
-            )}
-          </tr>
-        ))
-      }
-    </tbody>
-  </table>
+  <div class={styles.scroller} data-table-scroller>
+    <table class={styles.table}>
+      <caption class:list={[styles.caption, hideCaption && atoms.visuallyHidden]}>
+        <RichText text={caption} />
+      </caption>
+      <thead>
+        <tr>
+          {columns.map((column) => <th scope="col" class={styles.head}>{column}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row, index) => (
+            <tr class:list={[styles.row, index === pickRow && styles.pick]}>
+              {row.map((cell, column) =>
+                column === 0 ? (
+                  <th scope="row" class={styles.rowHead}>
+                    <RichText text={cell} />
+                  </th>
+                ) : (
+                  <td class:list={[styles.cell, cellWrapClass]}>
+                    <RichText text={cell} />
+                  </td>
+                ),
+              )}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
   </div>
 </div>
 
 <script>
-  const scrollers = document.querySelectorAll<HTMLElement>("[data-table-scroller]");
-
-  const updateFocusability = (scroller: HTMLElement) => {
-    const isScrollable = scroller.scrollWidth > scroller.clientWidth;
-
-    if (isScrollable) {
-      const label = scroller.querySelector("caption")?.textContent?.trim();
-      scroller.tabIndex = 0;
-      scroller.setAttribute("role", "region");
-      if (label) {
-        scroller.setAttribute("aria-label", label);
-      }
-    } else {
-      scroller.removeAttribute("tabindex");
-      scroller.removeAttribute("role");
-      scroller.removeAttribute("aria-label");
-    }
-  };
-
-  const resizeObserver = new ResizeObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.target instanceof HTMLElement) {
-        updateFocusability(entry.target);
-      }
-    }
-  });
-
-  for (const scroller of scrollers) {
-    updateFocusability(scroller);
-    resizeObserver.observe(scroller);
-  }
-
-  document.fonts.ready.then(() => {
-    for (const scroller of scrollers) {
-      updateFocusability(scroller);
-    }
-  });
+  import "../scripts/data-table";
 </script>

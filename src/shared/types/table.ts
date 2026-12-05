@@ -3,4 +3,5 @@ export type Table = {
   columns: readonly string[];
   rows: readonly (readonly string[])[];
   pickRow?: number;
+  cellWrap?: "nowrap" | "wrap";
 };

@@ -4,13 +4,14 @@
  */
 
 import { siteConfig } from "../../shared/config/site";
+import type { Table } from "../../shared/types/table";
 import type { ScreenshotName } from "../screenshots";
 
 export type Block =
   | { type: "p"; text: string }
   | { type: "h3"; text: string }
   | { type: "list"; items: readonly string[] }
-  | { type: "table"; head: readonly string[]; rows: readonly (readonly string[])[] }
+  | { type: "table"; table: Table }
   | { type: "shot"; name: ScreenshotName; alt: string }
   /** A screenshot that docs/help-screenshots.md asks for and the repo does not have yet. */
   | { type: "pending"; file: string; caption: string };
@@ -112,13 +113,16 @@ export const sections: readonly Section[] = [
       },
       {
         type: "table",
-        head: ["Preset", "Quality", "Long edge", "Output", "Metadata"],
-        rows: [
-          ["Balanced JPEG", "80", "No limit", "JPEG", "Removed"],
-          ["Web", "80", "2048 px", "Original", "Removed"],
-          ["Small", "60", "1080 px", "Original", "Removed"],
-          ["Screenshots PNG", "70", "No limit", "PNG", "Kept"],
-        ],
+        table: {
+          caption: "Starter presets",
+          columns: ["Preset", "Quality", "Long edge", "Output", "Metadata"],
+          rows: [
+            ["Balanced JPEG", "80", "No limit", "JPEG", "Removed"],
+            ["Web", "80", "2048 px", "Original", "Removed"],
+            ["Small", "60", "1080 px", "Original", "Removed"],
+            ["Screenshots PNG", "70", "No limit", "PNG", "Kept"],
+          ],
+        },
       },
       {
         type: "p",
@@ -241,12 +245,15 @@ export const sections: readonly Section[] = [
       },
       {
         type: "table",
-        head: ["You drop", "Original", "JPEG", "PNG"],
-        rows: [
-          ["JPEG", "JPEG", "JPEG", "PNG"],
-          ["PNG", "PNG", "JPEG, transparent areas turn white", "PNG"],
-          ["HEIC, WebP, TIFF, AVIF, JPEG XL", "Skipped, with a hint to convert", "JPEG", "PNG"],
-        ],
+        table: {
+          caption: "Output format by input format",
+          columns: ["You drop", "Original", "JPEG", "PNG"],
+          rows: [
+            ["JPEG", "JPEG", "JPEG", "PNG"],
+            ["PNG", "PNG", "JPEG, transparent areas turn white", "PNG"],
+            ["HEIC, WebP, TIFF, AVIF, JPEG XL", "Skipped, with a hint to convert", "JPEG", "PNG"],
+          ],
+        },
       },
       {
         type: "p",
@@ -310,16 +317,19 @@ export const sections: readonly Section[] = [
       },
       {
         type: "table",
-        head: ["Icon", "Meaning"],
-        rows: [
-          ["Clock", "Waiting"],
-          ["Spinner", "Processing"],
-          ["Thumbnail", "Optimized"],
-          ["Faded thumbnail", "Skipped, already optimized with these settings"],
-          ["Gray circle", "Skipped for another reason, or cancelled"],
-          ["Orange warning", "Failed. The reason is on the right side of the row."],
-          ["Gray info icon", "The saved file was moved or deleted after processing."],
-        ],
+        table: {
+          caption: "Row status icons",
+          columns: ["Icon", "Meaning"],
+          rows: [
+            ["Clock", "Waiting"],
+            ["Spinner", "Processing"],
+            ["Thumbnail", "Optimized"],
+            ["Faded thumbnail", "Skipped, already optimized with these settings"],
+            ["Gray circle", "Skipped for another reason, or cancelled"],
+            ["Orange warning", "Failed. The reason is on the right side of the row."],
+            ["Gray info icon", "The saved file was moved or deleted after processing."],
+          ],
+        },
       },
       {
         type: "p",
@@ -465,19 +475,22 @@ export const sections: readonly Section[] = [
     blocks: [
       {
         type: "table",
-        head: ["Shortcut", "Action"],
-        rows: [
-          ["<kbd>⌘O</kbd>", "Choose files or folders"],
-          ["<kbd>⌘1</kbd> to <kbd>⌘9</kbd>", "Switch to one of the first nine presets"],
-          ["<kbd>⌘Z</kbd>", "Undo a preset change"],
-          ["<kbd>⇧⌘Z</kbd>", "Redo a preset change"],
-          ["<kbd>⌘.</kbd>", "Cancel the queue"],
-          ["<kbd>Space</kbd>", "Quick Look the selected files"],
-          ["<kbd>Return</kbd>", "Open the selected files"],
-          ["<kbd>↑</kbd> <kbd>↓</kbd>", "Move through the file list"],
-          ["<kbd>⌘,</kbd>", "Open Settings"],
-          ["<kbd>⌘?</kbd>", "Open Underpressured Help"],
-        ],
+        table: {
+          caption: "Keyboard shortcuts",
+          columns: ["Shortcut", "Action"],
+          rows: [
+            ["<kbd>⌘O</kbd>", "Choose files or folders"],
+            ["<kbd>⌘1</kbd> to <kbd>⌘9</kbd>", "Switch to one of the first nine presets"],
+            ["<kbd>⌘Z</kbd>", "Undo a preset change"],
+            ["<kbd>⇧⌘Z</kbd>", "Redo a preset change"],
+            ["<kbd>⌘.</kbd>", "Cancel the queue"],
+            ["<kbd>Space</kbd>", "Quick Look the selected files"],
+            ["<kbd>Return</kbd>", "Open the selected files"],
+            ["<kbd>↑</kbd> <kbd>↓</kbd>", "Move through the file list"],
+            ["<kbd>⌘,</kbd>", "Open Settings"],
+            ["<kbd>⌘?</kbd>", "Open Underpressured Help"],
+          ],
+        },
       },
     ],
   },
@@ -491,66 +504,73 @@ export const sections: readonly Section[] = [
       },
       {
         type: "table",
-        head: ["Message", "What to do"],
-        rows: [
-          [
-            "Already in the queue",
-            "The same file is already waiting or processing. Nothing to do.",
+        table: {
+          caption: "Troubleshooting messages",
+          cellWrap: "wrap",
+          columns: ["Message", "What to do"],
+          rows: [
+            [
+              "Already in the queue",
+              "The same file is already waiting or processing. Nothing to do.",
+            ],
+            [
+              "Already optimal",
+              "A smaller file wasn’t possible with these settings, so the original stays. Try a lower quality or a resize rule.",
+            ],
+            [
+              "Already optimized with these settings",
+              "Underpressured saved this file earlier with the same settings. Change the preset to process it again.",
+            ],
+            [
+              "Can’t write HEIC yet. Choose JPEG or PNG to convert",
+              "The preset uses Original. Choose a preset that saves JPEG or PNG.",
+            ],
+            [
+              "Unsupported: GIF",
+              "GIF, RAW, animated images, and multi-page TIFFs aren’t supported.",
+            ],
+            [
+              "Can’t read this image",
+              "macOS can’t decode the file. It may be damaged. Try opening it in Preview.",
+            ],
+            [
+              "File changed while processing",
+              "Another app changed the original. Drop it again when that app is done.",
+            ],
+            [
+              "File or folder no longer exists",
+              "The file was moved or deleted before it was processed.",
+            ],
+            [
+              "Export folder unavailable",
+              "The Export folder is missing, or its disk is disconnected. Reconnect it or choose another folder.",
+            ],
+            [
+              "No permission to access this file or folder",
+              "In the Mac App Store version, drop the folder instead of the file, or click Grant Access when asked. Otherwise, check the file’s permissions in Finder.",
+            ],
+            [
+              "No Trash on this volume",
+              "This disk has no Trash. Turn off Move original to Trash, or use Export Copies.",
+            ],
+            [
+              "Not enough disk space",
+              "Free up space on the destination disk and drop the files again.",
+            ],
+            [
+              "Output saved; couldn’t remove the original",
+              "The converted file is saved, but the original is still there. Delete it yourself.",
+            ],
+            [
+              "Couldn’t preserve Lossless JPEG quality",
+              "Try again. If it keeps happening, turn off Lossless.",
+            ],
+            [
+              "Couldn’t encode this image (codec error)",
+              "Try again. If it keeps happening, send the image to support.",
+            ],
           ],
-          [
-            "Already optimal",
-            "A smaller file wasn’t possible with these settings, so the original stays. Try a lower quality or a resize rule.",
-          ],
-          [
-            "Already optimized with these settings",
-            "Underpressured saved this file earlier with the same settings. Change the preset to process it again.",
-          ],
-          [
-            "Can’t write HEIC yet. Choose JPEG or PNG to convert",
-            "The preset uses Original. Choose a preset that saves JPEG or PNG.",
-          ],
-          ["Unsupported: GIF", "GIF, RAW, animated images, and multi-page TIFFs aren’t supported."],
-          [
-            "Can’t read this image",
-            "macOS can’t decode the file. It may be damaged. Try opening it in Preview.",
-          ],
-          [
-            "File changed while processing",
-            "Another app changed the original. Drop it again when that app is done.",
-          ],
-          [
-            "File or folder no longer exists",
-            "The file was moved or deleted before it was processed.",
-          ],
-          [
-            "Export folder unavailable",
-            "The Export folder is missing, or its disk is disconnected. Reconnect it or choose another folder.",
-          ],
-          [
-            "No permission to access this file or folder",
-            "In the Mac App Store version, drop the folder instead of the file, or click Grant Access when asked. Otherwise, check the file’s permissions in Finder.",
-          ],
-          [
-            "No Trash on this volume",
-            "This disk has no Trash. Turn off Move original to Trash, or use Export Copies.",
-          ],
-          [
-            "Not enough disk space",
-            "Free up space on the destination disk and drop the files again.",
-          ],
-          [
-            "Output saved; couldn’t remove the original",
-            "The converted file is saved, but the original is still there. Delete it yourself.",
-          ],
-          [
-            "Couldn’t preserve Lossless JPEG quality",
-            "Try again. If it keeps happening, turn off Lossless.",
-          ],
-          [
-            "Couldn’t encode this image (codec error)",
-            "Try again. If it keeps happening, send the image to support.",
-          ],
-        ],
+        },
       },
       { type: "h3", text: "A file got bigger" },
       {
