@@ -8,23 +8,17 @@ type Props = {
   label: string;
   items: readonly NavItem[];
   extraLink?: NavLink;
-  numbered?: boolean;
 };
 
-const { label, items, extraLink, numbered = true } = Astro.props;
+const { label, items, extraLink } = Astro.props;
 ---
 
 <nav class={styles.root} aria-label={label}>
   <ol class={styles.list} data-docs-nav>
     {
-      items.map((item, index) => (
+      items.map((item) => (
         <li>
           <a class={styles.link} href={`#${item.id}`}>
-            {numbered && (
-              <span class={styles.number} aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-            )}
             {item.icon && <img class={styles.icon} src={item.icon} alt="" width="20" height="20" />}
             {item.title}
           </a>

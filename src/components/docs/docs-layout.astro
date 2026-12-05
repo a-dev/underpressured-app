@@ -7,15 +7,14 @@ type Props = {
   navLabel: string;
   items: readonly NavItem[];
   extraLink?: NavLink;
-  numbered?: boolean;
 };
 
-const { title, navLabel, items, extraLink, numbered } = Astro.props;
+const { title, navLabel, items, extraLink } = Astro.props;
 ---
 
 <div class={styles.layout}>
   <aside class={styles.sidebar}>
-    <DocsNav label={navLabel} items={items} extraLink={extraLink} numbered={numbered} />
+    <DocsNav label={navLabel} items={items} extraLink={extraLink} />
   </aside>
 
   <article class={styles.article}>

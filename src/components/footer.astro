@@ -1,22 +1,38 @@
 ---
 import styles from "./footer.module.css";
+
+const links = [
+  { href: "/help", label: "Help", hint: "Guides and answers" },
+  { href: "/compare", label: "Compare", hint: "How it stacks up" },
+  { href: "/benchmarks", label: "Benchmarks", hint: "Speed and size results" },
+  { href: "/support", label: "Support", hint: "Write to the developer" },
+  { href: "/privacy", label: "Privacy", hint: "What stays on your Mac" },
+];
 ---
 
 <footer class={styles.root}>
+  <nav class={styles.nav} aria-label="Footer">
+    <ul class={styles.cards}>
+      {
+        links.map(({ href, label, hint }) => (
+          <li>
+            <a class={styles.card} href={href}>
+              <span class={styles.cardLabel}>
+                {label}
+                <span class={styles.arrow} aria-hidden="true">→</span>
+              </span>
+              <span class={styles.cardHint}>{hint}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
   <p class={styles.text}>
     <span>MIT License, 2026</span>
     <span aria-hidden="true">•</span>
     <span>built by <a class={styles.link} href="https://github.com/a-dev">@a-dev</a></span>
-    <span aria-hidden="true">•</span>
-    <a class={styles.link} href="/benchmarks">Benchmarks</a>
-    <span aria-hidden="true">•</span>
-    <a class={styles.link} href="/compare">Compare</a>
-    <span aria-hidden="true">•</span>
-    <a class={styles.link} href="/help">Help</a>
-    <span aria-hidden="true">•</span>
-    <a class={styles.link} href="/support">Support</a>
-    <span aria-hidden="true">•</span>
-    <a class={styles.link} href="/privacy">Privacy</a>
     <span aria-hidden="true">•</span>
     <a class={styles.link} href="https://github.com/a-dev/underpressured">GitHub</a>
   </p>

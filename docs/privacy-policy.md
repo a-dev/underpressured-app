@@ -52,4 +52,4 @@ If this policy changes, we'll update this page and the date at the top. Changes 
 
 ## Creator
 
-Underpressured is made by Andrei Dementev.
+Underpressured is made by [a-dev](https://github.com/a-dev).

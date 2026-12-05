@@ -1,57 +1,62 @@
 @layer ui {
   .column {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
     justify-self: center;
-    inline-size: 100%;
-    max-inline-size: 46rem;
-    padding-block: 2rem 3rem;
-  }
 
-  .brand {
-    padding-block: 1rem 3rem;
+    inline-size: 100%;
+    max-inline-size: 44rem;
+    padding-block-start: 1rem;
   }
 
   .header {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    padding-block-end: 2rem;
-  }
-
-  .title {
-    font-size: clamp(1.5rem, 3vw, 2.25rem);
-    font-weight: 700;
-    line-height: 1.2;
+    gap: 1.25rem;
   }
 
   .lead {
     font-size: clamp(1.125rem, 1.8vw, 1.3125rem);
-    line-height: 1.5;
+    line-height: 1.55;
+    text-wrap: pretty;
   }
 
   .section {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    padding-block-end: 2rem;
   }
 
-  .section-title {
-    font-size: 1.25rem;
+  .subheading {
+    font-size: 1.375rem;
     font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .text {
+    font-size: 1.125rem;
+    line-height: 1.65;
   }
 
   .link {
     color: var(--color-fg-primary);
+    text-decoration-color: var(--color-accent-primary);
+    text-decoration-thickness: 2px;
     text-underline-offset: 0.2em;
+  }
+
+  .link:hover {
+    color: var(--color-fg-accent);
   }
 
   .form {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.75rem;
 
-    padding-block: 2rem;
-    border-block: 1px solid var(--color-border-subtle);
+    padding-block-start: 2rem;
+    border-block-start: 3px solid var(--color-border-strong);
   }
 
   .field {
@@ -61,7 +66,8 @@
   }
 
   .label {
-    font-weight: 600;
+    font-size: 1.125rem;
+    font-weight: 700;
   }
 
   .hint,
@@ -75,11 +81,12 @@
   .message {
     inline-size: 100%;
     min-block-size: 3rem;
-    padding: 0.75rem;
-    border: 1px solid var(--color-border-strong);
-    border-radius: 0.375rem;
+    padding: 0.75rem 1rem;
+    border: 3px solid var(--color-border-strong);
+    border-radius: 0.625rem;
 
     font: inherit;
+    font-size: 1.125rem;
     color: var(--color-fg-primary);
 
     background-color: var(--color-bg-canvas);
@@ -95,21 +102,35 @@
 
     align-self: flex-start;
 
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--color-fg-primary);
-    border-radius: 0.375rem;
+    block-size: 3rem;
+    padding-inline: 1.5rem;
+    border: 3px solid var(--color-border-strong);
+    border-radius: 0.625rem;
 
     font: inherit;
-    font-weight: 600;
-    color: var(--color-fg-on-accent);
+    font-weight: 700;
+    color: var(--color-fg-primary);
 
-    background-color: var(--color-fg-primary);
+    background-color: var(--color-accent-primary);
+  }
+
+  /* Same pressed-in offset shadow as the download links on the home page. */
+  .raised {
+    box-shadow: 0.25rem 0.25rem 0 var(--color-border-strong);
+    transition:
+      translate 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .raised:hover:enabled {
+    translate: 0.125rem 0.125rem;
+    box-shadow: 0.125rem 0.125rem 0 var(--color-border-strong);
   }
 
   .input:focus-visible,
   .message:focus-visible,
   .submit:focus-visible {
-    outline: 2px solid var(--color-fg-primary);
+    outline: 3px solid var(--color-accent-primary);
     outline-offset: 2px;
   }
 
@@ -118,16 +139,28 @@
     opacity: 0.7;
   }
 
-  .status:not(:empty) {
-    margin-block-start: 1rem;
+  .after {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .status {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .status:empty {
+    display: none;
   }
 
   .notice {
-    margin-block-start: 1.5rem;
     font-size: 0.875rem;
   }
 
-  .no-script {
-    margin-block-start: 1rem;
+  @media (prefers-reduced-motion: reduce) {
+    .raised {
+      transition: none;
+    }
   }
 }
