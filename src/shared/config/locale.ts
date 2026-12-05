@@ -18,6 +18,7 @@ export const siteLanguages = {
   pt: { locale: "pt-BR", ogLocale: "pt_BR", name: "Português" },
   fr: { locale: "fr-FR", ogLocale: "fr_FR", name: "Français" },
   ja: { locale: "ja", ogLocale: "ja_JP", name: "日本語" },
+  zh: { locale: "zh-Hans", ogLocale: "zh_CN", name: "简体中文" },
 } as const satisfies Record<string, { locale: Locale; ogLocale: string; name: string }>;
 
 export type Lang = keyof typeof siteLanguages;

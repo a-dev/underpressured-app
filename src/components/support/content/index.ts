@@ -6,9 +6,10 @@ import * as es from "./es";
 import * as fr from "./fr";
 import * as ja from "./ja";
 import * as pt from "./pt";
+import * as zh from "./zh";
 
 export type SupportContent = Localized<typeof en>;
 
-const byLang: Record<Lang, SupportContent> = { en, es, de, pt, fr, ja };
+const byLang: Record<Lang, SupportContent> = { en, es, de, pt, fr, ja, zh };
 
 export const supportContent = (lang: Lang): SupportContent => byLang[lang];

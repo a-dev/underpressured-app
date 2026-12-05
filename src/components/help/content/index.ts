@@ -8,10 +8,11 @@ import * as fr from "./fr";
 import * as ja from "./ja";
 import * as pt from "./pt";
 import type { Block } from "./types";
+import * as zh from "./zh";
 
 export type * from "./types";
 export type HelpContent = Localized<typeof en, ScreenshotName | Block["type"]>;
 
-const byLang: Record<Lang, HelpContent> = { en, es, de, pt, fr, ja };
+const byLang: Record<Lang, HelpContent> = { en, es, de, pt, fr, ja, zh };
 
 export const helpContent = (lang: Lang): HelpContent => byLang[lang];
