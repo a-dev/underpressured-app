@@ -1,0 +1,39 @@
+---
+import DocsSection from "../docs/docs-section.astro";
+import styles from "./compare-app.module.css";
+
+type Props = {
+  id: string;
+  name: string;
+  summary: string;
+  good: readonly string[];
+  mind: readonly string[];
+  link: { text: string; href: string; external?: boolean };
+};
+
+const { id, name, summary, good, mind, link } = Astro.props;
+---
+
+<DocsSection id={id} title={name}>
+  <div class={styles.root}>
+    <p>{summary}</p>
+
+    <h3 class={styles.label}>Good at</h3>
+    <ul class={styles.list}>
+      {good.map((item) => <li>{item}</li>)}
+    </ul>
+
+    <h3 class={styles.label}>Keep in mind</h3>
+    <ul class={styles.list}>
+      {mind.map((item) => <li>{item}</li>)}
+    </ul>
+
+    <a
+      class={styles.link}
+      href={link.href}
+      {...(link.external ? { target: "_blank", rel: "noopener" } : {})}
+    >
+      {link.text}
+    </a>
+  </div>
+</DocsSection>

@@ -1,16 +1,17 @@
 ---
 import styles from "./docs-nav.module.css";
 
-export type NavItem = { id: string; title: string };
+export type NavItem = { id: string; title: string; icon?: string };
 export type NavLink = { text: string; href: string };
 
 type Props = {
   label: string;
   items: readonly NavItem[];
   extraLink: NavLink;
+  numbered?: boolean;
 };
 
-const { label, items, extraLink } = Astro.props;
+const { label, items, extraLink, numbered = true } = Astro.props;
 ---
 
 <nav class={styles.root} aria-label={label}>
@@ -19,9 +20,12 @@ const { label, items, extraLink } = Astro.props;
       items.map((item, index) => (
         <li>
           <a class={styles.link} href={`#${item.id}`}>
-            <span class={styles.number} aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </span>
+            {numbered && (
+              <span class={styles.number} aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            )}
+            {item.icon && <img class={styles.icon} src={item.icon} alt="" width="20" height="20" />}
             {item.title}
           </a>
         </li>
@@ -39,7 +43,18 @@ const { label, items, extraLink } = Astro.props;
     return target ? [{ link, target }] : [];
   });
 
+  // A long list scrolls inside the sticky sidebar, so the current link must stay visible there.
+  function reveal(link: HTMLAnchorElement) {
+    const pane = link.closest("aside");
+    if (!pane || link.offsetParent !== pane || pane.scrollHeight <= pane.clientHeight) return;
+    const top = link.offsetTop;
+    const bottom = top + link.offsetHeight;
+    if (top < pane.scrollTop) pane.scrollTop = top;
+    else if (bottom > pane.scrollTop + pane.clientHeight) pane.scrollTop = bottom - pane.clientHeight;
+  }
+
   let frame = 0;
+  let shown: HTMLAnchorElement | undefined;
   function update() {
     frame = 0;
     const line = window.innerHeight * 0.35;
@@ -50,6 +65,10 @@ const { label, items, extraLink } = Astro.props;
     for (const { link } of targets) {
       if (link === current?.link) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
+    }
+    if (current && current.link !== shown) {
+      shown = current.link;
+      reveal(shown);
     }
   }
 

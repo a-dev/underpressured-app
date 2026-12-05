@@ -4,33 +4,23 @@ export const lastChecked = { iso: "2026-11-19", label: "19 November 2026" } as c
 
 export const title = "Which Mac image compressor should you use?";
 
+export const page = {
+  navLabel: "Comparison topics",
+  back: { text: "← Underpressured overview", href: "/" },
+  overview: { id: "overview", title: "Overview" },
+  features: { id: "features", title: "Features list" },
+  fit: { id: "fit", title: "Where Underpressured fits" },
+  limits: { id: "limits", title: "When another app is a better choice" },
+  faq: { id: "questions", title: "Questions" },
+  try: { id: "try", title: "Try it on your own folder" },
+} as const;
+
 export const intro = [
   "This page compares ten tools that make images smaller on a Mac, including ImageOptim, Clop, Zipic, and Squoosh. For each one, you'll find what it does well and how much it costs. Underpressured, the app I make, is included too, and so are the cases where you'd be better off with something else.",
 ] as const;
 
 export const disclosure =
   "I make Underpressured. Nobody paid to be listed or left out. Every fact about another app comes from that app's own website (link at the end of its description) and my own experience.";
-
-export type Pick = { need: string; apps: string };
-
-export const picks: readonly Pick[] = [
-  { need: "Optimize files losslessly, for free, on an older or Intel Mac", apps: "ImageOptim" },
-  {
-    need: "Turn iPhone HEIC photos into JPEG and nothing more",
-    apps: "iMazing Converter or Finder's Convert Image",
-  },
-  { need: "Compress images as you copy or drag them", apps: "Clop" },
-  { need: "Get WebP, AVIF, or JPEG XL output with lots of automation", apps: "Zipic or Clop" },
-  { need: "Compress video and PDFs as well as images", apps: "Clop or Compresto" },
-  { need: "Optimize photos from inside Lightroom or Photoshop", apps: "JPEGmini" },
-  { need: "Compress on a computer where you can't install anything", apps: "TinyPNG or Squoosh" },
-  { need: "Tune a single image by eye", apps: "Squoosh" },
-  { need: "Watermark, crop, and rename hundreds of files at once", apps: "XnConvert" },
-  {
-    need: "Resize and compress whole folders from one simple window, with saved presets, for free",
-    apps: "Underpressured",
-  },
-];
 
 export const table: Table = {
   caption: "Mac image compressors at a glance",
@@ -154,6 +144,7 @@ export type Tool = {
   id: string;
   name: string;
   url: string;
+  icon: string;
   summary: string;
   good: readonly string[];
   mind: readonly string[];
@@ -164,6 +155,7 @@ export const tools: readonly Tool[] = [
     id: "imageoptim",
     name: "ImageOptim",
     url: "https://imageoptim.com/mac",
+    icon: "/images/compare/imageoptim.png",
     summary:
       "ImageOptim is probably the best-known image optimizer for Mac. It's free and open source (GPL) and has been around for years. Drop images on it and it recompresses them in place with a set of well-known tools: MozJPEG, pngquant, Zopfli, Pngcrush, SVGO, and others. It is lossless by default, and lossy compression is a setting.",
     good: [
@@ -182,6 +174,7 @@ export const tools: readonly Tool[] = [
     id: "imazing-converter",
     name: "iMazing Converter",
     url: "https://imazing.com/converter",
+    icon: "/images/compare/imazing-converter.png",
     summary:
       "A free converter from the makers of iMazing. It solves one problem very well: iPhone photos in HEIC and videos in HEVC that other apps and people can't open.",
     good: [
@@ -195,6 +188,7 @@ export const tools: readonly Tool[] = [
     id: "clop",
     name: "Clop",
     url: "https://lowtechguys.com/clop/",
+    icon: "/images/compare/clop.png",
     summary:
       "A Mac utility built around compressing files on the move. Copy an image and Clop compresses it right on the clipboard, so you paste a smaller file. Drag files onto its drop zone, which you can call up at the cursor, to compress or convert them. It also handles video and PDFs, and everything runs locally.",
     good: [
@@ -214,6 +208,7 @@ export const tools: readonly Tool[] = [
     id: "zipic",
     name: "Zipic",
     url: "https://zipic.app/",
+    icon: "/images/compare/zipic.png",
     summary: "A polished Mac compressor with a long feature list and many ways to automate it.",
     good: [
       "Many formats: JPEG, PNG, WebP, HEIC, AVIF, JPEG XL, TIFF, GIF, SVG, PDF, and more.",
@@ -228,6 +223,7 @@ export const tools: readonly Tool[] = [
     id: "compresto",
     name: "Compresto",
     url: "https://compresto.app/",
+    icon: "/images/compare/compresto.png",
     summary:
       "A paid Mac app that compresses video, images, GIFs, and PDFs in one place. It's also on Setapp.",
     good: [
@@ -243,6 +239,7 @@ export const tools: readonly Tool[] = [
     id: "jpegmini",
     name: "JPEGmini",
     url: "https://www.jpegmini.com/",
+    icon: "/images/compare/jpegmini.png",
     summary: "A long-running commercial photo optimizer that's popular with photographers.",
     good: [
       "JPEG and HEIC optimization that tries to keep photos looking the same.",
@@ -258,6 +255,7 @@ export const tools: readonly Tool[] = [
     id: "tinypng",
     name: "TinyPNG",
     url: "https://tinypng.com/",
+    icon: "/images/compare/tinypng.png",
     summary:
       "Probably the best-known online compressor. It also has an API and plugins for WordPress and Figma.",
     good: [
@@ -274,6 +272,7 @@ export const tools: readonly Tool[] = [
     id: "squoosh",
     name: "Squoosh",
     url: "https://squoosh.app/",
+    icon: "/images/compare/squoosh.png",
     summary:
       "A free, open-source (Apache 2.0) web app from Google Chrome Labs. It runs in your browser and doesn't send your image to a server, though the site uses Google Analytics for basic visit data.",
     good: [
@@ -286,6 +285,7 @@ export const tools: readonly Tool[] = [
     id: "xnconvert",
     name: "XnConvert",
     url: "https://www.xnview.com/en/xnconvert/",
+    icon: "/images/compare/xnconvert.png",
     summary: "A powerful cross-platform batch converter from the makers of XnView.",
     good: [
       "Reads more than 500 formats and writes about 70.",
@@ -301,6 +301,7 @@ export const tools: readonly Tool[] = [
     id: "finder",
     name: "Finder and Preview",
     url: "https://www.macrumors.com/how-to/convert-images-macos-finder/",
+    icon: "/images/compare/finder.png",
     summary:
       "You may not need another app at all. Since macOS 12 Monterey, Finder has a Convert Image quick action. Select images, right-click, and choose Quick Actions, then Convert Image. Pick JPEG, PNG, or HEIF, a size (small, medium, large, or actual size), and whether to keep metadata. Preview can export a single image with a quality slider.",
     good: [
@@ -315,11 +316,14 @@ export const tools: readonly Tool[] = [
 ];
 
 export const underpressured = {
+  id: "underpressured",
+  name: "Underpressured",
+  icon: "/icon-192.png",
   summary:
     "A free, open-source (MIT) Mac app that does one job: makes a batch of images smaller. You pick a preset, choose where the results go, and drop in files or folders, and there isn't much more to it than that.",
   good: [
     "The interface is simple, with one window and a few choices, so there's nothing to learn before your first batch.",
-    "Presets keep format, quality, size limit, and metadata together. Four come built in, and you can keep up to 20 and switch between them with Command-1 to Command-9.",
+    "Presets keep format, quality, size limit, and metadata together. Four come built in, and you can keep up to 20 and switch between them with ⌘1 to ⌘9.",
     "You choose what happens to originals: replace them, move them to the Trash, or leave them alone and export copies to another folder with the same subfolders. Name clashes get a suffix, so nothing is overwritten by surprise.",
     "Each result goes to a temporary file first, and saved files keep their original dates, Finder tags, and permissions.",
     "It encodes JPEG with jpegli, lossy PNG with quantizr, and lossless PNG with oxipng, and it resizes with Lanczos in linear light.",

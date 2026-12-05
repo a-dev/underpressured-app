@@ -1,0 +1,45 @@
+@layer ui {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+
+    max-inline-size: 44rem;
+
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .label {
+    margin-block-start: 1.25rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-inline-start: 1.25em;
+  }
+
+  .list li::marker {
+    color: var(--color-accent-primary);
+  }
+
+  .link {
+    align-self: flex-start;
+
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    color: var(--color-fg-primary);
+    text-decoration-color: var(--color-accent-primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .link:hover {
+    color: var(--color-fg-accent);
+  }
+}

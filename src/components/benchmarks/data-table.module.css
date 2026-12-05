@@ -31,6 +31,16 @@
     text-align: start;
   }
 
+  /* The caption still names the table and its scroller for screen readers. */
+  .caption-hidden {
+    position: absolute;
+    overflow: hidden;
+    inline-size: 1px;
+    block-size: 1px;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
   .head,
   .row-head,
   .cell {
@@ -48,6 +58,14 @@
 
   .row-head {
     font-weight: 500;
+  }
+
+  .body tr {
+    transition: background-color 150ms ease;
+  }
+
+  .body tr:hover {
+    background-color: var(--color-bg-subtle);
   }
 
   .pick > * {

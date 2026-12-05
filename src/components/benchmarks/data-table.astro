@@ -5,9 +5,11 @@ import styles from "./data-table.module.css";
 
 interface Props {
   table: Table;
+  hideCaption?: boolean;
 }
 
 const { caption, columns, rows, pickRow } = Astro.props.table;
+const { hideCaption = false } = Astro.props;
 ---
 
 <div class={styles.root}>
@@ -17,13 +19,13 @@ const { caption, columns, rows, pickRow } = Astro.props.table;
     tabindex="0"
   >
   <table class={styles.table}>
-    <caption class={styles.caption}><Text text={caption} /></caption>
+    <caption class:list={[styles.caption, hideCaption && styles.captionHidden]}><Text text={caption} /></caption>
     <thead>
       <tr>
         {columns.map((column) => <th scope="col" class={styles.head}>{column}</th>)}
       </tr>
     </thead>
-    <tbody>
+    <tbody class={styles.body}>
       {
         rows.map((row, index) => (
           <tr class:list={[index === pickRow && styles.pick]}>
