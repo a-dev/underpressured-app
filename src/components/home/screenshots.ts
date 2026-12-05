@@ -7,11 +7,12 @@ export type ScreenshotName =
   | "05-finished"
   | "07-missing-output"
   | "08-filter-failed"
-  | "09-replace-originals";
+  | "09-replace-originals"
+  | "10-settings-general";
 
 /** `#screenshots` points at the site locale's folder (see `vite.shared.ts`). List only used files: unused matches still ship. */
 const files = import.meta.glob<{ default: ImageMetadata }>(
-  "#screenshots/{02-preset-web,03-preset-popover,04-processing,05-finished,07-missing-output,08-filter-failed,09-replace-originals}.png",
+  "#screenshots/{02-preset-web,03-preset-popover,04-processing,05-finished,07-missing-output,08-filter-failed,09-replace-originals,10-settings-general}.png",
   { eager: true },
 );
 

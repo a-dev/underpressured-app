@@ -1,0 +1,67 @@
+---
+import Screenshot from "../home/screenshot.astro";
+import type { Block } from "./content";
+import styles from "./help-blocks.module.css";
+
+type Props = { blocks: readonly Block[] };
+
+const { blocks } = Astro.props;
+const shotSizes = "(width <= 60rem) calc(100vw - 4rem), 52rem";
+---
+
+<div class={styles.root}>
+  {
+    blocks.map((block) => {
+      switch (block.type) {
+        case "p":
+          return <p class={styles.text} set:html={block.html} />;
+        case "h3":
+          return <h3 class={styles.subheading}>{block.text}</h3>;
+        case "list":
+          return (
+            <ul class={styles.list}>
+              {block.items.map((item) => (
+                <li set:html={item} />
+              ))}
+            </ul>
+          );
+        case "table":
+          return (
+            <div class={styles.tableWrap}>
+              <table class={styles.table}>
+                <thead>
+                  <tr>
+                    {block.head.map((cell) => (
+                      <th scope="col">{cell}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {block.rows.map((row) => (
+                    <tr>
+                      {row.map((cell) => (
+                        <td set:html={cell} />
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        case "shot":
+          return (
+            <Screenshot class={styles.shot} name={block.name} alt={block.alt} sizes={shotSizes} />
+          );
+        case "pending":
+          return (
+            <figure class={styles.pending}>
+              <p class={styles.pendingLabel}>
+                Screenshot coming: <code>{block.file}</code>
+              </p>
+              <figcaption class={styles.pendingCaption}>{block.caption}</figcaption>
+            </figure>
+          );
+      }
+    })
+  }
+</div>

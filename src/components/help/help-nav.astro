@@ -1,0 +1,61 @@
+---
+import type { Section } from "./content";
+import styles from "./help-nav.module.css";
+
+type Props = {
+  label: string;
+  sections: readonly Section[];
+  extraLink: { text: string; href: string };
+};
+
+const { label, sections, extraLink } = Astro.props;
+---
+
+<nav class={styles.root} aria-label={label}>
+  <ol class={styles.list} data-help-nav>
+    {
+      sections.map((section, index) => (
+        <li>
+          <a class={styles.link} href={`#${section.id}`}>
+            <span class={styles.number} aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            {section.title}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+  <a class={styles.extra} href={extraLink.href}>{extraLink.text}</a>
+</nav>
+
+<script>
+  // Marks the section the reader is in. Without JavaScript, the links still jump.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-help-nav] a")];
+  const targets = links.flatMap((link) => {
+    const target = document.getElementById(link.hash.slice(1));
+    return target ? [{ link, target }] : [];
+  });
+
+  let frame = 0;
+  function update() {
+    frame = 0;
+    const line = window.innerHeight * 0.35;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const current = atBottom
+      ? targets.at(-1)
+      : (targets.findLast(({ target }) => target.getBoundingClientRect().top <= line) ?? targets[0]);
+    for (const { link } of targets) {
+      if (link === current?.link) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+  update();
+</script>

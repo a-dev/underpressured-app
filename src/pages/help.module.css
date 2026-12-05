@@ -1,0 +1,63 @@
+@layer ui {
+  .layout {
+    --_header-now: calc(
+      var(--site-header-full-height) - (var(--site-header-full-height) - 16px) *
+        clamp(0, var(--squish-progress), 1)
+    );
+
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+
+    padding-block-start: 1rem;
+  }
+
+  /* The site header shrinks as the page scrolls, so the sidebar follows its current height. */
+  .sidebar {
+    position: sticky;
+    inset-block-start: calc(var(--_header-now) + 1.5rem);
+    overflow-y: auto;
+    max-block-size: calc(100dvh - var(--_header-now) - 3rem);
+  }
+
+  .article {
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+  }
+
+  /* The page keeps an h1 for screen readers and search, without showing it. */
+  .title {
+    position: absolute;
+
+    overflow: hidden;
+
+    inline-size: 1px;
+    block-size: 1px;
+
+    white-space: nowrap;
+
+    clip-path: inset(50%);
+  }
+
+  .section {
+    scroll-margin-block-start: calc(var(--site-header-full-height) + 1.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  @media (width <= 60rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3rem;
+    }
+
+    .sidebar {
+      position: static;
+      overflow-y: visible;
+      max-block-size: none;
+    }
+  }
+}

@@ -7,6 +7,7 @@
 - [Overview](https://underpressured.app/): features, encoders, and common questions.
 - [Comparison](https://underpressured.app/compare/): Underpressured compared with ImageOptim, iMazing Converter, Clop, Zipic, Compresto, JPEGmini, TinyPNG, Squoosh, XnConvert, and Finder's Convert Image, including when another app is a better choice.
 - [Benchmarks](https://underpressured.app/benchmarks/): file sizes, quality scores, processing times, test setup, and limits.
+- [Help](https://underpressured.app/help): how to use the app, including presets, destinations, formats, results, settings, keyboard shortcuts, and what each error message means.
 
 ## Download
 
