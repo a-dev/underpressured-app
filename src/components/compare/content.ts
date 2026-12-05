@@ -1,8 +1,18 @@
+import { siteConfig } from "../../shared/config/site";
 import type { Table } from "../../shared/types/table";
 
 export const lastChecked = { iso: "2026-11-19", label: "19 November 2026" } as const;
 
 export const title = "Which Mac image compressor should you use?";
+
+export const meta = {
+  title: "ImageOptim alternatives for Mac, compared",
+  description:
+    "ImageOptim, Clop, Zipic, iMazing Converter, Squoosh and more, compared on price, formats, privacy and workflow. Includes when not to use Underpressured.",
+  socialTitle: title,
+  socialDescription:
+    "Underpressured and ten other Mac image tools side by side: price, formats, privacy, and when to pick one of the others.",
+} as const;
 
 export const page = {
   navLabel: "Comparison topics",
@@ -19,8 +29,23 @@ export const intro = [
   "This page compares ten tools that make images smaller on a Mac, including ImageOptim, Clop, Zipic, and Squoosh. Each entry lists what the app does well, what to watch for, and the price. Underpressured is the app I make, and the page also says when another app suits you better.",
 ] as const;
 
-export const disclosure =
-  "I make Underpressured. Nobody paid to be listed or left out. Every fact about another app comes from that app's own website (link at the end of its description) and my own experience.";
+export const note = {
+  disclosure:
+    "I make Underpressured. Nobody paid to be listed or left out. Every fact about another app comes from that app's own website (link at the end of its description) and my own experience.",
+  checkedLabel: "Last checked",
+  checkedFollowUp:
+    "Prices change, so check each site before you buy. If you spot a mistake, [tell me](/support) and I'll fix it.",
+} as const;
+
+export const appLabels = {
+  goodAt: "Good at",
+  keepInMind: "Keep in mind",
+} as const;
+
+export const underpressuredLink = {
+  text: "Benchmarks: setup, numbers, and limits",
+  href: "/benchmarks",
+} as const;
 
 export const table: Table = {
   caption: "Mac image compressors at a glance",
@@ -343,35 +368,16 @@ export const underpressured = {
 export const fit =
   "I built Underpressured to make a folder of images smaller with as few decisions as possible. It's for people who process photos or screenshots again and again and want the same result every time. Save your settings as a preset once, then drop a folder. It resizes, converts, and compresses in one pass, keeps your folder structure when you export copies, and never makes a file bigger. It's free and open source, and it doesn't upload anything.";
 
-export const limits: readonly { when: string; instead: string }[] = [
-  {
-    when: "Your Mac has an Intel chip or runs macOS 26 or earlier.",
-    instead: "Underpressured won't run there, but ImageOptim, Clop, Zipic, and XnConvert will.",
-  },
-  {
-    when: "You need WebP, AVIF, or HEIC output.",
-    instead:
-      "Underpressured writes only JPEG and PNG for now. Look at Clop, Zipic, Squoosh, or TinyPNG.",
-  },
-  {
-    when: "You want images compressed as you copy or drag them.",
-    instead: "Clop is built around this.",
-  },
-  {
-    when: "You work with video, GIFs, SVG, or PDFs.",
-    instead: "Clop, Compresto, and Zipic cover these. ImageOptim handles GIF and SVG.",
-  },
-  {
-    when: "You edit photos in Lightroom or Photoshop and want to optimize on export.",
-    instead: "JPEGmini has plugins for both.",
-  },
-  {
-    when: "You only need to convert a few iPhone photos.",
-    instead: "Finder's Convert Image action is already on your Mac.",
-  },
+export const limits: readonly string[] = [
+  "**Your Mac has an Intel chip or runs macOS 26 or earlier.** Underpressured won't run there, but ImageOptim, Clop, Zipic, and XnConvert will.",
+  "**You need WebP, AVIF, or HEIC output.** Underpressured writes only JPEG and PNG for now. Look at Clop, Zipic, Squoosh, or TinyPNG.",
+  "**You want images compressed as you copy or drag them.** Clop is built around this.",
+  "**You work with video, GIFs, SVG, or PDFs.** Clop, Compresto, and Zipic cover these. ImageOptim handles GIF and SVG.",
+  "**You edit photos in Lightroom or Photoshop and want to optimize on export.** JPEGmini has plugins for both.",
+  "**You only need to convert a few iPhone photos.** Finder's Convert Image action is already on your Mac.",
 ];
 
-export type Faq = { question: string; answer: string; link?: { text: string; href: string } };
+export type Faq = { question: string; answer: string };
 
 export const faq: readonly Faq[] = [
   {
@@ -387,8 +393,7 @@ export const faq: readonly Faq[] = [
   {
     question: "Does Underpressured compress better than other apps?",
     answer:
-      "It depends on the images and the settings. My benchmarks compare Underpressured's encoders with Apple's encoder and with pngquant. I haven't run a like-for-like test against other apps yet, so I don't claim that.",
-    link: { text: "Read the benchmarks", href: "/benchmarks" },
+      "It depends on the images and the settings. My benchmarks compare Underpressured's encoders with Apple's encoder and with pngquant. I haven't run a like-for-like test against other apps yet, so I don't claim that. [Read the benchmarks](/benchmarks).",
   },
   {
     question: "Can I compress images on a Mac without installing anything?",
@@ -408,3 +413,5 @@ export const faq: readonly Faq[] = [
 
 export const outro =
   "If you're still unsure, run two apps on copies of the same folder and compare the results. Underpressured shows the size change for every file.";
+
+export const tryDownload = `Get Underpressured from the [Mac App Store](${siteConfig.urls.appStore}) or [GitHub releases](${siteConfig.urls.githubReleases}). If it doesn't fit your work, I hope this page helped you find the app that does.`;

@@ -1,14 +1,34 @@
 ---
+import atoms from "#styles/atoms.module.css";
 import Page from "../layouts/page.astro";
-import { Content } from "../../docs/privacy-policy.md";
+import DisplayHeading from "../components/display-heading.astro";
+import RichText from "../components/rich-text.astro";
+import { meta, page, sections } from "../components/privacy/content";
 import styles from "./privacy.module.css";
 ---
 
-<Page
-  title="Underpressured privacy policy"
-  description="Underpressured does not collect personal data. Images stay on your Mac. Read how the app handles files, updates, crash reports, and support email."
->
+<Page title={meta.title} description={meta.description}>
   <article class={styles.prose}>
-    <Content />
+    <DisplayHeading as="h1">{page.title}</DisplayHeading>
+    <p class={styles.updated}>
+      <time datetime={page.updated.iso}>{page.updated.label}</time>
+    </p>
+    <p class={atoms.bodyText}>
+      <RichText text={page.intro} />
+    </p>
+    {
+      sections.map((section) => (
+        <>
+          <h2 id={section.id} class:list={[atoms.subheading, styles.heading]}>
+            {section.title}
+          </h2>
+          {section.paragraphs.map((paragraph) => (
+            <p class={atoms.bodyText}>
+              <RichText text={paragraph} />
+            </p>
+          ))}
+        </>
+      ))
+    }
   </article>
 </Page>

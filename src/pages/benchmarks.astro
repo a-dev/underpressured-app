@@ -1,10 +1,11 @@
 ---
+import atoms from "#styles/atoms.module.css";
 import Page from "../layouts/page.astro";
 import DocsLayout from "../components/docs/docs-layout.astro";
 import DocsSection from "../components/docs/docs-section.astro";
 import BenchSection from "../components/benchmarks/bench-section.astro";
 import DataTable from "../components/data-table.astro";
-import Text from "../components/benchmarks/text.astro";
+import RichText from "../components/rich-text.astro";
 import {
   caveats,
   intro,
@@ -33,12 +34,12 @@ const navItems = [
 >
   <DocsLayout title={page.title} navLabel={page.navLabel} items={navItems}>
     <DocsSection {...page.overview}>
-      <p class={styles.text}><Text text={intro} /></p>
+      <p class={atoms.bodyText}><RichText text={intro} /></p>
       <dl class={styles.stats}>
         {
           stats.map((stat) => (
             <div class={styles.stat}>
-              <dt class={styles.statLabel}><Text text={stat.label} /></dt>
+              <dt class={styles.statLabel}><RichText text={stat.label} /></dt>
               <dd class={styles.statValue}>{stat.value}</dd>
             </div>
           ))
@@ -52,7 +53,7 @@ const navItems = [
           setup.map((item) => (
             <div class={styles.setupItem}>
               <dt class={styles.setupTerm}>{item.term}</dt>
-              <dd class={styles.setupText}><Text text={item.text} /></dd>
+              <dd class={styles.setupText}><RichText text={item.text} /></dd>
             </div>
           ))
         }
@@ -63,10 +64,10 @@ const navItems = [
 
     <DocsSection {...page.method}>
       <DataTable table={tools} />
-      <ul class={styles.list}>
-        {caveats.map((caveat) => <li><Text text={caveat} /></li>)}
+      <ul class={atoms.bulletList}>
+        {caveats.map((caveat) => <li class={atoms.bulletItem}><RichText text={caveat} /></li>)}
       </ul>
-      <p class={styles.text}>{page.unpublished}</p>
+      <p class={atoms.bodyText}>{page.unpublished}</p>
     </DocsSection>
   </DocsLayout>
 </Page>

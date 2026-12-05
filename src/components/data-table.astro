@@ -1,6 +1,6 @@
 ---
 import type { Table } from "../shared/types/table";
-import Text from "./benchmarks/text.astro";
+import RichText from "./rich-text.astro";
 import styles from "./data-table.module.css";
 
 interface Props {
@@ -19,7 +19,7 @@ const { hideCaption = false } = Astro.props;
     tabindex="0"
   >
   <table class={styles.table}>
-    <caption class:list={[styles.caption, hideCaption && styles.captionHidden]}><Text text={caption} /></caption>
+    <caption class:list={[styles.caption, hideCaption && styles.captionHidden]}><RichText text={caption} /></caption>
     <thead>
       <tr>
         {columns.map((column) => <th scope="col" class={styles.head}>{column}</th>)}
@@ -35,7 +35,7 @@ const { hideCaption = false } = Astro.props;
                   {cell}
                 </th>
               ) : (
-                <td class={styles.cell}><Text text={cell} /></td>
+                <td class={styles.cell}><RichText text={cell} /></td>
               ),
             )}
           </tr>

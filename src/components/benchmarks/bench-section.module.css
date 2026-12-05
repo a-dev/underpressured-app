@@ -3,11 +3,6 @@
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-
-    max-inline-size: 44rem;
-
-    font-size: 1.125rem;
-    line-height: 1.65;
   }
 
   .verdict {
@@ -23,21 +18,5 @@
     font-weight: 700;
     color: var(--color-fg-muted);
     text-transform: uppercase;
-  }
-
-  .notes {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-
-    max-inline-size: 44rem;
-    padding-inline-start: 1.25em;
-
-    font-size: 1.125rem;
-    line-height: 1.65;
-  }
-
-  .notes li::marker {
-    color: var(--color-accent-primary);
   }
 }

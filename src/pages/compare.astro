@@ -1,31 +1,34 @@
 ---
+import atoms from "#styles/atoms.module.css";
 import Page from "../layouts/page.astro";
 import DocsLayout from "../components/docs/docs-layout.astro";
 import DocsSection from "../components/docs/docs-section.astro";
 import CompareApp from "../components/compare/compare-app.astro";
 import DataTable from "../components/data-table.astro";
+import RichText from "../components/rich-text.astro";
+import { siteConfig } from "../shared/config/site";
+import { toPlainText } from "../shared/lib/rich-text";
 import {
-  disclosure,
   faq,
   fit,
   intro,
   lastChecked,
   limits,
+  meta,
+  note,
   outro,
   page,
   table,
   title,
   tools,
+  tryDownload,
   underpressured,
+  underpressuredLink,
 } from "../components/compare/content";
 import styles from "./compare.module.css";
 
-const appStoreUrl = "https://apps.apple.com/app/underpressured/id6828201625";
-const releasesUrl = "https://github.com/a-dev/underpressured/releases/latest";
 const site = Astro.site!;
 const pageUrl = new URL("/compare", site).href;
-const description =
-  "ImageOptim, Clop, Zipic, iMazing Converter, Squoosh and more, compared on price, formats, privacy and workflow. Includes when not to use Underpressured.";
 
 const structuredData = {
   "@graph": [
@@ -33,7 +36,7 @@ const structuredData = {
       "@type": "Article",
       "@id": `${pageUrl}#article`,
       headline: title,
-      description,
+      description: meta.description,
       url: pageUrl,
       inLanguage: "en",
       datePublished: lastChecked.iso,
@@ -41,7 +44,7 @@ const structuredData = {
       author: {
         "@type": "Person",
         name: "a-dev",
-        url: "https://github.com/a-dev",
+        url: siteConfig.urls.author,
       },
       publisher: { "@id": new URL("/#website", site).href },
       about: { "@id": new URL("/#app", site).href },
@@ -57,7 +60,7 @@ const structuredData = {
       mainEntity: faq.map((item) => ({
         "@type": "Question",
         name: item.question,
-        acceptedAnswer: { "@type": "Answer", text: item.answer },
+        acceptedAnswer: { "@type": "Answer", text: toPlainText(item.answer) },
       })),
     },
     {
@@ -66,7 +69,7 @@ const structuredData = {
         {
           "@type": "ListItem",
           position: 1,
-          name: "Underpressured",
+          name: siteConfig.name,
           item: site.href,
         },
         { "@type": "ListItem", position: 2, name: "Compare", item: pageUrl },
@@ -81,25 +84,23 @@ const navItems = [
   page.choice,
   page.faq,
 ];
-
 ---
 
 <Page
-  title="ImageOptim alternatives for Mac, compared"
-  description={description}
-  socialTitle={title}
-  socialDescription="Underpressured and ten other Mac image tools side by side: price, formats, privacy, and when to pick one of the others."
+  title={meta.title}
+  description={meta.description}
+  socialTitle={meta.socialTitle}
+  socialDescription={meta.socialDescription}
   structuredData={structuredData}
 >
   <DocsLayout title={title} navLabel={page.navLabel} items={navItems}>
     <DocsSection {...page.overview}>
-      {intro.map((paragraph) => <p class={styles.text}>{paragraph}</p>)}
+      {intro.map((paragraph) => <p class={atoms.bodyText}><RichText text={paragraph} /></p>)}
       <aside class={styles.note}>
-        <p>{disclosure}</p>
+        <p><RichText text={note.disclosure} /></p>
         <p>
-          Last checked <time datetime={lastChecked.iso}>{lastChecked.label}</time>. Prices change,
-          so check each site before you buy. If you spot a mistake,{" "}
-          <a class={styles.link} href="/support">tell me</a> and I'll fix it.
+          {note.checkedLabel} <time datetime={lastChecked.iso}>{lastChecked.label}</time>.{" "}
+          <RichText text={note.checkedFollowUp} />
         </p>
       </aside>
     </DocsSection>
@@ -120,39 +121,24 @@ const navItems = [
         />
       ))
     }
-    <CompareApp
-      {...underpressured}
-      link={{ text: "Benchmarks: setup, numbers, and limits", href: "/benchmarks" }}
-    />
+    <CompareApp {...underpressured} link={underpressuredLink} />
 
     <DocsSection {...page.choice}>
       <div class={styles.groups}>
         <div class={styles.group}>
-          <h3 class={styles.subheading} id={page.fit.id}>{page.fit.title}</h3>
-          <p class={styles.text}>{fit}</p>
+          <h3 class={atoms.subheading} id={page.fit.id}>{page.fit.title}</h3>
+          <p class={atoms.bodyText}><RichText text={fit} /></p>
         </div>
         <div class={styles.group}>
-          <h3 class={styles.subheading} id={page.limits.id}>{page.limits.title}</h3>
-          <ul class={styles.list}>
-            {
-              limits.map((limit) => (
-                <li>
-                  <strong>{limit.when}</strong> {limit.instead}
-                </li>
-              ))
-            }
+          <h3 class={atoms.subheading} id={page.limits.id}>{page.limits.title}</h3>
+          <ul class:list={[atoms.bulletList, styles.limitsList]}>
+            {limits.map((limit) => <li class={atoms.bulletItem}><RichText text={limit} /></li>)}
           </ul>
         </div>
         <div class={styles.group}>
-          <h3 class={styles.subheading} id={page.try.id}>{page.try.title}</h3>
-          <p class={styles.text}>{outro}</p>
-          <p class={styles.text}>
-            Get Underpressured from the{" "}
-            <a class={styles.link} href={appStoreUrl} target="_blank" rel="noopener">Mac App Store</a>
-            {" "}or{" "}
-            <a class={styles.link} href={releasesUrl} target="_blank" rel="noopener">GitHub releases</a>.
-            If it doesn't fit your work, I hope this page helped you find the app that does.
-          </p>
+          <h3 class={atoms.subheading} id={page.try.id}>{page.try.title}</h3>
+          <p class={atoms.bodyText}><RichText text={outro} /></p>
+          <p class={atoms.bodyText}><RichText text={tryDownload} /></p>
         </div>
       </div>
     </DocsSection>
@@ -162,19 +148,8 @@ const navItems = [
         {
           faq.map((item) => (
             <div class={styles.group}>
-              <h3 class={styles.subheading}>{item.question}</h3>
-              <p class={styles.text}>
-                {item.answer}
-                {item.link && (
-                  <>
-                    {" "}
-                    <a class={styles.link} href={item.link.href}>
-                      {item.link.text}
-                    </a>
-                    .
-                  </>
-                )}
-              </p>
+              <h3 class={atoms.subheading}>{item.question}</h3>
+              <p class={atoms.bodyText}><RichText text={item.answer} /></p>
             </div>
           ))
         }

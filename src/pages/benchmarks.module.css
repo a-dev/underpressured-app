@@ -1,22 +1,4 @@
 @layer ui {
-  .text,
-  .list {
-    max-inline-size: 44rem;
-    font-size: 1.125rem;
-    line-height: 1.65;
-  }
-
-  .list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding-inline-start: 1.25em;
-  }
-
-  .list li::marker {
-    color: var(--color-accent-primary);
-  }
-
   .stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));

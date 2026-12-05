@@ -1,8 +1,9 @@
 ---
+import atoms from "#styles/atoms.module.css";
 import DocsSection from "../docs/docs-section.astro";
 import BarChart from "./bar-chart.astro";
 import DataTable from "../data-table.astro";
-import Text from "./text.astro";
+import RichText from "../rich-text.astro";
 import type { Section } from "./content";
 import styles from "./bench-section.module.css";
 
@@ -14,13 +15,15 @@ const { section } = Astro.props;
 ---
 
 <DocsSection id={section.id} title={section.title}>
-  <div class={styles.head}>
-    <p><Text text={section.lead} /></p>
-    <p class={styles.verdict}><span class={styles.verdictKey}>Result</span> <Text text={section.verdict} /></p>
+  <div class:list={[atoms.bodyText, styles.head]}>
+    <p><RichText text={section.lead} /></p>
+    <p class={styles.verdict}>
+      <span class={styles.verdictKey}>Result</span> <RichText text={section.verdict} />
+    </p>
   </div>
   {section.chart && <BarChart {...section.chart} />}
   <DataTable table={section.table} />
-  <ul class={styles.notes}>
-    {section.notes.map((note) => <li><Text text={note} /></li>)}
+  <ul class={atoms.bulletList}>
+    {section.notes.map((note) => <li class={atoms.bulletItem}><RichText text={note} /></li>)}
   </ul>
 </DocsSection>

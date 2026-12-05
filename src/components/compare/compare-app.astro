@@ -1,5 +1,8 @@
 ---
+import atoms from "#styles/atoms.module.css";
 import DocsSection from "../docs/docs-section.astro";
+import RichText from "../rich-text.astro";
+import { appLabels } from "./content";
 import styles from "./compare-app.module.css";
 
 type Props = {
@@ -15,21 +18,21 @@ const { id, name, summary, good, mind, link } = Astro.props;
 ---
 
 <DocsSection id={id} title={name}>
-  <div class={styles.root}>
-    <p>{summary}</p>
+  <div class:list={[atoms.bodyText, styles.root]}>
+    <p><RichText text={summary} /></p>
 
-    <h3 class={styles.label}>Good at</h3>
-    <ul class={styles.list}>
-      {good.map((item) => <li>{item}</li>)}
+    <h3 class:list={[atoms.subheading, styles.label]}>{appLabels.goodAt}</h3>
+    <ul class={atoms.bulletList}>
+      {good.map((item) => <li class={atoms.bulletItem}><RichText text={item} /></li>)}
     </ul>
 
-    <h3 class={styles.label}>Keep in mind</h3>
-    <ul class={styles.list}>
-      {mind.map((item) => <li>{item}</li>)}
+    <h3 class:list={[atoms.subheading, styles.label]}>{appLabels.keepInMind}</h3>
+    <ul class={atoms.bulletList}>
+      {mind.map((item) => <li class={atoms.bulletItem}><RichText text={item} /></li>)}
     </ul>
 
     <a
-      class={styles.link}
+      class:list={[atoms.link, styles.link]}
       href={link.href}
       {...(link.external ? { target: "_blank", rel: "noopener" } : {})}
     >

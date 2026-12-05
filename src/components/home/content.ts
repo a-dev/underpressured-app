@@ -4,11 +4,13 @@
  * capitals, so languages without letter case are not affected.
  */
 
+import { siteConfig } from "../../shared/config/site";
+
 export const links = {
-  appStore: "https://apps.apple.com/app/underpressured/id6828201625",
-  githubRelease: "https://github.com/a-dev/underpressured/releases/latest",
-  source: "https://github.com/a-dev/underpressured",
-  changelog: "https://github.com/a-dev/underpressured/blob/main/CHANGELOG.md",
+  appStore: siteConfig.urls.appStore,
+  githubRelease: siteConfig.urls.githubReleases,
+  source: siteConfig.urls.githubRepo,
+  changelog: siteConfig.urls.changelog,
 } as const;
 
 export const meta = {
@@ -26,8 +28,8 @@ export const hero = {
   promise: "No account, no uploads, no subscription.",
   appStoreAlt: "Download on the Mac App Store",
   github: "Download from GitHub",
-  meta: ["Apple Silicon", "macOS 27 or later", "8 languages"],
-  whatsNew: { text: "What’s new in 1.2.0 →", href: "#whats-new" },
+  meta: [siteConfig.processorRequirements, siteConfig.operatingSystem, "8 languages"],
+  whatsNew: { text: `What’s new in ${siteConfig.currentVersion} →`, href: "#whats-new" },
   stickers: { free: "Free", new: "NEW: previews in the file list" },
   shot: {
     name: "05-finished",
@@ -161,7 +163,7 @@ export const privacy = {
 
 export const whatsNew = {
   id: "whats-new",
-  title: "New in 1.2.0",
+  title: `New in ${siteConfig.currentVersion}`,
   items: [
     "Previews of every optimized image in the file list",
     "An optional Dock bounce when a batch finishes",
@@ -177,35 +179,30 @@ export const faq = {
   items: [
     {
       question: "Will my photos look worse?",
-      answer: [
+      answer:
         "At the starter settings you shouldn’t see a difference at 1:1 zoom. Lossless mode changes no pixels at all.",
-      ],
     },
     {
       question: "Does it upload my images?",
-      answer: ["No. Everything happens on your Mac, and the app needs no account."],
+      answer: "No. Everything happens on your Mac, and the app needs no account.",
     },
     {
       question: "App Store or GitHub?",
-      answer: [
+      answer:
         "Same app. The App Store version runs in the sandbox and updates through the App Store. The GitHub version updates itself.",
-      ],
     },
     {
       question: "Which Mac do I need?",
-      answer: ["A Mac with Apple Silicon and macOS 27 or later."],
+      answer: `A Mac with ${siteConfig.processorRequirements} and ${siteConfig.operatingSystem}.`,
     },
     {
       question: "How is it different from ImageOptim or Clop?",
-      answer: [
-        "The ",
-        { text: "comparison page", href: "/compare" },
-        " covers price, formats, privacy, and when another app is the better pick.",
-      ],
+      answer:
+        "The [comparison page](/compare) covers price, formats, privacy, and when another app is the better pick.",
     },
     {
       question: "Is it really free?",
-      answer: ["Yes. Free and open source, with no ads and no in-app purchases."],
+      answer: "Yes. Free and open source, with no ads and no in-app purchases.",
     },
   ],
 } as const;

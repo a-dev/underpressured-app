@@ -7,7 +7,8 @@ import FeatureBands from "../components/home/feature-bands.astro";
 import Panels from "../components/home/panels.astro";
 import Faq from "../components/home/faq.astro";
 import Outro from "../components/home/outro.astro";
-import { links, meta } from "../components/home/content";
+import { meta } from "../components/home/content";
+import { siteConfig } from "../shared/config/site";
 ---
 
 <Page
@@ -16,11 +17,11 @@ import { links, meta } from "../components/home/content";
   socialTitle={meta.socialTitle}
   socialDescription={meta.socialDescription}
   softwareApplication={{
-    name: "Underpressured",
+    name: siteConfig.name,
     description: meta.description,
-    operatingSystem: "macOS 27 or later",
-    processorRequirements: "Apple Silicon",
-    installUrl: links.appStore,
+    operatingSystem: siteConfig.operatingSystem,
+    processorRequirements: siteConfig.processorRequirements,
+    installUrl: siteConfig.urls.appStore,
   }}
 >
   <Hero />

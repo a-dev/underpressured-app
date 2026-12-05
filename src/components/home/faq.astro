@@ -1,5 +1,6 @@
 ---
 import DisplayHeading from "../display-heading.astro";
+import RichText from "../rich-text.astro";
 import { faq } from "./content";
 import styles from "./faq.module.css";
 ---
@@ -12,15 +13,7 @@ import styles from "./faq.module.css";
         <div class={styles.item}>
           <h3 class={styles.question}>{item.question}</h3>
           <p class={styles.answer}>
-            {item.answer.map((part) =>
-              typeof part === "string" ? (
-                part
-              ) : (
-                <a class={styles.link} href={part.href}>
-                  {part.text}
-                </a>
-              ),
-            )}
+            <RichText text={item.answer} />
           </p>
         </div>
       ))

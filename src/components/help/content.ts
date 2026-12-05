@@ -1,13 +1,13 @@
 /**
  * All help page text. Keep it plain data so an i18n pass can move it into
- * one file per locale. `html` strings are trusted inline markup written here:
- * only <a>, <kbd>, <code>, and <em>.
+ * one file per locale. Inline markup uses the validated rich-text grammar.
  */
 
+import { siteConfig } from "../../shared/config/site";
 import type { ScreenshotName } from "../screenshots";
 
 export type Block =
-  | { type: "p"; html: string }
+  | { type: "p"; text: string }
   | { type: "h3"; text: string }
   | { type: "list"; items: readonly string[] }
   | { type: "table"; head: readonly string[]; rows: readonly (readonly string[])[] }
@@ -28,7 +28,7 @@ export const meta = {
 
 export const intro = {
   title: "Underpressured help",
-  whatsNew: { text: "What’s new in 1.2.0 →", href: "/#whats-new" },
+  whatsNew: { text: `What’s new in ${siteConfig.currentVersion} →`, href: "/#whats-new" },
   navLabel: "Help topics",
 } as const;
 
@@ -39,14 +39,14 @@ export const sections: readonly Section[] = [
     blocks: [
       {
         type: "p",
-        html: "Choose a preset, choose where the results go, and drop images or folders onto the window. Underpressured scans the folders, skips what it can’t read, and processes several images at once within a fixed memory budget. You can keep dropping files while it works.",
+        text: "Choose a preset, choose where the results go, and drop images or folders onto the window. Underpressured scans the folders, skips what it can’t read, and processes several images at once within a fixed memory budget. You can keep dropping files while it works.",
       },
       {
         type: "shot",
         name: "04-processing",
         alt: "The Underpressured window during a batch. Balanced JPEG and Export Copies are selected, and each finished photo shows its old size, new size, and percentage saved. The footer reads 11 of 19, 13.8 MB saved.",
       },
-      { type: "p", html: "You can add images in several ways:" },
+      { type: "p", text: "You can add images in several ways:" },
       {
         type: "list",
         items: [
@@ -57,24 +57,24 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        html: "Each drop becomes a batch. A batch keeps the preset and destination that were selected when you added it. So you can drop one folder with Web, switch to Small, and drop the next folder while the first one is still running.",
+        text: "Each drop becomes a batch. A batch keeps the preset and destination that were selected when you added it. So you can drop one folder with Web, switch to Small, and drop the next folder while the first one is still running.",
       },
       {
         type: "p",
-        html: "Inside a dropped folder, the app skips hidden files, symbolic links, and packages such as app bundles. It also skips files that aren’t images and counts them in the summary. A hidden file that you drop by itself is processed. If a file is already waiting or processing, the second copy is skipped as “Already in the queue”.",
+        text: "Inside a dropped folder, the app skips hidden files, symbolic links, and packages such as app bundles. It also skips files that aren’t images and counts them in the summary. A hidden file that you drop by itself is processed. If a file is already waiting or processing, the second copy is skipped as “Already in the queue”.",
       },
       {
         type: "p",
-        html: "While images are processing, the app keeps your Mac from falling asleep when idle.",
+        text: "While images are processing, the app keeps your Mac from falling asleep when idle.",
       },
       { type: "h3", text: "Cancel and quit" },
       {
         type: "p",
-        html: "Click Cancel in the footer or press <kbd>⌘.</kbd> to stop the whole queue, including a folder scan in progress. Images that are already done keep their results. An image that is being saved finishes saving. The app deletes any half-written temporary files.",
+        text: "Click Cancel in the footer or press <kbd>⌘.</kbd> to stop the whole queue, including a folder scan in progress. Images that are already done keep their results. An image that is being saved finishes saving. The app deletes any half-written temporary files.",
       },
       {
         type: "p",
-        html: "Closing the window quits the app. If images are still processing, the app asks first. <kbd>Return</kbd> chooses Cancel and Quit, and <kbd>Esc</kbd> keeps it running.",
+        text: "Closing the window quits the app. If images are still processing, the app asks first. <kbd>Return</kbd> chooses Cancel and Quit, and <kbd>Esc</kbd> keeps it running.",
       },
     ],
   },
@@ -84,7 +84,7 @@ export const sections: readonly Section[] = [
     blocks: [
       {
         type: "p",
-        html: "A preset is a named set of processing settings. The badges at the top of the window are your presets, and the blue one is active. Each preset stores these settings:",
+        text: "A preset is a named set of processing settings. The badges at the top of the window are your presets, and the blue one is active. Each preset stores these settings:",
       },
       {
         type: "list",
@@ -98,7 +98,7 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        html: 'The destination isn’t part of a preset. You set it once in the bar below the presets, as <a href="#where-files-go">Where files go</a> explains.',
+        text: "The destination isn’t part of a preset. You set it once in the bar below the presets, as [Where files go](#where-files-go) explains.",
       },
       {
         type: "shot",
@@ -108,7 +108,7 @@ export const sections: readonly Section[] = [
       { type: "h3", text: "Starter presets" },
       {
         type: "p",
-        html: "The app comes with four presets, and Balanced JPEG is active the first time you open it.",
+        text: "The app comes with four presets, and Balanced JPEG is active the first time you open it.",
       },
       {
         type: "table",
@@ -122,7 +122,7 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        html: "Web and Small use Original, so they only accept JPEG and PNG files. For HEIC, WebP, and other formats, use Balanced JPEG or Screenshots PNG, or set a preset’s output format to JPEG or PNG.",
+        text: "Web and Small use Original, so they only accept JPEG and PNG files. For HEIC, WebP, and other formats, use Balanced JPEG or Screenshots PNG, or set a preset’s output format to JPEG or PNG.",
       },
       { type: "h3", text: "Edit and organize presets" },
       {
@@ -137,20 +137,20 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        html: "You can keep up to 20 presets, and two of them can have the same name. The app always keeps at least one. Editing a preset doesn’t change images that are already in the queue.",
+        text: "You can keep up to 20 presets, and two of them can have the same name. The app always keeps at least one. Editing a preset doesn’t change images that are already in the queue.",
       },
       {
         type: "p",
-        html: "Undo (<kbd>⌘Z</kbd>) and Redo (<kbd>⇧⌘Z</kbd>) cover every preset change: adding, duplicating, deleting, moving, and editing a setting. One drag of the Quality slider is one step. Undo history lasts until you quit the app.",
+        text: "Undo (<kbd>⌘Z</kbd>) and Redo (<kbd>⇧⌘Z</kbd>) cover every preset change: adding, duplicating, deleting, moving, and editing a setting. One drag of the Quality slider is one step. Undo history lasts until you quit the app.",
       },
       {
         type: "p",
-        html: "To go back to the four starters, open Settings > General and click Reset Presets…. This removes your own presets, and you can’t undo it.",
+        text: "To go back to the four starters, open Settings > General and click Reset Presets…. This removes your own presets, and you can’t undo it.",
       },
       { type: "h3", text: "Resizing" },
       {
         type: "p",
-        html: "Choose Max width, Max height, or Max long edge, and enter a limit in pixels. Images keep their aspect ratio and never get larger, so a small image passes through at its own size. The row shows the old and new dimensions.",
+        text: "Choose Max width, Max height, or Max long edge, and enter a limit in pixels. Images keep their aspect ratio and never get larger, so a small image passes through at its own size. The row shows the old and new dimensions.",
       },
       { type: "h3", text: "What Lossless does" },
       {
@@ -170,7 +170,7 @@ export const sections: readonly Section[] = [
     blocks: [
       {
         type: "p",
-        html: "The bar under the presets switches between Replace Originals and Export Copies. A change applies to images you add next, not to images already in the queue.",
+        text: "The bar under the presets switches between Replace Originals and Export Copies. A change applies to images you add next, not to images already in the queue.",
       },
       {
         type: "shot",
@@ -180,20 +180,20 @@ export const sections: readonly Section[] = [
       { type: "h3", text: "Replace Originals" },
       {
         type: "p",
-        html: "The compressed image is saved in place of the original, with the same name. Turn on Move original to Trash if you want to keep the originals in the Trash instead of overwriting them. Some network drives and external disks have no Trash. There, the image fails with “No Trash on this volume”, and the original stays where it is.",
+        text: "The compressed image is saved in place of the original, with the same name. Turn on Move original to Trash if you want to keep the originals in the Trash instead of overwriting them. Some network drives and external disks have no Trash. There, the image fails with “No Trash on this volume”, and the original stays where it is.",
       },
       {
         type: "p",
-        html: "When a preset converts the format, the app saves <code>photo.jpg</code> next to <code>photo.heic</code> and then removes <code>photo.heic</code>, or moves it to the Trash.",
+        text: "When a preset converts the format, the app saves `photo.jpg` next to `photo.heic` and then removes `photo.heic`, or moves it to the Trash.",
       },
       { type: "h3", text: "Export Copies" },
       {
         type: "p",
-        html: "The originals stay as they are, and the results go to an Export folder you choose. A dropped folder keeps its subfolders inside the Export folder. Files you drop on their own go to the top level of the Export folder. The app doesn’t scan the Export folder, even if it is inside a folder you drop.",
+        text: "The originals stay as they are, and the results go to an Export folder you choose. A dropped folder keeps its subfolders inside the Export folder. Files you drop on their own go to the top level of the Export folder. The app doesn’t scan the Export folder, even if it is inside a folder you drop.",
       },
       {
         type: "p",
-        html: "The folder button next to Export Copies opens a menu with Choose Another Folder…, Show in Finder, and Forget Folder. Forget Folder switches back to Replace Originals. If the Export folder is on a disk that is disconnected, images fail with “Export folder unavailable”. Reconnect the disk, or choose another folder.",
+        text: "The folder button next to Export Copies opens a menu with Choose Another Folder…, Show in Finder, and Forget Folder. Forget Folder switches back to Replace Originals. If the Export folder is on a disk that is disconnected, images fail with “Export folder unavailable”. Reconnect the disk, or choose another folder.",
       },
       {
         type: "pending",
@@ -203,25 +203,25 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        html: "If the Export folder already has a file with the same name, the new file gets a number, as in <code>photo-2.jpg</code>. The app overwrites only an unchanged file that it exported earlier, never one of your other files.",
+        text: "If the Export folder already has a file with the same name, the new file gets a number, as in `photo-2.jpg`. The app overwrites only an unchanged file that it exported earlier, never one of your other files.",
       },
       {
         type: "p",
-        html: "An image that is already as small as it can get is still copied to the Export folder unchanged, so the folder ends up complete. Unsupported files aren’t copied.",
+        text: "An image that is already as small as it can get is still copied to the Export folder unchanged, so the folder ends up complete. Unsupported files aren’t copied.",
       },
       { type: "h3", text: "How files are saved" },
       {
         type: "p",
-        html: "The app writes each result to a temporary file first. Right before it saves, it checks that the original hasn’t changed since processing started. If another app edited the original in the meantime, the image fails with “File changed while processing”, and both files stay as they were. Saved files keep the original’s dates, Finder tags, and permissions.",
+        text: "The app writes each result to a temporary file first. Right before it saves, it checks that the original hasn’t changed since processing started. If another app edited the original in the meantime, the image fails with “File changed while processing”, and both files stay as they were. Saved files keep the original’s dates, Finder tags, and permissions.",
       },
       { type: "h3", text: "Folder access in the Mac App Store version" },
       {
         type: "p",
-        html: "The Mac App Store version runs in the macOS sandbox. When you drop a single file, macOS lets the app change that file but not create new files in its folder. A conversion such as HEIC to JPEG creates a new file, so the app first asks for access to the folder. Click Grant Access. If you cancel, conversions in that folder fail with “No permission to access this file or folder”.",
+        text: "The Mac App Store version runs in the macOS sandbox. When you drop a single file, macOS lets the app change that file but not create new files in its folder. A conversion such as HEIC to JPEG creates a new file, so the app first asks for access to the folder. Click Grant Access. If you cancel, conversions in that folder fail with “No permission to access this file or folder”.",
       },
       {
         type: "p",
-        html: "The app doesn’t ask when you drop a whole folder, when you use Export Copies, or when the format stays the same. It asks for the Export folder only once, if it can’t write to the folder you used before, for example after you move from the GitHub version.",
+        text: "The app doesn’t ask when you drop a whole folder, when you use Export Copies, or when the format stays the same. It asks for the Export folder only once, if it can’t write to the folder you used before, for example after you move from the GitHub version.",
       },
       {
         type: "pending",
@@ -237,7 +237,7 @@ export const sections: readonly Section[] = [
     blocks: [
       {
         type: "p",
-        html: "Underpressured reads seven formats and saves JPEG or PNG. The output depends on the preset’s output format:",
+        text: "Underpressured reads seven formats and saves JPEG or PNG. The output depends on the preset’s output format:",
       },
       {
         type: "table",
@@ -250,7 +250,7 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        html: "With Original, a HEIC or WebP image is skipped with a message such as “Can’t write HEIC yet. Choose JPEG or PNG to convert”. Pick a preset that saves JPEG or PNG and drop the image again.",
+        text: "With Original, a HEIC or WebP image is skipped with a message such as “Can’t write HEIC yet. Choose JPEG or PNG to convert”. Pick a preset that saves JPEG or PNG and drop the image again.",
       },
       {
         type: "pending",
@@ -260,34 +260,34 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        html: "GIF, RAW camera files, animated images, and multi-page TIFFs aren’t supported. They appear as skipped, with the reason on the row.",
+        text: "GIF, RAW camera files, animated images, and multi-page TIFFs aren’t supported. They appear as skipped, with the reason on the row.",
       },
       {
         type: "p",
-        html: "A converted file gets a <code>.jpg</code> or <code>.png</code> extension. With Original, the extension stays as it was, so <code>IMG_0042.JPG</code> keeps its capital letters.",
+        text: "A converted file gets a `.jpg` or `.png` extension. With Original, the extension stays as it was, so `IMG_0042.JPG` keeps its capital letters.",
       },
       { type: "h3", text: "Codecs" },
       {
         type: "list",
         items: [
-          'JPEG files are saved with <a href="https://github.com/google/jpegli">jpegli</a>, a JPEG encoder from Google. It writes progressive JPEGs at the preset’s quality.',
+          "JPEG files are saved with [jpegli], a JPEG encoder from Google. It writes progressive JPEGs at the preset’s quality.",
           "Lossy PNG uses quantizr to reduce the number of colors. The app keeps the reduced version only if it stays above a quality floor set by Quality. Otherwise the PNG keeps all its colors, and the row says “kept full color”. At Quality 98 or higher, PNG output is lossless.",
-          'Lossless PNG uses <a href="https://github.com/shssoichiro/oxipng">oxipng</a>, which makes the file smaller without changing any pixels.',
+          "Lossless PNG uses [oxipng], which makes the file smaller without changing any pixels.",
           "Resizing uses Apple’s vImage with a Lanczos filter in linear light.",
         ],
       },
       {
         type: "p",
-        html: 'The <a href="/benchmarks">benchmarks page</a> compares these codecs with Apple’s ImageIO on real photos and screenshots.',
+        text: "The [benchmarks page](/benchmarks) compares these codecs with Apple’s ImageIO on real photos and screenshots.",
       },
       { type: "h3", text: "Color and metadata" },
       {
         type: "p",
-        html: "The app keeps each image’s color profile. When it re-encodes a CMYK image, it converts it to sRGB. Only lossless PNG keeps 16 bits per color channel. HDR gain maps are removed, and the row shows “HDR removed”.",
+        text: "The app keeps each image’s color profile. When it re-encodes a CMYK image, it converts it to sRGB. Only lossless PNG keeps 16 bits per color channel. HDR gain maps are removed, and the row shows “HDR removed”.",
       },
       {
         type: "p",
-        html: "Photos stay upright whether or not you keep metadata. When the app changes the pixels, it rotates them to match the camera’s orientation tag.",
+        text: "Photos stay upright whether or not you keep metadata. When the app changes the pixels, it rotates them to match the camera’s orientation tag.",
       },
     ],
   },
@@ -297,7 +297,7 @@ export const sections: readonly Section[] = [
     blocks: [
       {
         type: "p",
-        html: "Each row shows a preview, the file name and folder, the size before and after, and the change in percent. Most rows show a negative number, which is the share of the original size you saved. A positive number means the file got larger, which can happen when you convert or resize.",
+        text: "Each row shows a preview, the file name and folder, the size before and after, and the change in percent. Most rows show a negative number, which is the share of the original size you saved. A positive number means the file got larger, which can happen when you convert or resize.",
       },
       {
         type: "shot",
@@ -306,7 +306,7 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        html: "Until a preview is ready, the slot at the start of the row shows the status:",
+        text: "Until a preview is ready, the slot at the start of the row shows the status:",
       },
       {
         type: "table",
@@ -323,12 +323,12 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        html: "To turn previews off, open Settings > General and turn off Show previews in the file list.",
+        text: "To turn previews off, open Settings > General and turn off Show previews in the file list.",
       },
       { type: "h3", text: "Summary and filters" },
       {
         type: "p",
-        html: "When the queue is done, the footer shows the number of images and the total space saved. Click Optimized, Skipped, Failed, or Cancelled to show only those rows.",
+        text: "When the queue is done, the footer shows the number of images and the total space saved. Click Optimized, Skipped, Failed, or Cancelled to show only those rows.",
       },
       {
         type: "shot",
@@ -346,21 +346,21 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        html: "These commands use the compressed file. For a skipped image, they use the exported copy or the original. <kbd>⌘</kbd>-click or <kbd>⇧</kbd>-click to select several rows.",
+        text: "These commands use the compressed file. For a skipped image, they use the exported copy or the original. <kbd>⌘</kbd>-click or <kbd>⇧</kbd>-click to select several rows.",
       },
       { type: "h3", text: "Already optimal and already optimized" },
       {
         type: "p",
-        html: "If the compressed file isn’t smaller and the format and dimensions stay the same, the app keeps the original and marks the row “Already optimal”.",
+        text: "If the compressed file isn’t smaller and the format and dimensions stay the same, the app keeps the original and marks the row “Already optimal”.",
       },
       {
         type: "p",
-        html: "Every file the app saves gets an optimization mark with the settings it used. If you drop the same file again with the same settings, the app skips it as “Already optimized with these settings”. If the file has changed since, or you use other settings, the app processes it again.",
+        text: "Every file the app saves gets an optimization mark with the settings it used. If you drop the same file again with the same settings, the app skips it as “Already optimized with these settings”. If the file has changed since, or you use other settings, the app processes it again.",
       },
       { type: "h3", text: "Clear" },
       {
         type: "p",
-        html: "Clear empties the list when nothing is processing. It doesn’t change any files, and you can’t undo it.",
+        text: "Clear empties the list when nothing is processing. It doesn’t change any files, and you can’t undo it.",
       },
     ],
   },
@@ -368,7 +368,7 @@ export const sections: readonly Section[] = [
     id: "settings",
     title: "Settings",
     blocks: [
-      { type: "p", html: "Choose Underpressured > Settings… or press <kbd>⌘,</kbd>." },
+      { type: "p", text: "Choose Underpressured > Settings… or press <kbd>⌘,</kbd>." },
       {
         type: "shot",
         name: "10-settings-general",
@@ -387,12 +387,12 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        html: "A notification arrives once per run. A run lasts until everything you added is done, so several drops in a row end in one notification. The GitHub version also has an Updates section in this tab.",
+        text: "A notification arrives once per run. A run lasts until everything you added is done, so several drops in a row end in one notification. The GitHub version also has an Updates section in this tab.",
       },
       { type: "h3", text: "Support" },
       {
         type: "p",
-        html: "The Support tab links to this website, the support email, GitHub issues, translation contributions, and the privacy policy.",
+        text: "The Support tab links to this website, the support email, GitHub issues, translation contributions, and the privacy policy.",
       },
       {
         type: "pending",
@@ -408,21 +408,21 @@ export const sections: readonly Section[] = [
     blocks: [
       {
         type: "p",
-        html: 'Underpressured processes every image on your Mac. It doesn’t upload images, needs no account, and collects no analytics. The <a href="/privacy">privacy policy</a> has the details.',
+        text: "Underpressured processes every image on your Mac. It doesn’t upload images, needs no account, and collects no analytics. The [privacy policy](/privacy) has the details.",
       },
       { type: "h3", text: "Mac App Store or GitHub" },
       {
         type: "p",
-        html: "Both versions have the same features. The Mac App Store version runs in the sandbox, so it sometimes asks for folder access, and it updates through the App Store. The GitHub version updates itself.",
+        text: "Both versions have the same features. The Mac App Store version runs in the sandbox, so it sometimes asks for folder access, and it updates through the App Store. The GitHub version updates itself.",
       },
       {
         type: "p",
-        html: "The first time you open the Mac App Store version, it takes over the presets and settings of the GitHub version. After that, the GitHub version starts with the default settings. Choose your Export folder once more in the Mac App Store version so it can write there.",
+        text: "The first time you open the Mac App Store version, it takes over the presets and settings of the GitHub version. After that, the GitHub version starts with the default settings. Choose your Export folder once more in the Mac App Store version so it can write there.",
       },
       { type: "h3", text: "Updates in the GitHub version" },
       {
         type: "p",
-        html: "The app checks for updates only if you allow automatic checks, or when you choose Underpressured > Check for Updates…. It reads a feed on GitHub Pages and downloads from GitHub Releases. It always asks before installing. If images are processing, it waits until the queue is done before it installs and restarts.",
+        text: "The app checks for updates only if you allow automatic checks, or when you choose Underpressured > Check for Updates…. It reads a feed on GitHub Pages and downloads from GitHub Releases. It always asks before installing. If images are processing, it waits until the queue is done before it installs and restarts.",
       },
       {
         type: "pending",
@@ -438,9 +438,9 @@ export const sections: readonly Section[] = [
     blocks: [
       {
         type: "p",
-        html: "Underpressured is available in English, Spanish, Brazilian Portuguese, German, French, Arabic, Japanese, and Simplified Chinese. It uses your Mac’s language and falls back to English.",
+        text: "Underpressured is available in English, Spanish, Brazilian Portuguese, German, French, Arabic, Japanese, and Simplified Chinese. It uses your Mac’s language and falls back to English.",
       },
-      { type: "p", html: "To use another language for Underpressured only:" },
+      { type: "p", text: "To use another language for Underpressured only:" },
       {
         type: "list",
         items: [
@@ -451,11 +451,11 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        html: "The app has no language setting of its own. Settings > General shows which language macOS picked. The names of the starter presets follow the language, but presets you created or renamed keep their names.",
+        text: "The app has no language setting of its own. Settings > General shows which language macOS picked. The names of the starter presets follow the language, but presets you created or renamed keep their names.",
       },
       {
         type: "p",
-        html: "AI tools drafted the translations, and native speakers haven’t reviewed them yet. If a word looks wrong, open Settings > Support and click Contribute a Translation….",
+        text: "AI tools drafted the translations, and native speakers haven’t reviewed them yet. If a word looks wrong, open Settings > Support and click Contribute a Translation….",
       },
     ],
   },
@@ -487,7 +487,7 @@ export const sections: readonly Section[] = [
     blocks: [
       {
         type: "p",
-        html: "When an image is skipped or fails, its row says why. Filter the list to Skipped or Failed to see only those rows.",
+        text: "When an image is skipped or fails, its row says why. Filter the list to Skipped or Failed to see only those rows.",
       },
       {
         type: "table",
@@ -555,17 +555,17 @@ export const sections: readonly Section[] = [
       { type: "h3", text: "A file got bigger" },
       {
         type: "p",
-        html: "The app keeps the original automatically only when the format and dimensions stay the same. A conversion, for example from a small PNG to JPEG or from HEIC to PNG, can produce a larger file, and the row then shows a positive percentage. Try the other output format, or use Export Copies so the original stays.",
+        text: "The app keeps the original automatically only when the format and dimensions stay the same. A conversion, for example from a small PNG to JPEG or from HEIC to PNG, can produce a larger file, and the row then shows a positive percentage. Try the other output format, or use Export Copies so the original stays.",
       },
       { type: "h3", text: "Some files didn’t appear" },
       {
         type: "p",
-        html: "Files that aren’t images, hidden files, and symbolic links inside a dropped folder are left out on purpose. The summary counts the ignored files. If the app couldn’t open something you dropped, the footer shows “Some paths could not be read”. Click it to see which paths and why.",
+        text: "Files that aren’t images, hidden files, and symbolic links inside a dropped folder are left out on purpose. The summary counts the ignored files. If the app couldn’t open something you dropped, the footer shows “Some paths could not be read”. Click it to see which paths and why.",
       },
       { type: "h3", text: "Still stuck" },
       {
         type: "p",
-        html: 'Write to <a href="mailto:support@underpressured.app">support@underpressured.app</a>, use the <a href="/support">support form</a>, or <a href="https://github.com/a-dev/underpressured/issues">open an issue on GitHub</a>. Include your macOS and app versions, the preset, and the exact message.',
+        text: `Write to [${siteConfig.supportEmail}](${siteConfig.supportMailto}), use the [support form](/support), or [open an issue on GitHub](${siteConfig.urls.githubIssues}). Include your macOS and app versions, the preset, and the exact message.`,
       },
     ],
   },

@@ -1,0 +1,36 @@
+---
+import atoms from "#styles/atoms.module.css";
+import { parseRichText } from "../shared/lib/rich-text";
+import styles from "./rich-text.module.css";
+
+interface Props {
+  text: string;
+}
+
+const segments = parseRichText(Astro.props.text);
+---
+
+{
+  segments.map((segment) => {
+    switch (segment.type) {
+      case "link":
+        return (
+          <a
+            class={atoms.link}
+            href={segment.href}
+            {...(segment.external ? { target: "_blank", rel: "noopener" } : {})}
+          >
+            {segment.text}
+          </a>
+        );
+      case "code":
+        return <code class={styles.code}>{segment.text}</code>;
+      case "kbd":
+        return <kbd class={styles.kbd}>{segment.text}</kbd>;
+      case "strong":
+        return <strong>{segment.text}</strong>;
+      case "text":
+        return segment.text;
+    }
+  })
+}

@@ -31,11 +31,6 @@
     color: var(--color-fg-muted);
   }
 
-  .link {
-    font-weight: 600;
-    color: var(--color-fg-primary);
-  }
-
   @media (width >= 56rem) {
     .list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
