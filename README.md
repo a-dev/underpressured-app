@@ -24,13 +24,13 @@ bun run dev
 | `bun run deploy:check`       | Build and run a Wrangler dry run.                       |
 | `bun run preview:cloudflare` | Build and serve with the local Cloudflare runtime.      |
 
-The Astro checker runs with pinned TypeScript 6 packages, following Quizbun’s workaround. The project keeps TypeScript 7. SonarJS rules run through Oxlint’s `jsPlugins`. Its isolated install in `tools/sonarjs/` uses TypeScript 5 because SonarJS cannot load against TypeScript 7; `postinstall` installs it automatically.
+The Astro checker runs with pinned TypeScript 6 packages. The project keeps TypeScript 7. SonarJS rules run through Oxlint’s `jsPlugins`. Its isolated install in `tools/sonarjs/` uses TypeScript 5 because SonarJS cannot load against TypeScript 7; `postinstall` installs it automatically.
 
 ## Project map
 
 | Path                                     | Content                                                                                                                                                                                                                                                                  |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/pages/`                             | Routes in `[...lang]/`: `/`, `/compare`, `/benchmarks`, `/help`, `/support`, `/privacy`, each also under `/es` and `/de`. 404 pages per language.                                                                                                                        |
+| `src/pages/`                             | Routes in `[...lang]/`: `/`, `/compare`, `/benchmarks`, `/help`, `/support`, `/privacy`, each also under `/es`, `/de`, and `/pt`. 404 pages per language.                                                                                                                |
 | `src/components/`                        | Shared UI (`display-heading`, `data-table`, `rich-text`, `screenshot`, etc.) and route feature folders (`home/`, `compare/`, `benchmarks/`, `help/`, `support/`, `privacy/`, `docs/`) with `content/<lang>.ts` copy. `site/content/` holds header, footer, and 404 copy. |
 | `src/assets/screenshots/<locale>/light/` | App screenshots, already compressed.                                                                                                                                                                                                                                     |
 | `src/shared/styles/`                     | Palette, semantic colors, global CSS, and `atoms.module.css`.                                                                                                                                                                                                            |

@@ -1,6 +1,6 @@
 # Localization
 
-The site is in English, Spanish, and German. English pages have no prefix (`/help`). Other languages use a path prefix (`/es/help`, `/de/help`).
+The site is in English, Spanish, German, and Portuguese (Br). English pages have no prefix (`/help`). Other languages use a path prefix (`/es/help`, `/de/help`, `/pt/help`).
 
 ## How it works
 

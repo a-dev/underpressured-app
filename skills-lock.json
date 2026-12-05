@@ -20,6 +20,13 @@
       "skillPath": "SKILL.md",
       "source": "marmbiz/humanizer-de",
       "sourceType": "github"
+    },
+    "humanizer-pt-br": {
+      "commit": "ada3599ae2732725585f1d93770eeae98c922ff0",
+      "computedHash": "0b9503d639c1496d0007a7b472f1521a1ac11463a439bbfc0c68c92f55f8363d",
+      "skillPath": "SKILL.md",
+      "source": "mackswendhell/humanizer-pt-br",
+      "sourceType": "github"
     }
   },
   "version": 2

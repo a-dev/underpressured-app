@@ -3,9 +3,10 @@ import type { Localized } from "../../../shared/lib/i18n";
 import * as de from "./de";
 import * as en from "./en";
 import * as es from "./es";
+import * as pt from "./pt";
 
 export type SupportContent = Localized<typeof en>;
 
-const byLang: Record<Lang, SupportContent> = { en, es, de };
+const byLang: Record<Lang, SupportContent> = { en, es, de, pt };
 
 export const supportContent = (lang: Lang): SupportContent => byLang[lang];

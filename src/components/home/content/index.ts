@@ -4,9 +4,10 @@ import type { ScreenshotName } from "../../screenshots";
 import * as de from "./de";
 import * as en from "./en";
 import * as es from "./es";
+import * as pt from "./pt";
 
 export type HomeContent = Localized<typeof en, ScreenshotName>;
 
-const byLang: Record<Lang, HomeContent> = { en, es, de };
+const byLang: Record<Lang, HomeContent> = { en, es, de, pt };
 
 export const homeContent = (lang: Lang): HomeContent => byLang[lang];

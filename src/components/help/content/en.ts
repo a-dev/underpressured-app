@@ -432,7 +432,7 @@ export const sections: readonly Section[] = [
     blocks: [
       {
         type: "p",
-        text: "Underpressured is available in English, Spanish, Brazilian Portuguese, German, French, Arabic, Japanese, and Simplified Chinese. It uses your Mac’s language and falls back to English.",
+        text: "Underpressured is available in English, Spanish, Portuguese (Br), German, French, Arabic, Japanese, and Simplified Chinese. It uses your Mac’s language and falls back to English.",
       },
       { type: "p", text: "To use another language for Underpressured only:" },
       {
