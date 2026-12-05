@@ -16,6 +16,11 @@
     align-items: flex-start;
   }
 
+  /* Tracks out "Them all" to match the measured width of "Compress". */
+  .title > :last-child {
+    letter-spacing: 0.0237em;
+  }
+
   .lead {
     max-inline-size: 36rem;
     font-size: clamp(1.125rem, 1.8vw, 1.3125rem);
@@ -37,14 +42,33 @@
     margin-block-start: 0.5rem;
   }
 
+  /* Offset shadow that presses in on hover, shared by both download links. */
+  .raised {
+    box-shadow: 0.25rem 0.25rem 0 var(--color-border-strong);
+
+    transition:
+      translate 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .raised:hover {
+    translate: 0.125rem 0.125rem;
+    box-shadow: 0.125rem 0.125rem 0 var(--color-border-strong);
+  }
+
+  /* The badge SVG is a square-cornered rectangle; the border clips it round. */
   .app-store {
+    overflow: hidden;
     display: inline-flex;
-    border-radius: 0.5rem;
+
+    block-size: 3rem;
+    border: 3px solid var(--color-border-strong);
+    border-radius: 0.625rem;
   }
 
   .app-store-badge {
     inline-size: auto;
-    block-size: 3rem;
+    block-size: 100%;
   }
 
   .github {
@@ -62,16 +86,6 @@
     text-decoration: none;
 
     background-color: var(--color-bg-surface);
-    box-shadow: 0.25rem 0.25rem 0 var(--color-border-strong);
-
-    transition:
-      translate 150ms ease,
-      box-shadow 150ms ease;
-  }
-
-  .github:hover {
-    translate: 0.125rem 0.125rem;
-    box-shadow: 0.125rem 0.125rem 0 var(--color-border-strong);
   }
 
   .github-mark {
@@ -92,7 +106,7 @@
 
   .media {
     position: relative;
-    padding-block-end: 2.5rem;
+    padding-block: 2rem 2.5rem;
   }
 
   .shot {
@@ -101,9 +115,6 @@
 
   .sticker {
     position: absolute;
-    inset-block-end: 0;
-    inset-inline-end: 1rem;
-    rotate: 4deg;
 
     max-inline-size: 15rem;
     padding: 0.625rem 1rem;
@@ -115,6 +126,57 @@
     color: var(--color-fg-primary);
 
     background-color: var(--color-accent-primary);
+  }
+
+  /*
+   * Price tag: a clipped dark shape with a clipped fill inset by the border
+   * width, so the outline follows the pointed end. The dot is the string hole.
+   */
+  .sticker-free {
+    --_point: 1.5rem;
+    --_shape: polygon(var(--_point) 0, 100% 0, 100% 100%, var(--_point) 100%, 0 50%);
+
+    isolation: isolate;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    rotate: 10deg;
+
+    padding-inline: calc(var(--_point) + 0.75rem) 1.125rem;
+    border: 0;
+
+    background-color: var(--color-border-strong);
+    clip-path: var(--_shape);
+  }
+
+  .sticker-free::before,
+  .sticker-free::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+  }
+
+  .sticker-free::before {
+    inset: 3px 3px 3px 4px;
+    background-color: var(--color-accent-highlight);
+    clip-path: var(--_shape);
+  }
+
+  .sticker-free::after {
+    inset-block-start: 50%;
+    inset-inline-start: calc(var(--_point) * 0.6);
+    translate: 0 -50%;
+
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+
+    background-color: var(--color-border-strong);
+  }
+
+  .sticker-new {
+    inset-block-end: 0;
+    inset-inline-end: 1rem;
+    rotate: 4deg;
   }
 
   @media (width >= 64rem) {

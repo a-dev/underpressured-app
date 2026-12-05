@@ -25,9 +25,8 @@ const cardTones = [styles.cardJpeg, styles.cardPng];
     </div>
 
     <div class={styles.process}>
-      <p class={styles.actions}>{formats.actions.map((action) => <span>{action}</span>)}</p>
       <span class={styles.line} aria-hidden="true"></span>
-      <p class={styles.note}>{formats.resizeNote.map((line) => <span>{line}</span>)}</p>
+      <p class={styles.actions}>{formats.actions.map((action) => <span>{action}</span>)}</p>
     </div>
 
     <div class={styles.group}>
@@ -55,10 +54,6 @@ const cardTones = [styles.cardJpeg, styles.cardPng];
   </div>
 
   <div class={styles.footer}>
-    <p class={styles.legend}>
-      <span class={styles.swatch} aria-hidden="true"></span>
-      {formats.legend}
-    </p>
     <p>{formats.unsupported}</p>
     <a class={styles.measured} href={formats.measured.href}>{formats.measured.text}</a>
   </div>

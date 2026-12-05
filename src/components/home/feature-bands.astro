@@ -1,13 +1,12 @@
 ---
 import DisplayHeading from "./display-heading.astro";
-import Kicker from "./kicker.astro";
 import Screenshot from "./screenshot.astro";
 import StarList from "./star-list.astro";
 import { bands } from "./content";
 import styles from "./feature-bands.module.css";
 
-const tones = [styles.toneCanvas, styles.toneSubtle, styles.toneSurface];
-const shotSizes = "(min-width: 56rem) 34rem, calc(100vw - 4rem)";
+const tones = [styles.toneSubtle, styles.toneSurface];
+const shotSizes = "(min-width: 56rem) 60vw, calc(100vw - 4rem)";
 ---
 
 <div class={styles.root}>
@@ -19,7 +18,6 @@ const shotSizes = "(min-width: 56rem) 34rem, calc(100vw - 4rem)";
         aria-labelledby={`${band.id}-title`}
       >
         <div class={styles.copy}>
-          <Kicker>{band.kicker}</Kicker>
           <DisplayHeading id={`${band.id}-title`}>{band.title}</DisplayHeading>
           <p class={styles.text}>{band.text}</p>
           <StarList class={styles.bullets} items={band.bullets} />

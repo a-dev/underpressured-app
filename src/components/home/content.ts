@@ -21,15 +21,14 @@ export const meta = {
 } as const;
 
 export const hero = {
-  kicker: "Version 1.2.0 · Free · Open source",
-  title: "Compress them all",
-  lead: "Underpressured shrinks a whole folder of images on your Mac in one go. It compresses, converts to JPEG or PNG, and resizes, then shows exactly how much weight each file lost.",
+  titleLines: ["Compress", "Them all"],
+  lead: "Underpressured shrinks a whole folder of images on your Mac in one go. It compresses, converts to JPEG or PNG, and resizes, then shows what each file saved.",
   promise: "No account, no uploads, no subscription.",
   appStoreAlt: "Download on the Mac App Store",
   github: "Download from GitHub",
   meta: ["Apple Silicon", "macOS 27 or later", "8 languages"],
   whatsNew: { text: "What’s new in 1.2.0 →", href: "#whats-new" },
-  sticker: "NEW: previews in the file list",
+  stickers: { free: "Free", new: "NEW: previews in the file list" },
   shot: {
     name: "05-finished",
     alt: "The Underpressured window after a batch: a list of photos, each with a preview, its old and new size, and the percentage saved. The footer reads 19 images, 32 MB saved.",
@@ -38,12 +37,11 @@ export const hero = {
 
 export const moves = {
   title: "Three moves",
-  lead: "No wizard, no settings maze. Most batches take three moves and a few seconds.",
-  note: "Next time? Two moves. Your preset stays put.",
+  lead: "Most batches take three moves and a few seconds.",
   steps: [
     {
       title: "Pick a preset",
-      text: "Balanced JPEG, Web, Small, Screenshots PNG, or your own. Number keys switch between them.",
+      text: "Balanced JPEG, Web, Small, Screenshots PNG, or your own. Switch between them with ⌘1, ⌘2, and so on.",
       shot: {
         name: "02-preset-web",
         alt: "The preset bar with Web selected, above an empty drop area.",
@@ -51,7 +49,7 @@ export const moves = {
     },
     {
       title: "Drop images",
-      text: "Drop files or whole folders onto the window. Hidden files and non-images are skipped.",
+      text: "Drop files or whole folders onto the window. The app skips hidden files and anything that isn’t an image.",
       shot: {
         name: "04-processing",
         alt: "A batch in progress: 11 of 19 images are done, and each finished row shows its savings.",
@@ -59,7 +57,7 @@ export const moves = {
     },
     {
       title: "Check the result",
-      text: "Each row shows a preview, the new size, and the percentage saved.",
+      text: "Each row shows a preview, the new size, and the percentage saved. Your preset stays selected, so next time it’s two moves.",
       shot: {
         name: "05-finished",
         alt: "The finished batch: every row shows a preview, the new size, and the percentage saved.",
@@ -70,7 +68,7 @@ export const moves = {
 
 export const formats = {
   titleLines: ["In: almost anything", "Out: JPEG or PNG"],
-  lead: "Drop seven common formats. Get back the two every browser, app, and CMS opens. JPEG and PNG can also stay as they are.",
+  lead: "Drop any of seven common formats and get back JPEG or PNG, which every browser, app, and CMS can open. JPEG and PNG files can also keep their format.",
   inputLabel: "You drop",
   outputLabel: "You get",
   inputs: [
@@ -83,7 +81,6 @@ export const formats = {
     { name: "JPEG XL", keepsFormat: false },
   ],
   actions: ["compress", "convert", "resize"],
-  resizeNote: ["Lanczos in linear light.", "Never enlarges."],
   outputs: [
     {
       name: "JPEG",
@@ -95,12 +92,11 @@ export const formats = {
     {
       name: "PNG",
       codec: "quantizr · oxipng",
-      text: "For screenshots and graphics. Lossy finds a smaller palette above a quality floor. Lossless keeps every pixel.",
+      text: "For screenshots and graphics. Lossy mode picks a smaller palette without going below your quality floor. Lossless keeps every pixel.",
       stat: "28%",
       statText: "smaller screenshots with lossless, pixels unchanged",
     },
   ],
-  legend: "can also stay in its own format",
   unsupported: "Not supported: GIF, RAW, animated images, multi-page TIFF.",
   measured: { text: "How we measured →", href: "/benchmarks" },
 } as const;
@@ -108,12 +104,11 @@ export const formats = {
 export const bands = [
   {
     id: "presets",
-    kicker: "01 · Presets",
     title: "Same as last time",
     text: "A preset holds the output format, quality, lossless mode, a resize rule, and whether to keep metadata. Make up to 20, drag to reorder, and undo any edit with ⌘Z.",
     bullets: [
       "Resize by width, height, or the long edge. Images never get bigger.",
-      "Lossless keeps every PNG pixel and every JPEG coefficient.",
+      "Lossless mode keeps every PNG pixel and every JPEG coefficient.",
       "Keep or strip EXIF, GPS, IPTC, and XMP.",
     ],
     shot: {
@@ -123,13 +118,12 @@ export const bands = [
   },
   {
     id: "destination",
-    kicker: "02 · Destination",
     title: "Replace, trash, or keep both",
     text: "Overwrite the originals, send them to the Trash, or leave them alone and save copies to an export folder. Dropped folders keep their structure inside it.",
     bullets: [
-      "Every file is written to a temporary copy first, then swapped in. A failed save never breaks an original.",
+      "Each file is saved to a temporary copy first and swapped in only when the save succeeds, so a failed save leaves the original intact.",
       "Dates, Finder tags, and permissions carry over.",
-      "Name clashes get a number, like photo-2.jpg. Unrelated files are never overwritten.",
+      "If a name is taken, the new file gets a number, like photo-2.jpg. The app never overwrites an unrelated file.",
     ],
     shot: {
       name: "09-replace-originals",
@@ -138,7 +132,6 @@ export const bands = [
   },
   {
     id: "results",
-    kicker: "03 · Results · New in 1.2",
     title: "See what you got",
     text: "The file list shows a preview of every optimized image, its new size, and the percentage saved. Quick Look it, open it, or reveal it in Finder.",
     bullets: [
@@ -159,7 +152,7 @@ export const bands = [
 
 export const privacy = {
   title: "Your photos stay home",
-  text: "Everything runs on your Mac. Underpressured doesn’t upload images, doesn’t collect personal data, and doesn’t need an account. The source code is on GitHub, so you don’t have to take our word for it.",
+  text: "Everything runs on your Mac. Underpressured doesn’t upload images or collect personal data, and it needs no account. The source code is on GitHub, so you don’t have to take our word for it.",
   links: [
     { text: "Privacy policy →", href: "/privacy" },
     { text: "Source code →", href: links.source },
@@ -180,7 +173,7 @@ export const whatsNew = {
 } as const;
 
 export const faq = {
-  title: "Asked a lot",
+  title: "FAQ",
   items: [
     {
       question: "Will my photos look worse?",

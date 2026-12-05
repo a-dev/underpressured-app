@@ -19,6 +19,11 @@
       var(--palette-orange-100) 50%,
       var(--palette-white-50)
     );
+    --palette-purple-50: color-mix(
+      in oklch,
+      var(--palette-purple-100) 50%,
+      var(--palette-white-50)
+    );
     --palette-orange-200: color-mix(
       in oklch,
       var(--palette-orange-100) 75%,

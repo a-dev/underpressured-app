@@ -4,12 +4,18 @@
     flex-direction: column;
     gap: 0.75rem;
 
-    padding-inline-start: 1.5em;
-
-    list-style-type: "✶\2002";
+    list-style: none;
   }
 
-  .item::marker {
+  /* A grid star keeps wrapped lines aligned with the first line of text. */
+  .item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.75em;
+  }
+
+  .item::before {
+    content: "✶";
     font-weight: 700;
   }
 }
