@@ -13,6 +13,13 @@
       "skillPath": "skills/frontend/css-modules-setup/SKILL.md",
       "source": "a-dev/skills",
       "sourceType": "github"
+    },
+    "humanizer-de": {
+      "commit": "0d6f4f9e93ae6475eb4a7a7b3b2da8687ff12158",
+      "computedHash": "3384cef4ec2bf405fba01f4980235b76c92ccde0534c0c5614cecccd2589a540",
+      "skillPath": "SKILL.md",
+      "source": "marmbiz/humanizer-de",
+      "sourceType": "github"
     }
   },
   "version": 2

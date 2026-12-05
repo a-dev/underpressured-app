@@ -1,10 +1,11 @@
 import type { Lang } from "../../../shared/config/locale";
 import type { Localized } from "../../../shared/lib/i18n";
+import * as de from "./de";
 import * as en from "./en";
 import * as es from "./es";
 
 export type SiteContent = Localized<typeof en>;
 
-const byLang: Record<Lang, SiteContent> = { en, es };
+const byLang: Record<Lang, SiteContent> = { en, es, de };
 
 export const siteContent = (lang: Lang): SiteContent => byLang[lang];

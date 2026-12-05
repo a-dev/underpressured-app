@@ -17,7 +17,7 @@ export type ScreenshotName = (typeof screenshotNames)[number];
 
 /** List only the site languages and the used files: every match ships, used or not. */
 export const screenshotFiles = import.meta.glob<{ default: ImageMetadata }>(
-  "../assets/screenshots/{en-US,es-ES}/light/{02-preset-web,03-preset-popover,04-processing,05-finished,07-missing-output,08-filter-failed,09-replace-originals,10-settings-general}.png",
+  "../assets/screenshots/{en-US,es-ES,de-DE}/light/{02-preset-web,03-preset-popover,04-processing,05-finished,07-missing-output,08-filter-failed,09-replace-originals,10-settings-general}.png",
   { eager: true },
 );
 

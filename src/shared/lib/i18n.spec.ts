@@ -43,6 +43,7 @@ describe("langStaticPaths", () => {
     expect(langStaticPaths()).toEqual([
       { params: { lang: undefined } },
       { params: { lang: "es" } },
+      { params: { lang: "de" } },
     ]);
   });
 });

@@ -9,6 +9,8 @@
     text-shadow: 0.06em 0.06em 0 var(--_shadow);
     text-transform: uppercase;
     text-wrap: balance;
+    hyphens: auto;
+    overflow-wrap: break-word;
   }
 
   /* 19cqi fits an 8-character line; longer lines in other languages scale down. */
