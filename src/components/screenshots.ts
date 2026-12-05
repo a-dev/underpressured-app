@@ -17,7 +17,7 @@ export type ScreenshotName = (typeof screenshotNames)[number];
 
 /** List only the site languages and the used files: every match ships, used or not. */
 export const screenshotFiles = import.meta.glob<{ default: ImageMetadata }>(
-  "../assets/screenshots/{en-US,es-ES,de-DE}/light/{02-preset-web,03-preset-popover,04-processing,05-finished,07-missing-output,08-filter-failed,09-replace-originals,10-settings-general}.png",
+  "../assets/screenshots/{en-US,es-ES,de-DE}/{light,dark}/{02-preset-web,03-preset-popover,04-processing,05-finished,07-missing-output,08-filter-failed,09-replace-originals,10-settings-general}.png",
   { eager: true },
 );
 
@@ -25,4 +25,8 @@ export function screenshot(locale: Locale, name: ScreenshotName): ImageMetadata 
   const file = screenshotFiles[`../assets/screenshots/${locale}/light/${name}.png`];
   if (!file) throw new Error(`Missing screenshot for ${locale}: ${name}.png`);
   return file.default;
+}
+
+export function darkScreenshot(locale: Locale, name: ScreenshotName): ImageMetadata | undefined {
+  return screenshotFiles[`../assets/screenshots/${locale}/dark/${name}.png`]?.default;
 }

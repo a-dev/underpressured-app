@@ -25,7 +25,7 @@
   }
 
   .link:hover {
-    background-color: var(--color-accent-highlight);
+    background-color: var(--color-bg-subtle);
   }
 
   .link:focus-visible {

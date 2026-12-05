@@ -28,7 +28,7 @@
     border-radius: 1.5rem;
 
     background-color: var(--color-bg-canvas);
-    box-shadow: 0.625rem 0.625rem 0 var(--color-border-strong);
+    box-shadow: 0.625rem 0.625rem 0 var(--color-shadow-strong);
   }
 
   .group {
@@ -73,6 +73,7 @@
   }
 
   .chip-keeps {
+    color: var(--color-fg-on-accent);
     background-color: var(--color-accent-secondary);
   }
 
@@ -100,7 +101,7 @@
     font-family: var(--font-display);
     font-size: 1.125rem;
     line-height: 1.15;
-    color: var(--color-fg-primary);
+    color: var(--color-fg-on-accent);
 
     background-color: var(--color-accent-primary);
   }
@@ -207,7 +208,7 @@
 
     font-size: 1rem;
     font-weight: 700;
-    color: var(--color-fg-primary);
+    color: var(--color-fg-on-accent);
     text-decoration: none;
 
     background-color: var(--color-accent-primary);

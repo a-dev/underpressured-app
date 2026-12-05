@@ -1,13 +1,18 @@
 @layer ui {
+  .picture {
+    display: contents;
+  }
+
   .root {
     --_offset: 0.5rem;
 
     inline-size: 100%;
     block-size: auto;
     border: 3px solid var(--color-border-strong);
+    border-radius: 0.875rem;
 
     background-color: var(--color-bg-canvas);
-    box-shadow: var(--_offset) var(--_offset) 0 var(--color-border-strong);
+    box-shadow: var(--_offset) var(--_offset) 0 var(--color-shadow-strong);
   }
 
   .thick {

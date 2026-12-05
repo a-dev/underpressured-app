@@ -131,7 +131,7 @@
     font-size: 0.875rem;
     font-weight: 700;
     line-height: 1;
-    color: var(--color-fg-on-inverse);
+    color: var(--color-fg-on-ink);
     letter-spacing: 0.04em;
 
     background-color: var(--color-fg-primary);
@@ -158,7 +158,7 @@
 
   .language-trigger:hover,
   .language-trigger:has(+ .language-menu:popover-open) {
-    color: var(--color-fg-accent-on-inverse);
+    color: var(--color-fg-accent-on-ink);
   }
 
   @supports (inset-inline-end: anchor(end)) {
@@ -179,7 +179,7 @@
     color: var(--color-fg-primary);
 
     background-color: var(--color-bg-canvas);
-    box-shadow: 0.25rem 0.25rem 0 var(--color-border-strong);
+    box-shadow: 0.25rem 0.25rem 0 var(--color-shadow-strong);
   }
 
   @supports (position-area: block-end) {

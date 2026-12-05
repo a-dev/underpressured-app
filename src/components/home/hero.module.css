@@ -107,7 +107,7 @@
     font-family: var(--font-display);
     font-size: clamp(1.125rem, 2vw, 1.5rem);
     line-height: 1.1;
-    color: var(--color-fg-primary);
+    color: var(--color-fg-on-accent);
 
     background-color: var(--color-accent-primary);
   }

@@ -87,7 +87,7 @@
 
     font: inherit;
     font-weight: 700;
-    color: var(--color-fg-primary);
+    color: var(--color-fg-on-accent);
 
     background-color: var(--color-accent-primary);
   }

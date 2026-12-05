@@ -65,5 +65,26 @@
       var(--palette-purple-800)
     );
     --palette-purple-900: color-mix(in oklch, var(--palette-purple-800) 70%, black);
+    --palette-purple-850: color-mix(in oklch, var(--palette-purple-800) 85%, black);
+    --palette-purple-925: #23152c;
+    --palette-purple-950: #160d1d;
+    --palette-purple-975: #0e0713;
+    --palette-purple-990: #08030c;
+    --palette-plum-cool-900: #2d1c38;
+    --palette-plum-cool-925: color-mix(
+      in oklch,
+      var(--palette-purple-950) 55%,
+      var(--palette-purple-925)
+    );
+    --palette-plum-warm-900: color-mix(
+      in oklch,
+      var(--palette-purple-925) 88%,
+      var(--palette-red-400)
+    );
+    --palette-plum-warm-925: color-mix(
+      in oklch,
+      var(--palette-purple-950) 92%,
+      var(--palette-red-400)
+    );
   }
 }

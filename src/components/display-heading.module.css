@@ -1,15 +1,15 @@
 @layer ui {
   .root {
-    --_shadow: var(--color-accent-secondary);
+    --_shadow: var(--color-shadow-heading);
 
     font-family: var(--font-display);
     font-weight: 400;
     line-height: 1;
+    hyphens: auto;
     color: var(--color-fg-primary);
     text-shadow: 0.06em 0.06em 0 var(--_shadow);
     text-transform: uppercase;
     text-wrap: balance;
-    hyphens: auto;
     overflow-wrap: break-word;
   }
 
@@ -28,7 +28,9 @@
   }
 
   .tone-on-accent {
-    --_shadow: var(--color-bg-canvas);
+    --_shadow: var(--color-shadow-on-accent);
+
+    color: var(--color-fg-on-accent);
   }
 
   .tone-on-inverse {

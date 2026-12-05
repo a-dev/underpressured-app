@@ -25,14 +25,14 @@
     border-radius: 999px;
 
     font-weight: 700;
-    color: var(--color-fg-primary);
+    color: var(--color-fg-on-accent);
     text-decoration: none;
 
     background-color: var(--color-accent-primary);
     clip-path: none;
     outline: 3px solid var(--color-fg-primary);
     outline-offset: 2px;
-    box-shadow: 0.25rem 0.25rem 0 var(--color-border-strong);
+    box-shadow: 0.25rem 0.25rem 0 var(--color-shadow-strong);
   }
 
   .page-wrapper {

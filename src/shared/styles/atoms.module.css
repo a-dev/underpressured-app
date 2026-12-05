@@ -29,7 +29,7 @@
   }
 
   .raised {
-    box-shadow: 0.25rem 0.25rem 0 var(--color-border-strong);
+    box-shadow: 0.25rem 0.25rem 0 var(--color-shadow-strong);
     transition:
       translate 150ms ease,
       box-shadow 150ms ease;
@@ -42,7 +42,7 @@
 
   .raised:hover:not(:disabled) {
     translate: 0.125rem 0.125rem;
-    box-shadow: 0.125rem 0.125rem 0 var(--color-border-strong);
+    box-shadow: 0.125rem 0.125rem 0 var(--color-shadow-strong);
   }
 
   .body-text {

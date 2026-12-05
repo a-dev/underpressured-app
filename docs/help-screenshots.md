@@ -8,6 +8,8 @@ The help page (`/help`) shows a dashed placeholder for each screenshot below unt
 
 Match the existing screenshots. Use light mode, the window size of `05-finished.png`, and the Trip photos sample folder. Crop to the window and compress before you commit.
 
+Optional dark-mode captures go in `src/assets/screenshots/<locale>/dark/<file>.png` with matching dimensions and window crop. `<Screenshot>` picks them up automatically when present and falls back to `light/` otherwise.
+
 | File | Section | What to show |
 | --- | --- | --- |
 | `11-export-folder-menu.png` | Where files go | Export Copies selected, with the folder menu open: Choose Another Folder…, Show in Finder, and Forget Folder. |

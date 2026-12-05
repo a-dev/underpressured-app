@@ -57,7 +57,7 @@
     block-size: 1rem;
     border-radius: 0 4px 4px 0;
 
-    background-color: var(--color-fg-muted);
+    background-color: var(--color-bar-muted);
   }
 
   .bar-pick {

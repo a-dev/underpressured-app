@@ -92,6 +92,7 @@ const pageJsonLd = structuredData
 <html lang={siteLanguages[lang].locale}>
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
     <style is:inline>@layer reset, base, atoms, ui;</style>
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -99,7 +100,8 @@ const pageJsonLd = structuredData
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#462e54" />
+    <meta name="theme-color" content="#fff9f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#160d1d" media="(prefers-color-scheme: dark)" />
     {applicationJsonLd && <script type="application/ld+json" set:html={applicationJsonLd} />}
     {pageJsonLd && <script type="application/ld+json" set:html={pageJsonLd} />}
     <meta name="description" content={description} />
