@@ -83,6 +83,11 @@
     color: var(--color-fg-muted);
   }
 
+  /* Latin items next to Arabic ones would merge into one left-to-right run and swap order. */
+  .meta > * {
+    unicode-bidi: isolate;
+  }
+
   .meta-link {
     color: inherit;
     text-underline-offset: 0.2em;

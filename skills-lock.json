@@ -21,6 +21,13 @@
       "source": "samber/cc-skills",
       "sourceType": "github"
     },
+    "humanizer-ar-msa": {
+      "commit": "2c9d4fbe3e0086d373b59bfebc9556082275cf62",
+      "computedHash": "c6ea9790bfd28c0abaa6eb6e3f9cedeb104b43ce651a586014f68e312efe1fb2",
+      "skillPath": "skills/humanizer-ar-msa/SKILL.md",
+      "source": "OthmanAdi/humanizer-semitic",
+      "sourceType": "github"
+    },
     "humanizer-de": {
       "commit": "0d6f4f9e93ae6475eb4a7a7b3b2da8687ff12158",
       "computedHash": "3384cef4ec2bf405fba01f4980235b76c92ccde0534c0c5614cecccd2589a540",

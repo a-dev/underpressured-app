@@ -69,9 +69,18 @@
     transition: translate 150ms ease;
   }
 
+  .arrow:dir(rtl) {
+    scale: -1 1;
+  }
+
   .card:hover .arrow,
   .card:focus-visible .arrow {
     translate: 0.25rem 0;
+  }
+
+  .card:hover .arrow:dir(rtl),
+  .card:focus-visible .arrow:dir(rtl) {
+    translate: -0.25rem 0;
   }
 
   .card-hint {

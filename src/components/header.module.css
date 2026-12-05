@@ -139,6 +139,9 @@
 
   /* Concave fillet where the tab meets the bottom line. */
   .language-trigger::before {
+    /* Gradient positions are physical: the curve's center sits at the corner away from the tab. */
+    --_fillet-x: 0;
+
     content: "";
 
     position: absolute;
@@ -148,7 +151,15 @@
     inline-size: 6px;
     block-size: 6px;
 
-    background: radial-gradient(circle at 0 100%, transparent 6px, var(--color-fg-primary) 6.5px);
+    background: radial-gradient(
+      circle at var(--_fillet-x) 100%,
+      transparent 6px,
+      var(--color-fg-primary) 6.5px
+    );
+  }
+
+  .language-trigger:dir(rtl)::before {
+    --_fillet-x: 100%;
   }
 
   .language-trigger:focus-visible {

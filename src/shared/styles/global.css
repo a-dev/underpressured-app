@@ -77,11 +77,17 @@
     );
   }
 
-  /* The display font has no kanji or hanzi, so CJK titles use the bold system font. */
+  /* The display font has no kanji, hanzi, or Arabic, so those titles use the bold system font. */
   :root:lang(ja),
-  :root:lang(zh) {
+  :root:lang(zh),
+  :root:lang(ar) {
     --font-display: var(--font-sans);
     --font-display-weight: 900;
+  }
+
+  /* The mono fonts have no Arabic, and the generic monospace fallback spaces Arabic letters apart. */
+  :root:lang(ar) {
+    --font-mono: ui-monospace, "SF Mono", menlo, var(--font-sans);
   }
 
   body {

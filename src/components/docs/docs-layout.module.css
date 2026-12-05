@@ -22,14 +22,18 @@
     position: sticky;
     inset-block-start: var(--_header-now);
 
-    /* rtl puts the scrollbar on the left; children restore ltr. The gutter keeps it off the items. */
+    /* The opposite direction puts the scrollbar on the outer edge; children restore the page direction. */
     direction: rtl;
     overflow-y: auto;
 
     max-block-size: calc(100dvh - var(--_header-now));
 
-    /* Physical side: in rtl, inline-start is the right edge. */
-    padding-left: 1rem;
+    /* The scrollbar sits at the sidebar's own inline end. */
+    padding-inline-end: 1rem;
+  }
+
+  .sidebar:dir(rtl) {
+    direction: ltr;
   }
 
   .sidebar::before,
@@ -62,6 +66,10 @@
     padding-block: var(--_fade-height);
   }
 
+  .sidebar:dir(rtl) > * {
+    direction: rtl;
+  }
+
   .article {
     display: flex;
     flex-direction: column;
@@ -78,7 +86,7 @@
       position: static;
       overflow-y: visible;
       max-block-size: none;
-      padding-left: 0;
+      padding-inline-end: 0;
     }
 
     .sidebar > * {

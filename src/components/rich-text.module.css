@@ -5,6 +5,9 @@
   }
 
   .kbd {
+    /* Keys read as printed on the keyboard, also in right-to-left text. */
+    direction: ltr;
+    unicode-bidi: isolate;
     display: inline-block;
 
     min-inline-size: 1.75em;
