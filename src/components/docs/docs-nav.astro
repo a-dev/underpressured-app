@@ -1,0 +1,36 @@
+---
+import { localizePath, toLang } from "../../shared/lib/i18n";
+import styles from "./docs-nav.module.css";
+
+export type NavItem = { id: string; title: string; icon?: string };
+export type NavLink = { text: string; href: string };
+
+type Props = {
+  label: string;
+  items: readonly NavItem[];
+  extraLink?: NavLink;
+};
+
+const { label, items, extraLink } = Astro.props;
+const lang = toLang(Astro.currentLocale);
+---
+
+<nav class={styles.root} aria-label={label}>
+  <ol class={styles.list} data-docs-nav>
+    {
+      items.map((item) => (
+        <li>
+          <a class={styles.link} href={`#${item.id}`}>
+            {item.icon && <img class={styles.icon} src={item.icon} alt="" width="20" height="20" />}
+            {item.title}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+  {extraLink && <a class={styles.extra} href={localizePath(extraLink.href, lang)}>{extraLink.text}</a>}
+</nav>
+
+<script>
+  import "../../scripts/docs-nav";
+</script>

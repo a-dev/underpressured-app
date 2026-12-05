@@ -19,7 +19,7 @@ These rules adapt `.agents/skills/css-modules` to Astro without React. This file
 - `src/shared/styles/global.css` declares the layer order once: `reset, base, atoms, ui`.
   - `reset`: resets.
   - `base`: palette, semantic colors, document defaults.
-  - `atoms`: shared primitives, only after project review. Empty now.
+  - `atoms`: shared primitives in `src/shared/styles/atoms.module.css`, only after project review (`.visually-hidden`, `.link`, `.raised`, `.body-text`, `.subheading`, `.bullet-list`, `.bullet-item`).
   - `ui`: page, layout, and component modules.
 - Compose classes in markup.
 - Do not invent spacing, sizing, typography, or color scales.

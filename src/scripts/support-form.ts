@@ -1,61 +1,71 @@
-const uncertainMessage =
-  "We do not know whether the form service accepted your message. Please try again or email support@underpressured.app.";
-const rejectedMessage =
-  "The form service could not accept your message. Please try again or email support@underpressured.app.";
+export type SupportFormMessages = {
+  submit: string;
+  sendingButton: string;
+  sending: string;
+  submitted: string;
+  uncertain: string;
+  rejected: string;
+};
 
 export function initializeSupportForm({
   form,
   status,
   button,
+  messages,
 }: {
   form: HTMLFormElement;
   status: HTMLElement;
   button: HTMLButtonElement;
+  messages: SupportFormMessages;
 }) {
-  let pending = false;
+  let pending: Promise<void> | null = null;
 
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (pending || !form.reportValidity()) return;
 
     const body = new FormData(form);
-    pending = true;
     button.disabled = true;
-    button.textContent = "Sending message";
-    status.textContent = "Sending your message.";
+    button.setAttribute("aria-busy", "true");
+    button.textContent = messages.sendingButton;
+    status.textContent = messages.sending;
 
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 15_000);
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body,
-        signal: controller.signal,
-      });
-      const data: unknown = await response.json();
-      if (
-        typeof data !== "object" ||
-        data === null ||
-        !("success" in data) ||
-        typeof data.success !== "boolean"
-      ) {
-        status.textContent = uncertainMessage;
-      } else if (response.ok && data.success) {
-        status.textContent = "Your message was submitted.";
-        form.reset();
-      } else {
-        status.textContent = rejectedMessage;
+    pending = (async () => {
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body,
+          signal: AbortSignal.timeout(15_000),
+        });
+        const data: unknown = await response.json();
+        if (
+          typeof data !== "object" ||
+          data === null ||
+          !("success" in data) ||
+          typeof data.success !== "boolean"
+        ) {
+          status.textContent = messages.uncertain;
+        } else if (response.ok && data.success) {
+          status.textContent = messages.submitted;
+          form.reset();
+        } else {
+          status.textContent = messages.rejected;
+        }
+      } catch {
+        status.textContent = messages.uncertain;
+      } finally {
+        pending = null;
+        button.disabled = false;
+        button.removeAttribute("aria-busy");
+        button.textContent = messages.submit;
       }
-    } catch {
-      status.textContent = uncertainMessage;
-    } finally {
-      window.clearTimeout(timeout);
-      pending = false;
-      button.disabled = false;
-      button.textContent = "Send message";
-    }
+    })();
   });
+
+  return {
+    whenIdle: () => pending ?? Promise.resolve(),
+  };
 }
 
 const form = document.querySelector("[data-support-form]");
@@ -64,7 +74,13 @@ const button = document.querySelector("[data-support-submit]");
 if (
   form instanceof HTMLFormElement &&
   status instanceof HTMLElement &&
-  button instanceof HTMLButtonElement
+  button instanceof HTMLButtonElement &&
+  form.dataset.messages
 ) {
-  initializeSupportForm({ form, status, button });
+  initializeSupportForm({
+    form,
+    status,
+    button,
+    messages: JSON.parse(form.dataset.messages) as SupportFormMessages,
+  });
 }

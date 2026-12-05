@@ -1,0 +1,60 @@
+---
+import atoms from "#styles/atoms.module.css";
+import type { Table } from "../shared/types/table";
+import RichText from "./rich-text.astro";
+import styles from "./data-table.module.css";
+
+interface Props {
+  table: Table;
+  hideCaption?: boolean;
+  cellWrap?: Table["cellWrap"];
+}
+
+const { caption, columns, rows, pickRow } = Astro.props.table;
+const { hideCaption = false } = Astro.props;
+const cellWrap = Astro.props.cellWrap ?? Astro.props.table.cellWrap ?? "nowrap";
+
+const CELL_WRAP = {
+  nowrap: undefined,
+  wrap: styles.cellWrap,
+} as const;
+const cellWrapClass = CELL_WRAP[cellWrap];
+---
+
+<div class={styles.root}>
+  <div class={styles.scroller} data-table-scroller>
+    <table class={styles.table}>
+      <caption class:list={[styles.caption, hideCaption && atoms.visuallyHidden]}>
+        <RichText text={caption} />
+      </caption>
+      <thead>
+        <tr>
+          {columns.map((column) => <th scope="col" class={styles.head}>{column}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row, index) => (
+            <tr class:list={[styles.row, index === pickRow && styles.pick]}>
+              {row.map((cell, column) =>
+                column === 0 ? (
+                  <th scope="row" class={styles.rowHead}>
+                    <RichText text={cell} />
+                  </th>
+                ) : (
+                  <td class:list={[styles.cell, cellWrapClass]}>
+                    <RichText text={cell} />
+                  </td>
+                ),
+              )}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  import "../scripts/data-table";
+</script>

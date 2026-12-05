@@ -1,0 +1,151 @@
+---
+import atoms from "#styles/atoms.module.css";
+import Page from "../../layouts/page.astro";
+import DocsLayout from "../../components/docs/docs-layout.astro";
+import DocsSection from "../../components/docs/docs-section.astro";
+import CompareApp from "../../components/compare/compare-app.astro";
+import DataTable from "../../components/data-table.astro";
+import RichText from "../../components/rich-text.astro";
+import { siteConfig } from "../../shared/config/site";
+import { toPlainText } from "../../shared/lib/rich-text";
+import { compareContent } from "../../components/compare/content";
+import { langStaticPaths, localizePath, toLang } from "../../shared/lib/i18n";
+import { siteLanguages } from "../../shared/config/locale";
+import styles from "../../components/compare/compare-page.module.css";
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = toLang(Astro.currentLocale);
+const { faq, fit, intro, lastChecked, limits, meta, note, outro, page, table, title, tools, tryDownload, underpressured, underpressuredLink, } = compareContent(lang);
+
+const site = Astro.site!;
+const pageUrl = new URL(localizePath("/compare", lang), site).href;
+const homeUrl = new URL(localizePath("/", lang), site).href;
+
+const structuredData = {
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": `${pageUrl}#article`,
+      headline: title,
+      description: meta.description,
+      url: pageUrl,
+      inLanguage: siteLanguages[lang].locale,
+      datePublished: lastChecked.iso,
+      dateModified: lastChecked.iso,
+      author: {
+        "@type": "Person",
+        name: "a-dev",
+        url: siteConfig.urls.author,
+      },
+      publisher: { "@id": new URL("/#website", site).href },
+      about: { "@id": new URL("/#app", site).href },
+      mentions: tools.map((tool) => ({
+        "@type": "Thing",
+        name: tool.name,
+        url: tool.url,
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${pageUrl}#faq`,
+      mainEntity: faq.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: toPlainText(item.answer) },
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: siteConfig.name,
+          item: homeUrl,
+        },
+        { "@type": "ListItem", position: 2, name: page.breadcrumb, item: pageUrl },
+      ],
+    },
+  ],
+};
+const navItems = [
+  page.overview,
+  page.features,
+  ...[...tools, underpressured].map(({ id, name, icon }) => ({ id, title: name, icon })),
+  page.choice,
+  page.faq,
+];
+---
+
+<Page
+  title={meta.title}
+  description={meta.description}
+  socialTitle={meta.socialTitle}
+  socialDescription={meta.socialDescription}
+  structuredData={structuredData}
+>
+  <DocsLayout title={title} navLabel={page.navLabel} items={navItems}>
+    <DocsSection {...page.overview}>
+      {intro.map((paragraph) => <p class={atoms.bodyText}><RichText text={paragraph} /></p>)}
+      <aside class={styles.note}>
+        <p><RichText text={note.disclosure} /></p>
+        <p>
+          {note.checkedLabel} <time datetime={lastChecked.iso}>{lastChecked.label}</time>.{" "}
+          <RichText text={note.checkedFollowUp} />
+        </p>
+      </aside>
+    </DocsSection>
+
+    <DocsSection {...page.features}>
+      <DataTable table={table} hideCaption />
+    </DocsSection>
+
+    {
+      tools.map((tool) => (
+        <CompareApp
+          {...tool}
+          link={{
+            text: new URL(tool.url).hostname.replace(/^www\./, ""),
+            href: tool.url,
+            external: true,
+          }}
+        />
+      ))
+    }
+    <CompareApp {...underpressured} link={underpressuredLink} />
+
+    <DocsSection {...page.choice}>
+      <div class={styles.groups}>
+        <div class={styles.group}>
+          <h3 class={atoms.subheading} id={page.fit.id}>{page.fit.title}</h3>
+          <p class={atoms.bodyText}><RichText text={fit} /></p>
+        </div>
+        <div class={styles.group}>
+          <h3 class={atoms.subheading} id={page.limits.id}>{page.limits.title}</h3>
+          <ul class:list={[atoms.bulletList, styles.limitsList]}>
+            {limits.map((limit) => <li class={atoms.bulletItem}><RichText text={limit} /></li>)}
+          </ul>
+        </div>
+        <div class={styles.group}>
+          <h3 class={atoms.subheading} id={page.try.id}>{page.try.title}</h3>
+          <p class={atoms.bodyText}><RichText text={outro} /></p>
+          <p class={atoms.bodyText}><RichText text={tryDownload} /></p>
+        </div>
+      </div>
+    </DocsSection>
+
+    <DocsSection {...page.faq}>
+      <div class={styles.groups}>
+        {
+          faq.map((item) => (
+            <div class={styles.group}>
+              <h3 class={atoms.subheading}>{item.question}</h3>
+              <p class={atoms.bodyText}><RichText text={item.answer} /></p>
+            </div>
+          ))
+        }
+      </div>
+    </DocsSection>
+  </DocsLayout>
+</Page>

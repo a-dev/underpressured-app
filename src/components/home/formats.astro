@@ -1,0 +1,67 @@
+---
+import atoms from "#styles/atoms.module.css";
+import DisplayHeading from "../display-heading.astro";
+import { homeContent } from "./content";
+import { localizePath, toLang } from "../../shared/lib/i18n";
+import styles from "./formats.module.css";
+
+const cardTones = [styles.cardJpeg, styles.cardPng];
+
+const lang = toLang(Astro.currentLocale);
+const { formats } = homeContent(lang);
+---
+
+<section class={styles.root} aria-labelledby="formats-title">
+  <DisplayHeading id="formats-title" lines={formats.titleLines} />
+  <p class={styles.lead}>{formats.lead}</p>
+
+  <div class={styles.chart}>
+    <div class={styles.group}>
+      <h3 class:list={[styles.label, styles.inputLabel]}>{formats.inputLabel}</h3>
+      <ul class={styles.chips} style={{ "--_count": formats.inputs.length }}>
+        {
+          formats.inputs.map((input) => (
+            <li class={styles.chipRow}>
+              <span class:list={[styles.chip, input.keepsFormat && styles.chipKeeps]}>{input.name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class={styles.process}>
+      <span class={styles.line} aria-hidden="true"></span>
+      <p class={styles.actions}>{formats.actions.map((action) => <span>{action}</span>)}</p>
+    </div>
+
+    <div class={styles.group}>
+      <h3 class:list={[styles.label, styles.outputLabel]}>{formats.outputLabel}</h3>
+      <ul class={styles.cards} style={{ "--_count": formats.outputs.length }}>
+        {
+          formats.outputs.map((output, index) => (
+            <li class:list={[styles.card, cardTones[index]]}>
+              <div class={styles.cardBody}>
+                <DisplayHeading as="h3" size="card">
+                  {output.name}
+                </DisplayHeading>
+                <p class={styles.codec}>{output.codec}</p>
+                <p class={styles.cardText}>{output.text}</p>
+              </div>
+              <p class={styles.stat}>
+                <strong class={styles.statValue}>{output.stat}</strong>
+                <span>{output.statText}</span>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class={styles.footer}>
+    <p>{formats.unsupported}</p>
+    <a class:list={[styles.measured, atoms.raised]} href={localizePath(formats.measured.href, lang)}>
+      {formats.measured.text}
+    </a>
+  </div>
+</section>

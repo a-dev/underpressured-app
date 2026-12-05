@@ -1,0 +1,45 @@
+@layer ui {
+  .root {
+    --_shadow: var(--color-shadow-heading);
+
+    font-family: var(--font-display);
+    font-weight: var(--font-display-weight);
+    line-height: 1;
+    hyphens: auto;
+    color: var(--color-fg-primary);
+    text-shadow: 0.06em 0.06em 0 var(--_shadow);
+    text-transform: uppercase;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  /* 19cqi fits an 8-character line; longer lines in other languages scale down. */
+  .size-hero {
+    font-size: min(7.5rem, 19cqi * 8 / max(8, var(--_longest-line, 8)));
+    line-height: 0.92;
+  }
+
+  .size-section {
+    font-size: clamp(2.25rem, 4vw, 3rem);
+  }
+
+  .size-card {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+  }
+
+  .tone-on-accent {
+    --_shadow: var(--color-shadow-on-accent);
+
+    color: var(--color-fg-on-accent);
+  }
+
+  .tone-on-inverse {
+    --_shadow: var(--color-fg-on-inverse);
+
+    color: var(--color-accent-primary);
+  }
+
+  .line {
+    display: block;
+  }
+}

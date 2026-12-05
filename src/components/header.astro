@@ -1,8 +1,15 @@
 ---
+import atoms from "#styles/atoms.module.css";
+import { langs, siteLanguages } from "../shared/config/locale";
+import { localizePath, pagePath, stripLang, toLang } from "../shared/lib/i18n";
+import { siteContent } from "./site/content";
 import styles from "./header.module.css";
 
-const home = import.meta.env.BASE_URL;
-const isHome = Astro.url.pathname === home;
+const lang = toLang(Astro.currentLocale);
+const { header } = siteContent(lang);
+const basePath = stripLang(pagePath(Astro.url.pathname));
+const switchPath = basePath === "/404" ? "/" : basePath;
+const home = localizePath("/", lang);
 ---
 
 <header class={styles.root}>
@@ -11,10 +18,36 @@ const isHome = Astro.url.pathname === home;
     <a
       class:list={[styles.title, styles.link]}
       href={home}
-      aria-current={isHome ? "page" : undefined}
+      aria-current={basePath === "/" ? "page" : undefined}
     >
       UNDERPRESSURED
     </a>
     <span class:list={[styles.line, styles.lineBottom]} aria-hidden="true"></span>
+    <button
+      class={styles.languageTrigger}
+      type="button"
+      popovertarget="language-menu"
+    >
+      <span class={atoms.visuallyHidden}>{header.languageLabel}: </span>{lang.toUpperCase()}
+    </button>
+    <nav id="language-menu" class={styles.languageMenu} popover aria-label={header.languageLabel}>
+      <ul class={styles.languageList}>
+        {
+          langs.map((option) => (
+            <li>
+              <a
+                class={styles.languageLink}
+                href={localizePath(switchPath, option)}
+                hreflang={siteLanguages[option].locale}
+                lang={siteLanguages[option].locale}
+                aria-current={option === lang ? "true" : undefined}
+              >
+                {siteLanguages[option].name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </div>
 </header>

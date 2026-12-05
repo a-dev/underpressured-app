@@ -1,0 +1,101 @@
+@layer ui {
+  .layout {
+    --_header-now: calc(
+      var(--site-header-full-height) -
+        (var(--site-header-full-height) - var(--site-header-min-height)) *
+        clamp(0, var(--squish-progress), 1)
+    );
+
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+
+    padding-block-start: 1rem;
+  }
+
+  .sidebar {
+    --_fade-height: 1.5rem;
+
+    scrollbar-gutter: stable;
+
+    position: sticky;
+    inset-block-start: var(--_header-now);
+
+    /* The opposite direction puts the scrollbar on the outer edge; children restore the page direction. */
+    direction: rtl;
+    overflow-y: auto;
+
+    max-block-size: calc(100dvh - var(--_header-now));
+
+    /* The scrollbar sits at the sidebar's own inline end. */
+    padding-inline-end: 1rem;
+  }
+
+  .sidebar:dir(rtl) {
+    direction: ltr;
+  }
+
+  .sidebar::before,
+  .sidebar::after {
+    pointer-events: none;
+    content: "";
+
+    position: sticky;
+    z-index: 1;
+
+    display: block;
+
+    block-size: var(--_fade-height);
+  }
+
+  .sidebar::before {
+    inset-block-start: 0;
+    margin-block-end: calc(-1 * var(--_fade-height));
+    background: linear-gradient(var(--color-bg-canvas), transparent);
+  }
+
+  .sidebar::after {
+    inset-block-end: 0;
+    margin-block-start: calc(-1 * var(--_fade-height));
+    background: linear-gradient(transparent, var(--color-bg-canvas));
+  }
+
+  .sidebar > * {
+    direction: ltr;
+    padding-block: var(--_fade-height);
+  }
+
+  .sidebar:dir(rtl) > * {
+    direction: rtl;
+  }
+
+  .article {
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+  }
+
+  @media (width <= 60rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3rem;
+    }
+
+    .sidebar {
+      position: static;
+      overflow-y: visible;
+      max-block-size: none;
+      padding-inline-end: 0;
+    }
+
+    .sidebar > * {
+      padding-block: 0;
+    }
+
+    .sidebar::before,
+    .sidebar::after {
+      display: none;
+    }
+  }
+}

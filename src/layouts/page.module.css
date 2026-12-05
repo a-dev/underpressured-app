@@ -1,17 +1,50 @@
 @layer ui {
+  .skip-link {
+    position: fixed;
+    z-index: 200;
+    inset-block-start: 1rem;
+    inset-inline-start: 1rem;
+
+    overflow: hidden;
+
+    inline-size: 1px;
+    block-size: 1px;
+
+    white-space: nowrap;
+
+    clip-path: inset(50%);
+  }
+
+  .skip-link:focus-visible {
+    overflow: visible;
+
+    inline-size: auto;
+    block-size: auto;
+    padding: 0.625rem 1.25rem;
+    border: 3px solid var(--color-border-strong);
+    border-radius: 999px;
+
+    font-weight: 700;
+    color: var(--color-fg-on-accent);
+    text-decoration: none;
+
+    background-color: var(--color-accent-primary);
+    clip-path: none;
+    outline: 3px solid var(--color-fg-primary);
+    outline-offset: 2px;
+    box-shadow: 0.25rem 0.25rem 0 var(--color-shadow-strong);
+  }
+
   .page-wrapper {
     background-color: var(--color-bg-canvas);
   }
 
   .page {
     display: grid;
-    grid-template-columns: [full-start] 2rem [content-start] minmax(
-        0,
-        1fr
-      ) [content-end] 2rem [full-end];
-
-    max-inline-size: 72rem;
-    margin-inline: auto;
+    grid-template-columns:
+      [full-start] minmax(2rem, 1fr)
+      [content-start] minmax(0, var(--site-header-bar-width))
+      [content-end] minmax(2rem, 1fr) [full-end];
     padding-block: calc(var(--site-header-full-height) + 3rem) 6rem;
   }
 

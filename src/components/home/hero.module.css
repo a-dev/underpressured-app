@@ -1,0 +1,174 @@
+@layer ui {
+  .root {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+
+    padding-block: 2rem 1rem;
+  }
+
+  .copy {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .title > :last-child {
+    letter-spacing: 0.0237em;
+  }
+
+  .lead {
+    max-inline-size: 36rem;
+    font-size: clamp(1.125rem, 1.8vw, 1.3125rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .promise {
+    font-size: clamp(1.125rem, 1.8vw, 1.3125rem);
+    font-weight: 700;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: center;
+
+    margin-block-start: 0.5rem;
+  }
+
+  .app-store {
+    overflow: hidden;
+    display: inline-flex;
+
+    block-size: 3rem;
+    border: 3px solid var(--color-border-strong);
+    border-radius: 0.625rem;
+  }
+
+  .app-store-badge {
+    inline-size: auto;
+    block-size: 100%;
+  }
+
+  .github {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+
+    block-size: 3rem;
+    padding-inline: 1.125rem;
+    border: 3px solid var(--color-border-strong);
+    border-radius: 0.625rem;
+
+    font-weight: 600;
+    color: var(--color-fg-primary);
+    text-decoration: none;
+
+    background-color: var(--color-bg-surface);
+  }
+
+  .github-mark {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    fill: currentcolor;
+  }
+
+  .meta {
+    font-size: 0.875rem;
+    color: var(--color-fg-muted);
+  }
+
+  /* Latin items next to Arabic ones would merge into one left-to-right run and swap order. */
+  .meta > * {
+    unicode-bidi: isolate;
+  }
+
+  .meta-link {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+
+  .media {
+    position: relative;
+    padding-block: 2rem 2.5rem;
+  }
+
+  .shot {
+    rotate: -2deg;
+  }
+
+  .sticker {
+    position: absolute;
+
+    max-inline-size: 15rem;
+    padding: 0.625rem 1rem;
+    border: 3px solid var(--color-border-strong);
+
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    font-weight: var(--font-display-weight);
+    line-height: 1.1;
+    color: var(--color-fg-on-accent);
+
+    background-color: var(--color-accent-primary);
+  }
+
+  .sticker-free {
+    --_point: 1.5rem;
+    --_shape: polygon(var(--_point) 0, 100% 0, 100% 100%, var(--_point) 100%, 0 50%);
+
+    isolation: isolate;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    rotate: 10deg;
+
+    padding-inline: calc(var(--_point) + 0.75rem) 1.125rem;
+    border: 0;
+
+    background-color: var(--color-border-strong);
+    clip-path: var(--_shape);
+  }
+
+  .sticker-free::before,
+  .sticker-free::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+  }
+
+  .sticker-free::before {
+    inset: 3px 3px 3px 4px;
+    background-color: var(--color-accent-highlight);
+    clip-path: var(--_shape);
+  }
+
+  .sticker-free::after {
+    inset-block-start: 50%;
+    inset-inline-start: calc(var(--_point) * 0.6);
+    translate: 0 -50%;
+
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+
+    background-color: var(--color-border-strong);
+  }
+
+  .sticker-new {
+    inset-block-end: 0;
+    inset-inline-end: 1rem;
+    rotate: 4deg;
+  }
+
+  @media (width >= 64rem) {
+    .root {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 4rem;
+    }
+  }
+}

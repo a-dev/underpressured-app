@@ -3,6 +3,9 @@ import { Font } from "astro:assets";
 import "#styles/global.css";
 import Header from "../components/header.astro";
 import Footer from "../components/footer.astro";
+import { siteContent } from "../components/site/content";
+import { defaultLang, langs, siteLanguages } from "../shared/config/locale";
+import { localizePath, pagePath, stripLang, toLang } from "../shared/lib/i18n";
 import styles from "./page.module.css";
 
 interface Props {
@@ -24,13 +27,15 @@ interface Props {
   structuredData?: Record<string, unknown>;
 }
 
+const lang = toLang(Astro.currentLocale);
+const { layout } = siteContent(lang);
 const {
   title,
   description,
   socialTitle = title,
   socialDescription = description,
   socialImage = "/images/share-image.png",
-  socialImageAlt = "Underpressured app icon with the words ‘Compress, convert, and resize images on Mac. Process a folder of images together.’",
+  socialImageAlt = layout.socialImageAlt,
   type = "website",
   indexable = true,
   softwareApplication,
@@ -39,12 +44,16 @@ const {
 const site = Astro.site;
 if (!site) throw new Error("Set `site` in astro.config.mjs to generate canonical URLs.");
 
-const normalizedPath =
-  Astro.url.pathname
-    .replace(/\/{2,}/g, "/")
-    .replace(/(index)?\.html$/, "")
-    .replace(/(.)\/$/, "$1") || "/";
+const normalizedPath = pagePath(Astro.url.pathname);
 const canonical = new URL(normalizedPath, site);
+const basePath = stripLang(normalizedPath);
+const alternates = [
+  ...langs.map((alternate) => ({
+    hreflang: siteLanguages[alternate].locale,
+    href: new URL(localizePath(basePath, alternate), site),
+  })),
+  { hreflang: "x-default", href: new URL(localizePath(basePath, defaultLang), site) },
+];
 const absoluteSocialImage = new URL(socialImage, site);
 const applicationJsonLd = softwareApplication
   ? JSON.stringify({
@@ -55,7 +64,7 @@ const applicationJsonLd = softwareApplication
           "@id": new URL("/#website", site).href,
           name: "Underpressured",
           url: site.href,
-          inLanguage: "en",
+          inLanguage: siteLanguages[lang].locale,
         },
         {
           "@type": "SoftwareApplication",
@@ -80,20 +89,29 @@ const pageJsonLd = structuredData
   : undefined;
 ---
 
-<html lang="en">
+<html lang={siteLanguages[lang].locale} dir={siteLanguages[lang].dir}>
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <style is:inline>@layer reset, base, atoms, ui;</style>
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#462e54" />
+    <meta name="theme-color" content="#fff9f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#160d1d" media="(prefers-color-scheme: dark)" />
     {applicationJsonLd && <script type="application/ld+json" set:html={applicationJsonLd} />}
     {pageJsonLd && <script type="application/ld+json" set:html={pageJsonLd} />}
     <meta name="description" content={description} />
     {indexable && <link rel="canonical" href={canonical} />}
+    {
+      indexable &&
+        alternates.map((alternate) => (
+          <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+        ))
+    }
     {!indexable && <meta name="robots" content="noindex, follow" />}
     <title>{title}</title>
     <meta property="og:title" content={socialTitle} />
@@ -101,6 +119,14 @@ const pageJsonLd = structuredData
     {indexable && <meta property="og:url" content={canonical} />}
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Underpressured" />
+    <meta property="og:locale" content={siteLanguages[lang].ogLocale} />
+    {
+      langs
+        .filter((alternate) => alternate !== lang)
+        .map((alternate) => (
+          <meta property="og:locale:alternate" content={siteLanguages[alternate].ogLocale} />
+        ))
+    }
     <meta property="og:image" content={absoluteSocialImage} />
     <meta property="og:image:alt" content={socialImageAlt} />
     <meta property="og:image:width" content="1200" />
@@ -114,9 +140,10 @@ const pageJsonLd = structuredData
     <Font cssVariable="--font-cherry-bomb-one" preload />
   </head>
   <body>
+    <a class={styles.skipLink} href="#main-content">{layout.skipLink}</a>
     <Header />
     <div class={styles.pageWrapper}>
-      <main class={styles.page}>
+      <main id="main-content" class={styles.page}>
         <slot />
       </main>
     </div>

@@ -1,0 +1,123 @@
+@property --_fade-start {
+  inherits: false;
+
+  /* stylelint-disable-next-line length-zero-no-unit -- @property <length> requires a unit on initial-value */
+  initial-value: 0px;
+  syntax: "<length>";
+}
+
+@property --_fade-end {
+  inherits: false;
+
+  /* stylelint-disable-next-line length-zero-no-unit -- @property <length> requires a unit on initial-value */
+  initial-value: 0px;
+  syntax: "<length>";
+}
+
+@layer ui {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-inline-size: 0;
+  }
+
+  .scroller {
+    overflow-x: auto;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroller {
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--_fade-start),
+        #000 calc(100% - var(--_fade-end)),
+        transparent
+      );
+      animation: edge-fades linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  @keyframes edge-fades {
+    0% {
+      --_fade-start: 0px;
+      --_fade-end: 1.5rem;
+    }
+
+    10%,
+    90% {
+      --_fade-start: 1.5rem;
+      --_fade-end: 1.5rem;
+    }
+
+    100% {
+      --_fade-start: 1.5rem;
+      --_fade-end: 0px;
+    }
+  }
+
+  .scroller:focus-visible {
+    outline: 2px solid var(--color-fg-primary);
+    outline-offset: 2px;
+  }
+
+  .table {
+    border-collapse: collapse;
+
+    inline-size: 100%;
+
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .caption {
+    padding-block-end: 0.75rem;
+    font-weight: 600;
+    text-align: start;
+  }
+
+  .head,
+  .row-head,
+  .cell {
+    padding: 0.5rem 0.75rem;
+    border-block-end: 1px solid var(--color-border-subtle);
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  .cell-wrap {
+    min-inline-size: 16rem;
+    white-space: normal;
+  }
+
+  .head {
+    border-block-end-color: var(--color-border-strong);
+    font-weight: 400;
+    color: var(--color-fg-muted);
+  }
+
+  .row-head {
+    font-weight: 500;
+  }
+
+  .row {
+    transition: background-color 150ms ease;
+  }
+
+  .row:hover {
+    background-color: var(--color-bg-subtle);
+  }
+
+  .pick > * {
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row {
+      transition: none;
+    }
+  }
+}

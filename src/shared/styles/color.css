@@ -3,13 +3,54 @@
     --color-bg-canvas: var(--palette-white-50);
     --color-bg-surface: var(--palette-orange-100);
     --color-bg-subtle: var(--palette-purple-100);
+    --color-bg-band-subtle: var(--palette-purple-50);
+    --color-bg-band-surface: var(--palette-orange-50);
     --color-fg-primary: var(--palette-purple-800);
-    --color-fg-muted: color-mix(in srgb, var(--palette-purple-800) 76%, var(--palette-white-50));
-    --color-fg-on-accent: var(--palette-white-50);
-    --color-border-subtle: color-mix(in srgb, var(--palette-purple-800) 15%, transparent);
+    --color-fg-muted: color-mix(in oklch, var(--palette-purple-800) 76%, var(--palette-white-50));
+    --color-fg-on-accent: var(--palette-purple-800);
+    --color-fg-on-ink: var(--palette-white-50);
+    --color-fg-accent-on-ink: var(--palette-red-300);
+    --color-border-subtle: color-mix(in oklch, var(--palette-purple-800) 15%, transparent);
     --color-border-strong: var(--palette-purple-800);
+    --color-shadow-strong: var(--palette-purple-800);
+    --color-shadow-heading: var(--color-accent-secondary);
+    --color-shadow-on-accent: var(--palette-white-50);
+    --color-shadow-panel-inverse: transparent;
     --color-accent-primary: var(--palette-red-400);
     --color-accent-secondary: var(--palette-red-300);
     --color-accent-highlight: var(--palette-purple-100);
+    --color-fg-accent: var(--palette-red-600);
+    --color-bar-muted: var(--color-fg-muted);
+    --color-bg-inverse: var(--palette-purple-800);
+    --color-bg-panel-inverse: var(--palette-purple-800);
+    --color-fg-on-inverse: var(--palette-white-50);
+    --color-fg-accent-on-inverse: var(--palette-red-300);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg-canvas: var(--palette-purple-950);
+      --color-bg-surface: var(--palette-plum-warm-900);
+      --color-bg-subtle: var(--palette-plum-cool-900);
+      --color-bg-band-subtle: var(--palette-plum-cool-925);
+      --color-bg-band-surface: var(--palette-plum-warm-925);
+      --color-fg-primary: var(--palette-purple-100);
+      --color-fg-muted: var(--palette-purple-300);
+      --color-fg-on-accent: var(--palette-purple-900);
+      --color-fg-on-ink: var(--palette-purple-950);
+      --color-fg-accent-on-ink: var(--palette-red-600);
+      --color-border-subtle: color-mix(in oklch, var(--palette-purple-200) 18%, transparent);
+      --color-border-strong: var(--palette-purple-300);
+      --color-shadow-strong: var(--palette-purple-990);
+      --color-shadow-heading: var(--palette-red-600);
+      --color-shadow-on-accent: var(--palette-purple-100);
+      --color-shadow-panel-inverse: var(--color-shadow-strong);
+      --color-accent-highlight: var(--palette-purple-200);
+      --color-fg-accent: var(--palette-red-300);
+      --color-bar-muted: var(--palette-purple-500);
+      --color-bg-inverse: var(--palette-purple-975);
+      --color-bg-panel-inverse: var(--palette-purple-925);
+      --color-fg-on-inverse: var(--palette-purple-100);
+    }
   }
 }

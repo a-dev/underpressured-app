@@ -1,0 +1,8 @@
+@layer ui {
+  .root {
+    scroll-margin-block-start: calc(var(--site-header-full-height) + 1.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+}

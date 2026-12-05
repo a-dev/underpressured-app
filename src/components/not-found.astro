@@ -1,0 +1,22 @@
+---
+import atoms from "#styles/atoms.module.css";
+import Page from "../layouts/page.astro";
+import DisplayHeading from "./display-heading.astro";
+import { siteContent } from "./site/content";
+import { localizePath, toLang } from "../shared/lib/i18n";
+import styles from "./not-found.module.css";
+
+const lang = toLang(Astro.currentLocale);
+const { notFound } = siteContent(lang);
+---
+
+<Page title={notFound.title} description={notFound.text} indexable={false}>
+  <div class={styles.column}>
+    <DisplayHeading as="h1" class={styles.title}>{notFound.heading}</DisplayHeading>
+    <p class:list={[atoms.bodyText, styles.text]}>{notFound.text}</p>
+    <nav class={styles.links} aria-label={notFound.navLabel}>
+      <a class={atoms.link} href={localizePath("/", lang)}>{notFound.home}</a>
+      <a class={atoms.link} href={localizePath("/support", lang)}>{notFound.support}</a>
+    </nav>
+  </div>
+</Page>

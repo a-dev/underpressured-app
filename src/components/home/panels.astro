@@ -1,0 +1,27 @@
+---
+import DisplayHeading from "../display-heading.astro";
+import StarList from "./star-list.astro";
+import { homeContent } from "./content";
+import { localizePath, toLang } from "../../shared/lib/i18n";
+import styles from "./panels.module.css";
+
+const lang = toLang(Astro.currentLocale);
+const { privacy, whatsNew } = homeContent(lang);
+---
+
+<div class={styles.root}>
+  <section class:list={[styles.panel, styles.privacy]} aria-labelledby="privacy-title">
+    <DisplayHeading id="privacy-title" tone="on-inverse">{privacy.title}</DisplayHeading>
+    <p class={styles.text}>{privacy.text}</p>
+    <p class={styles.links}>
+      {privacy.links.map((link) => <a class={styles.link} href={localizePath(link.href, lang)}>{link.text}</a>)}
+    </p>
+  </section>
+  <section id={whatsNew.id} class:list={[styles.panel, styles.news]} aria-labelledby="whats-new-title">
+    <DisplayHeading id="whats-new-title" tone="on-accent">{whatsNew.title}</DisplayHeading>
+    <StarList class={styles.list} items={whatsNew.items} />
+    <p class={styles.links}>
+      <a class={styles.link} href={whatsNew.link.href}>{whatsNew.link.text}</a>
+    </p>
+  </section>
+</div>

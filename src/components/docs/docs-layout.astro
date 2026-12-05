@@ -1,0 +1,25 @@
+---
+import atoms from "#styles/atoms.module.css";
+import DocsNav, { type NavItem, type NavLink } from "./docs-nav.astro";
+import styles from "./docs-layout.module.css";
+
+type Props = {
+  title: string;
+  navLabel: string;
+  items: readonly NavItem[];
+  extraLink?: NavLink;
+};
+
+const { title, navLabel, items, extraLink } = Astro.props;
+---
+
+<div class={styles.layout}>
+  <aside class={styles.sidebar}>
+    <DocsNav label={navLabel} items={items} extraLink={extraLink} />
+  </aside>
+
+  <article class={styles.article}>
+    <h1 class={atoms.visuallyHidden}>{title}</h1>
+    <slot />
+  </article>
+</div>

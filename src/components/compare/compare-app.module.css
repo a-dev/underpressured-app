@@ -1,0 +1,17 @@
+@layer ui {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .label {
+    margin-block-start: 1.25rem;
+  }
+
+  .link {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+}

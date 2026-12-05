@@ -16,6 +16,19 @@ class FormElementAdapter extends EventTarget {
 
 class ElementAdapter {
   textContent: string | null = "";
+  readonly #attributes = new Map<string, string>();
+
+  getAttribute(name: string): string | null {
+    return this.#attributes.get(name) ?? null;
+  }
+
+  setAttribute(name: string, value: string): void {
+    this.#attributes.set(name, value);
+  }
+
+  removeAttribute(name: string): void {
+    this.#attributes.delete(name);
+  }
 }
 
 class ButtonElementAdapter extends ElementAdapter {
@@ -32,13 +45,23 @@ class FormDataAdapter {
 
 let initializeSupportForm: typeof import("./support-form").initializeSupportForm;
 
+const messages = {
+  submit: "Send message",
+  sendingButton: "Sending message",
+  sending: "Sending your message.",
+  submitted: "Your message was submitted.",
+  uncertain:
+    "We do not know whether the form service accepted your message. Please try again or email support@underpressured.app.",
+  rejected:
+    "The form service could not accept your message. Please try again or email support@underpressured.app.",
+};
+
 beforeAll(async () => {
   vi.stubGlobal("HTMLFormElement", FormElementAdapter);
   vi.stubGlobal("HTMLElement", ElementAdapter);
   vi.stubGlobal("HTMLButtonElement", ButtonElementAdapter);
   vi.stubGlobal("FormData", FormDataAdapter);
   vi.stubGlobal("document", { querySelector: () => null });
-  vi.stubGlobal("window", globalThis);
 
   ({ initializeSupportForm } = await import("./support-form"));
 });
@@ -62,15 +85,14 @@ const createFixture = ({ valid = true }: { valid?: boolean } = {}) => {
   });
   formValidity.set(form, valid);
 
-  initializeSupportForm({ form, status, button });
+  const { whenIdle } = initializeSupportForm({ form, status, button, messages });
 
-  return { form, status, button };
+  return { form, status, button, whenIdle };
 };
 
-const submit = async (form: HTMLFormElement) => {
+const submit = async (form: HTMLFormElement, whenIdle: () => Promise<void>) => {
   form.dispatchEvent(new Event("submit", { cancelable: true }));
-  // The submit listener is async. dispatchEvent does not wait for it.
-  for (let step = 0; step < 8; step += 1) await Promise.resolve();
+  await whenIdle();
 };
 
 const successResponse = () => new Response('{"success":true}', { status: 200 });
@@ -79,9 +101,9 @@ describe("support form controlled responses", () => {
   it("does not send invalid form values", async () => {
     const fetch = vi.fn<() => Promise<Response>>(async () => successResponse());
     vi.stubGlobal("fetch", fetch);
-    const { form, button } = createFixture({ valid: false });
+    const { form, button, whenIdle } = createFixture({ valid: false });
 
-    await submit(form);
+    await submit(form, whenIdle);
 
     expect(fetch).not.toHaveBeenCalled();
     expect(formValues.get(form)).toEqual({
@@ -101,9 +123,9 @@ describe("support form controlled responses", () => {
         return successResponse();
       }),
     );
-    const { form, status, button } = createFixture();
+    const { form, status, button, whenIdle } = createFixture();
 
-    await submit(form);
+    await submit(form, whenIdle);
 
     expect(submittedBody).toMatchObject({
       values: {
@@ -130,9 +152,9 @@ describe("support form controlled responses", () => {
       "fetch",
       vi.fn(async () => new Response(body, { status: httpStatus })),
     );
-    const { form, status, button } = createFixture();
+    const { form, status, button, whenIdle } = createFixture();
 
-    await submit(form);
+    await submit(form, whenIdle);
 
     expect(status.textContent).not.toBe("Your message was submitted.");
     expect(formValues.get(form)).toEqual({
@@ -150,9 +172,9 @@ describe("support form controlled responses", () => {
       .mockRejectedValueOnce(new TypeError("offline"))
       .mockResolvedValueOnce(successResponse());
     vi.stubGlobal("fetch", fetch);
-    const { form, status, button } = createFixture();
+    const { form, status, button, whenIdle } = createFixture();
 
-    await submit(form);
+    await submit(form, whenIdle);
 
     expect(status.textContent).toContain(
       "We do not know whether the form service accepted your message.",
@@ -160,7 +182,7 @@ describe("support form controlled responses", () => {
     expect(button.disabled).toBe(false);
     expect(button.textContent).toBe("Send message");
 
-    await submit(form);
+    await submit(form, whenIdle);
 
     expect(fetch).toHaveBeenCalledTimes(2);
   });
@@ -176,7 +198,7 @@ describe("support form controlled responses", () => {
           }),
       ),
     );
-    const { form, button } = createFixture();
+    const { form, button, whenIdle } = createFixture();
 
     form.dispatchEvent(new Event("submit", { cancelable: true }));
     form.dispatchEvent(new Event("submit", { cancelable: true }));
@@ -184,39 +206,49 @@ describe("support form controlled responses", () => {
 
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(button.disabled).toBe(true);
+    expect(button.getAttribute("aria-busy")).toBe("true");
     expect(button.textContent).toBe("Sending message");
 
     resolveFetch?.(successResponse());
-    for (let step = 0; step < 8; step += 1) await Promise.resolve();
+    await whenIdle();
     expect(button.disabled).toBe(false);
+    expect(button.getAttribute("aria-busy")).toBeNull();
   });
 
   it("aborts a timed out request, preserves values, and permits retry", async () => {
+    vi.useFakeTimers();
+    const timeoutSpy = vi.spyOn(AbortSignal, "timeout").mockImplementation((ms) => {
+      const controller = new AbortController();
+      setTimeout(() => controller.abort(new DOMException("Timed out", "TimeoutError")), ms);
+      return controller.signal;
+    });
     const fetch = vi
       .fn<(url: RequestInfo | URL, init?: RequestInit) => Promise<Response>>()
       .mockImplementationOnce(
         (_url: RequestInfo | URL, init?: RequestInit) =>
           new Promise<Response>((_resolve, reject) => {
             init?.signal?.addEventListener("abort", () =>
-              reject(new DOMException("Aborted", "AbortError")),
+              reject(init.signal?.reason ?? new DOMException("Aborted", "TimeoutError")),
             );
           }),
       )
       .mockResolvedValueOnce(successResponse());
     vi.stubGlobal("fetch", fetch);
-    vi.useFakeTimers();
-    const { form, status, button } = createFixture();
+    const { form, status, button, whenIdle } = createFixture();
 
     form.dispatchEvent(new Event("submit", { cancelable: true }));
+    expect(timeoutSpy).toHaveBeenCalledWith(15_000);
     await vi.advanceTimersByTimeAsync(15_000);
-    for (let step = 0; step < 8; step += 1) await Promise.resolve();
+    await whenIdle();
 
     expect(status.textContent).toContain(
       "We do not know whether the form service accepted your message.",
     );
     expect(button.disabled).toBe(false);
+    expect(button.getAttribute("aria-busy")).toBeNull();
 
-    await submit(form);
+    await submit(form, whenIdle);
     expect(fetch).toHaveBeenCalledTimes(2);
+    timeoutSpy.mockRestore();
   });
 });

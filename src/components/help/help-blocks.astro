@@ -1,0 +1,57 @@
+---
+import atoms from "#styles/atoms.module.css";
+import DataTable from "../data-table.astro";
+import RichText from "../rich-text.astro";
+import Screenshot from "../screenshot.astro";
+import { toLang } from "../../shared/lib/i18n";
+import { helpContent, type Block } from "./content";
+import styles from "./help-blocks.module.css";
+
+type Props = { blocks: readonly Block[] };
+
+const { blocks } = Astro.props;
+const { intro } = helpContent(toLang(Astro.currentLocale));
+const shotSizes = "(width <= 60rem) calc(100vw - 4rem), 52rem";
+---
+
+<div class={styles.root}>
+  {
+    blocks.map((block) => {
+      switch (block.type) {
+        case "p":
+          return (
+            <p class={atoms.bodyText}>
+              <RichText text={block.text} />
+            </p>
+          );
+        case "h3":
+          return <h3 class={atoms.subheading}>{block.text}</h3>;
+        case "list":
+          return (
+            <ul class={atoms.bulletList}>
+              {block.items.map((item) => (
+                <li class={atoms.bulletItem}>
+                  <RichText text={item} />
+                </li>
+              ))}
+            </ul>
+          );
+        case "table":
+          return <DataTable table={block.table} hideCaption />;
+        case "shot":
+          return (
+            <Screenshot class={styles.shot} name={block.name} alt={block.alt} sizes={shotSizes} />
+          );
+        case "pendingScreenshot":
+          return (
+            <figure class={styles.pending}>
+              <p class={styles.pendingLabel}>
+                {intro.pendingScreenshot} <code>{block.file}</code>
+              </p>
+              <figcaption class={styles.pendingCaption}>{block.caption}</figcaption>
+            </figure>
+          );
+      }
+    })
+  }
+</div>

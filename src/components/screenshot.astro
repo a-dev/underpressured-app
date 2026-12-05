@@ -1,0 +1,59 @@
+---
+import { getImage, Image } from "astro:assets";
+import { siteLanguages } from "../shared/config/locale";
+import { toLang } from "../shared/lib/i18n";
+import { darkScreenshot, screenshot, type ScreenshotName } from "./screenshots";
+import styles from "./screenshot.module.css";
+
+type Props = {
+  name: ScreenshotName;
+  alt: string;
+  sizes: string;
+  variant?: "card" | "thick";
+  priority?: boolean;
+  class?: string;
+};
+
+const { name, alt, sizes, variant = "card", priority = false, class: className } = Astro.props;
+const locale = siteLanguages[toLang(Astro.currentLocale)].locale;
+const lightSrc = screenshot(locale, name);
+const darkSrc = darkScreenshot(locale, name);
+const widths = [480, 880, 1320, 1760];
+const darkImage = darkSrc
+  ? await getImage({ src: darkSrc, widths, format: "webp" })
+  : undefined;
+---
+
+{
+  darkImage ? (
+    <picture class={styles.picture}>
+      <source
+        media="(prefers-color-scheme: dark)"
+        srcset={darkImage.srcSet.attribute || darkImage.src}
+        sizes={sizes}
+        type="image/webp"
+        width={darkImage.attributes.width}
+        height={darkImage.attributes.height}
+      />
+      <Image
+        class:list={[styles.root, variant === "thick" && styles.thick, className]}
+        src={lightSrc}
+        alt={alt}
+        widths={widths}
+        sizes={sizes}
+        loading={priority ? "eager" : "lazy"}
+        fetchpriority={priority ? "high" : "auto"}
+      />
+    </picture>
+  ) : (
+    <Image
+      class:list={[styles.root, variant === "thick" && styles.thick, className]}
+      src={lightSrc}
+      alt={alt}
+      widths={widths}
+      sizes={sizes}
+      loading={priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : "auto"}
+    />
+  )
+}

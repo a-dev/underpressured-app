@@ -1,6 +1,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import { defaultLang, langs } from "../src/shared/config/locale.ts";
 
 const outputDirectory = path.resolve(process.argv[2] ?? "dist");
 const siteOrigin = "https://underpressured.app";
@@ -47,6 +48,14 @@ function urlPathForPage(file) {
   return `/${relativePath.replace(/\/$/, "")}`;
 }
 
+function langOfPage(file) {
+  const [first] = path
+    .relative(outputDirectory, file)
+    .replace(/\.html$/, "")
+    .split(path.sep);
+  return langs.find((lang) => lang !== defaultLang && lang === first) ?? defaultLang;
+}
+
 function fail(file, message) {
   errors.push(`${path.relative(outputDirectory, file)}: ${message}`);
 }
@@ -84,7 +93,7 @@ for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   htmlByFile.set(file, html);
   const ids = new Set();
-  const elements = html.match(/<[a-z][^>]*>/gi) ?? [];
+  const elements = html.match(/<[a-z](?:"[^"]*"|'[^']*'|[^>"'])*>/gi) ?? [];
   const titles = [...html.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/gi)];
   const descriptions = elements
     .map((tag) => ({ tag, attrs: attributes(tag) }))
@@ -150,11 +159,15 @@ for (const file of htmlFiles) {
         (attribute === "href" && attrs.has("download")) ||
         (attribute === "href" && /^<(?:link|use|image|source)\b/i.test(tag))
       ) {
-        if (/^<link\b/i.test(tag) && attrs.get("rel")?.toLowerCase().includes("canonical"))
+        const rel = attrs.get("rel")?.toLowerCase() ?? "";
+        if (/^<link\b/i.test(tag) && rel.includes("canonical")) continue;
+        if (/^<link\b/i.test(tag) && rel.includes("alternate") && attrs.has("hreflang")) {
+          internalLinks.push({ file, value, crossLanguage: true });
           continue;
+        }
         localAssetReferences.push({ file, value });
       } else {
-        internalLinks.push({ file, value });
+        internalLinks.push({ file, value, crossLanguage: attrs.has("hreflang") });
       }
     }
     const imageMetadata = `${attrs.get("property") ?? ""} ${attrs.get("name") ?? ""}`
@@ -171,7 +184,23 @@ for (const file of htmlFiles) {
   idsByFile.set(file, ids);
 }
 
-for (const { file, value } of internalLinks) {
+function validateFragment(sourceFile, target, url, rawHref) {
+  if (!url.hash) return;
+  let fragment;
+  try {
+    fragment = decodeURIComponent(url.hash.slice(1));
+  } catch {
+    fail(sourceFile, `invalid fragment encoding in "${rawHref}"`);
+    return;
+  }
+  if (!idsByFile.get(target)?.has(fragment))
+    fail(
+      sourceFile,
+      `fragment target "${fragment}" does not exist in ${path.relative(outputDirectory, target)}`,
+    );
+}
+
+for (const { file, value, crossLanguage } of internalLinks) {
   const href = decoded(value.trim());
   if (!href) continue;
   let url;
@@ -187,20 +216,9 @@ for (const { file, value } of internalLinks) {
     fail(file, `internal link has no built page: ${href}`);
     continue;
   }
-  if (url.hash) {
-    let fragment;
-    try {
-      fragment = decodeURIComponent(url.hash.slice(1));
-    } catch {
-      fail(file, `invalid fragment encoding in "${href}"`);
-      continue;
-    }
-    if (!idsByFile.get(target)?.has(fragment))
-      fail(
-        file,
-        `fragment target "${fragment}" does not exist in ${path.relative(outputDirectory, target)}`,
-      );
-  }
+  if (!crossLanguage && langOfPage(target) !== langOfPage(file))
+    fail(file, `link leaves the page language without hreflang: ${href}`);
+  validateFragment(file, target, url, href);
 }
 
 for (const { file, value } of localAssetReferences) {
@@ -275,6 +293,30 @@ if (sitemapFiles.length === 0) {
     const canonical = new URL(decoded(attributes(canonicalTag).get("href") ?? ""), siteOrigin);
     if (!pageUrls.has(canonical.href))
       fail(file, `canonical URL is missing from the sitemap: ${canonical.href}`);
+  }
+}
+
+const llmsFile = path.join(outputDirectory, "llms.txt");
+if (allFiles.includes(llmsFile)) {
+  const llmsText = await readFile(llmsFile, "utf8");
+  for (const [rawUrl] of llmsText.matchAll(/https:\/\/underpressured\.app[^\s)\]>'"`]*/gi)) {
+    let end = rawUrl.length;
+    while (end > 0 && ".,:;!?".includes(rawUrl[end - 1])) end -= 1;
+    const cleaned = rawUrl.slice(0, end);
+    let url;
+    try {
+      url = new URL(cleaned);
+    } catch {
+      fail(llmsFile, `invalid URL "${cleaned}"`);
+      continue;
+    }
+    const target = htmlFileForUrl(url);
+    if (!target) fail(llmsFile, `llms.txt URL has no built page: ${url.href}`);
+    else if (noindexPages.has(target))
+      fail(llmsFile, `noindex page is included in llms.txt: ${url.href}`);
+    if (url.pathname !== "/" && url.pathname.endsWith("/"))
+      fail(llmsFile, `llms.txt URL has a trailing slash: ${url.href}`);
+    if (target) validateFragment(llmsFile, target, url, url.href);
   }
 }
 

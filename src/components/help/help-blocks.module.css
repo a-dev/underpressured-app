@@ -1,0 +1,39 @@
+@layer ui {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .shot {
+    margin-block: 0.75rem 1.25rem;
+  }
+
+  .pending {
+    display: grid;
+    gap: 0.5rem;
+    place-content: center;
+
+    min-block-size: 16rem;
+    margin-block: 0.75rem 1.25rem;
+    padding: 2rem;
+    border: 3px dashed var(--color-border-strong);
+
+    text-align: center;
+
+    background-color: var(--color-bg-subtle);
+  }
+
+  .pending-label {
+    font-weight: 700;
+  }
+
+  .pending-caption {
+    max-inline-size: 36rem;
+    font-size: 1rem;
+    color: var(--color-fg-muted);
+  }
+}

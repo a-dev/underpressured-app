@@ -1,0 +1,46 @@
+---
+import atoms from "#styles/atoms.module.css";
+import DocsSection from "../docs/docs-section.astro";
+import RichText from "../rich-text.astro";
+import { compareContent } from "./content";
+import { localizePath, toLang } from "../../shared/lib/i18n";
+import styles from "./compare-app.module.css";
+
+type Props = {
+  id: string;
+  name: string;
+  summary: string;
+  good: readonly string[];
+  mind: readonly string[];
+  link: { text: string; href: string; external?: boolean };
+};
+
+const { id, name, summary, good, mind, link } = Astro.props;
+
+const lang = toLang(Astro.currentLocale);
+const { appLabels } = compareContent(lang);
+---
+
+<DocsSection id={id} title={name}>
+  <div class:list={[atoms.bodyText, styles.root]}>
+    <p><RichText text={summary} /></p>
+
+    <h3 class:list={[atoms.subheading, styles.label]}>{appLabels.goodAt}</h3>
+    <ul class={atoms.bulletList}>
+      {good.map((item) => <li class={atoms.bulletItem}><RichText text={item} /></li>)}
+    </ul>
+
+    <h3 class:list={[atoms.subheading, styles.label]}>{appLabels.keepInMind}</h3>
+    <ul class={atoms.bulletList}>
+      {mind.map((item) => <li class={atoms.bulletItem}><RichText text={item} /></li>)}
+    </ul>
+
+    <a
+      class:list={[atoms.link, styles.link]}
+      href={localizePath(link.href, lang)}
+      {...(link.external ? { target: "_blank", rel: "noopener" } : {})}
+    >
+      {link.text}
+    </a>
+  </div>
+</DocsSection>

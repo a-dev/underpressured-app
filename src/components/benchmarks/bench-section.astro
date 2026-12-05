@@ -1,30 +1,31 @@
 ---
+import atoms from "#styles/atoms.module.css";
+import DocsSection from "../docs/docs-section.astro";
 import BarChart from "./bar-chart.astro";
-import DataTable from "./data-table.astro";
-import Text from "./text.astro";
-import type { Section } from "./content";
+import DataTable from "../data-table.astro";
+import RichText from "../rich-text.astro";
+import { toLang } from "../../shared/lib/i18n";
+import { benchmarksContent, type Section } from "./content";
 import styles from "./bench-section.module.css";
 
 interface Props {
   section: Section;
-  number: number;
 }
 
-const { section, number } = Astro.props;
+const { section } = Astro.props;
+const { page } = benchmarksContent(toLang(Astro.currentLocale));
 ---
 
-<section class={styles.root} aria-labelledby={section.id}>
-  <div class={styles.head}>
-    <span class={styles.label}>{String(number).padStart(2, "0")} / {section.label}</span>
-    <h2 id={section.id} class={styles.title}>{section.title}</h2>
-    <p class={styles.lead}><Text text={section.lead} /></p>
-    <p class={styles.verdict}><span class={styles.verdictKey}>Result</span> <Text text={section.verdict} /></p>
+<DocsSection id={section.id} title={section.title}>
+  <div class:list={[atoms.bodyText, styles.head]}>
+    <p><RichText text={section.lead} /></p>
+    <p class={styles.verdict}>
+      <span class={styles.verdictKey}>{page.resultLabel}</span> <RichText text={section.verdict} />
+    </p>
   </div>
-  <div class={styles.body}>
-    {section.chart && <BarChart {...section.chart} />}
-    <DataTable table={section.table} />
-  </div>
-  <ul class={styles.notes}>
-    {section.notes.map((note) => <li><Text text={note} /></li>)}
+  {section.chart && <BarChart {...section.chart} />}
+  <DataTable table={section.table} />
+  <ul class={atoms.bulletList}>
+    {section.notes.map((note) => <li class={atoms.bulletItem}><RichText text={note} /></li>)}
   </ul>
-</section>
+</DocsSection>

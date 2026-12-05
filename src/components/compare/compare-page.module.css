@@ -1,0 +1,38 @@
+@layer ui {
+  .note,
+  .groups {
+    max-inline-size: 44rem;
+  }
+
+  .limits-list {
+    gap: 0.75rem;
+  }
+
+  .note {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    padding-inline-start: 0.875rem;
+    border-inline-start: 3px solid var(--color-accent-primary);
+
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--color-fg-muted);
+  }
+
+  .groups {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

@@ -35,8 +35,9 @@ jobs:
       - run: bun run stylelint
       - run: bun run format:check
       - run: bun run test
-      - run: bun run check:built
-      - run: bun run deploy:check
+      - run: bun run build
+      - run: bun run verify:built
+      - run: bun run verify:deploy
       - uses: actions/upload-artifact@v4
         with:
           name: site

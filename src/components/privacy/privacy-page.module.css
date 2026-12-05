@@ -1,0 +1,22 @@
+@layer ui {
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    justify-self: center;
+
+    inline-size: 100%;
+    max-inline-size: 44rem;
+    padding-block-start: 1rem;
+  }
+
+  .updated {
+    margin-block-end: 1rem;
+    font-size: 1rem;
+    color: var(--color-fg-muted);
+  }
+
+  .heading {
+    margin-block-start: 1.25rem;
+  }
+}

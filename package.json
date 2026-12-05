@@ -20,9 +20,11 @@
     "cf:whoami": "wrangler whoami",
     "deploy": "bun run build && bun run deploy:upload",
     "deploy:upload": "wrangler deploy",
-    "deploy:check": "bun run build && wrangler deploy --dry-run",
+    "verify:deploy": "wrangler deploy --dry-run",
+    "deploy:check": "bun run build && bun run verify:deploy",
     "preview:cloudflare": "bun run build && wrangler dev",
-    "check:built": "bun run build && node scripts/check-built-output.mjs",
+    "verify:built": "node scripts/check-built-output.mjs",
+    "check:built": "bun run build && bun run verify:built",
     "check:astro": "bunx --package=typescript@6.0.3 --package=@astrojs/check@0.9.9 astro-check --root .",
     "postinstall": "bun install --cwd tools/sonarjs --frozen-lockfile"
   },

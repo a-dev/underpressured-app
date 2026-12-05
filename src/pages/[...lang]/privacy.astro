@@ -1,0 +1,41 @@
+---
+import atoms from "#styles/atoms.module.css";
+import Page from "../../layouts/page.astro";
+import DisplayHeading from "../../components/display-heading.astro";
+import RichText from "../../components/rich-text.astro";
+import { privacyContent } from "../../components/privacy/content";
+import { langStaticPaths, toLang } from "../../shared/lib/i18n";
+import styles from "../../components/privacy/privacy-page.module.css";
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = toLang(Astro.currentLocale);
+const { meta, page, sections } = privacyContent(lang);
+
+---
+
+<Page title={meta.title} description={meta.description}>
+  <article class={styles.prose}>
+    <DisplayHeading as="h1">{page.title}</DisplayHeading>
+    <p class={styles.updated}>
+      <time datetime={page.updated.iso}>{page.updated.label}</time>
+    </p>
+    <p class={atoms.bodyText}>
+      <RichText text={page.intro} />
+    </p>
+    {
+      sections.map((section) => (
+        <>
+          <h2 id={section.id} class:list={[atoms.subheading, styles.heading]}>
+            {section.title}
+          </h2>
+          {section.paragraphs.map((paragraph) => (
+            <p class={atoms.bodyText}>
+              <RichText text={paragraph} />
+            </p>
+          ))}
+        </>
+      ))
+    }
+  </article>
+</Page>

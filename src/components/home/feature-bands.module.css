@@ -1,0 +1,89 @@
+@layer ui {
+  .root {
+    margin-block-start: 6rem;
+  }
+
+  .band {
+    --_band: var(--color-bg-canvas);
+    --_bleed: max(0px, calc((100vw - 100cqi) / 2 - 2rem));
+
+    scroll-margin-block-start: var(--site-header-full-height);
+
+    container-type: inline-size;
+    display: grid;
+    grid-template-areas:
+      "copy"
+      "media";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: center;
+
+    padding-block: 5rem;
+    border-image: linear-gradient(var(--_band) 0 0) fill 0 / 0 / 0 100vw;
+  }
+
+  .tone-subtle {
+    --_band: var(--color-bg-band-subtle);
+  }
+
+  .tone-surface {
+    --_band: var(--color-bg-band-surface);
+  }
+
+  .copy {
+    display: grid;
+    grid-area: copy;
+    gap: 1.25rem;
+  }
+
+  .text {
+    font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--color-fg-primary);
+  }
+
+  .bullets {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .media {
+    display: flex;
+    grid-area: media;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .extra {
+    position: relative;
+    rotate: 2deg;
+
+    inline-size: 55%;
+    margin-block-start: -22%;
+    margin-inline-end: -1.5rem;
+  }
+
+  @media (width >= 56rem) {
+    .band {
+      grid-template-areas: "copy media";
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 4rem;
+    }
+
+    .media {
+      margin-inline-end: calc(-1 * var(--_bleed));
+    }
+
+    .reversed {
+      grid-template-areas: "media copy";
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    }
+
+    .reversed .media {
+      align-items: flex-start;
+      margin-inline: calc(-1 * var(--_bleed)) 0;
+    }
+  }
+}

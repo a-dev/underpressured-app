@@ -1,17 +1,37 @@
 ---
+import { siteConfig } from "../shared/config/site";
+import { localizePath, toLang } from "../shared/lib/i18n";
+import { siteContent } from "./site/content";
 import styles from "./footer.module.css";
+
+const lang = toLang(Astro.currentLocale);
+const { footer } = siteContent(lang);
 ---
 
 <footer class={styles.root}>
+  <nav class={styles.nav} aria-label={footer.label}>
+    <ul class={styles.cards}>
+      {
+        footer.links.map(({ href, label, hint }) => (
+          <li class={styles.cardItem}>
+            <a class={styles.card} href={localizePath(href, lang)}>
+              <span class={styles.cardLabel}>
+                {label}
+                <span class={styles.arrow} aria-hidden="true">→</span>
+              </span>
+              <span class={styles.cardHint}>{hint}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
   <p class={styles.text}>
-    <span>MIT License, 2026</span>
+    <span>{footer.license}</span>
     <span aria-hidden="true">•</span>
-    <span>built by <a class={styles.link} href="https://github.com/a-dev">@a-dev</a></span>
+    <span>{footer.builtBy} <a class={styles.link} href={siteConfig.urls.author}>@a-dev</a></span>
     <span aria-hidden="true">•</span>
-    <a class={styles.link} href="/compare">Compare</a>
-    <span aria-hidden="true">•</span>
-    <a class={styles.link} href="/support">Support</a>
-    <span aria-hidden="true">•</span>
-    <a class={styles.link} href="/privacy">Privacy</a>
+    <a class={styles.link} href={siteConfig.urls.githubRepo}>GitHub</a>
   </p>
 </footer>

@@ -1,0 +1,13 @@
+---
+import DisplayHeading from "../display-heading.astro";
+import styles from "./docs-section.module.css";
+
+type Props = { id: string; title: string };
+
+const { id, title } = Astro.props;
+---
+
+<section class={styles.root} id={id} aria-labelledby={`${id}-title`}>
+  <DisplayHeading id={`${id}-title`}>{title}</DisplayHeading>
+  <slot />
+</section>

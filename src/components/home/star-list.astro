@@ -1,0 +1,11 @@
+---
+import styles from "./star-list.module.css";
+
+type Props = { items: readonly string[]; class?: string };
+
+const { items, class: className } = Astro.props;
+---
+
+<ul class:list={[styles.root, className]}>
+  {items.map((item) => <li class={styles.item}>{item}</li>)}
+</ul>

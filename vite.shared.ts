@@ -4,7 +4,6 @@ import type { UserConfig } from "vite";
 export const sharedViteConfig = {
   resolve: {
     alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
       "#styles": fileURLToPath(new URL("./src/shared/styles", import.meta.url)),
     },
   },

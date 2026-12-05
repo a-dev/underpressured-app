@@ -1,0 +1,82 @@
+@layer atoms {
+  .visually-hidden {
+    position: absolute;
+
+    overflow: hidden;
+
+    inline-size: 1px;
+    block-size: 1px;
+
+    white-space: nowrap;
+
+    clip-path: inset(50%);
+  }
+
+  .link {
+    color: var(--color-fg-primary);
+    text-decoration-color: var(--color-accent-primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .link:hover {
+    color: var(--color-fg-accent);
+  }
+
+  .link:focus-visible {
+    outline: 2px solid var(--color-accent-primary);
+    outline-offset: 2px;
+  }
+
+  .raised {
+    box-shadow: 0.25rem 0.25rem 0 var(--color-shadow-strong);
+    transition:
+      translate 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .raised:focus-visible {
+    outline: 3px solid var(--color-accent-primary);
+    outline-offset: 2px;
+  }
+
+  .raised:hover:not(:disabled) {
+    translate: 0.125rem 0.125rem;
+    box-shadow: 0.125rem 0.125rem 0 var(--color-shadow-strong);
+  }
+
+  .body-text {
+    max-inline-size: 44rem;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .subheading {
+    max-inline-size: 44rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .bullet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    max-inline-size: 44rem;
+    padding-inline-start: 1.25em;
+
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .bullet-item::marker {
+    color: var(--color-accent-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .raised {
+      transition: none;
+    }
+  }
+}

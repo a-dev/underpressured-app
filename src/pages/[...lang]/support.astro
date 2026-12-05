@@ -1,0 +1,122 @@
+---
+import atoms from "#styles/atoms.module.css";
+import Page from "../../layouts/page.astro";
+import { web3formsAccessKey } from "../../shared/config/support";
+import DisplayHeading from "../../components/display-heading.astro";
+import { supportContent } from "../../components/support/content";
+import { langStaticPaths, toLang } from "../../shared/lib/i18n";
+import styles from "../../components/support/support-page.module.css";
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = toLang(Astro.currentLocale);
+const { meta, page } = supportContent(lang);
+
+---
+
+<Page
+  title={meta.title}
+  description={meta.description}
+  socialTitle={meta.socialTitle}
+  socialDescription={meta.socialDescription}
+>
+  <article class={styles.column}>
+    <header class={styles.header}>
+      <DisplayHeading as="h1">{page.title}</DisplayHeading>
+      <p class={styles.lead}>
+        {page.lead}{" "}
+        <a class={atoms.link} href={page.email.href}>{page.email.text}</a>.
+      </p>
+    </header>
+
+    {
+      page.sections.map((section) => (
+        <section class={styles.section} aria-labelledby={section.id}>
+          <h2 id={section.id} class={atoms.subheading}>
+            {section.title}
+          </h2>
+          <p class={atoms.bodyText}>{section.text}</p>
+        </section>
+      ))
+    }
+
+    <form
+      class={styles.form}
+      data-support-form
+      data-messages={JSON.stringify({ submit: page.form.submit, ...page.form.status })}
+      action="https://api.web3forms.com/submit"
+      method="POST"
+    >
+      <input type="hidden" name="access_key" value={web3formsAccessKey} />
+
+      <div class={styles.field}>
+        <label class={styles.label} for="support-name">{page.form.nameLabel}</label>
+        <input
+          class={styles.input}
+          id="support-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+        />
+      </div>
+
+      <div class={styles.field}>
+        <label class={styles.label} for="support-email">{page.form.emailLabel}</label>
+        <p class={styles.hint} id="support-email-hint">
+          {page.form.emailHint}
+        </p>
+        <input
+          class={styles.input}
+          id="support-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          aria-describedby="support-email-hint"
+          required
+        />
+      </div>
+
+      <div class={styles.field}>
+        <label class={styles.label} for="support-message">{page.form.messageLabel}</label>
+        <p class={styles.hint} id="support-message-hint">
+          {page.form.messageHint}
+        </p>
+        <textarea
+          class={styles.message}
+          id="support-message"
+          name="message"
+          rows="8"
+          aria-describedby="support-message-hint"
+          required
+        ></textarea>
+      </div>
+
+      <p class={styles.requiredNote}>{page.form.requiredNote}</p>
+      <button class:list={[styles.submit, atoms.raised]} data-support-submit type="submit">
+        {page.form.submit}
+      </button>
+    </form>
+
+    <div class={styles.after}>
+      <p class={styles.status} data-support-status role="status" aria-live="polite" aria-atomic="true"></p>
+
+      <p class={styles.notice}>
+        {page.form.notice}
+      </p>
+
+      <noscript>
+        <p class={styles.noScript}>
+          {page.form.noScript}
+        </p>
+      </noscript>
+    </div>
+  </article>
+</Page>
+
+<script>
+  import "../../scripts/support-form";
+</script>

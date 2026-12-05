@@ -7,9 +7,20 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
-import { exists, matchesGlob, readJson, resolveInside, validateProfile, walk } from "./lib.mjs";
+import {
+  COMMON_CLI_OPTIONS,
+  exists,
+  isEntryPoint,
+  matchesGlob,
+  parseCliArgs,
+  readJson,
+  resolveInside,
+  validateProfile,
+  walk,
+} from "./lib.mjs";
+import { APP_CONFIG_NAMES } from "./adapters.mjs";
 
 export const COMPACT_FORMAT = "css-modules-compact";
 export const COMPACT_SCHEMA_VERSION = 1;
@@ -580,15 +591,9 @@ export async function discoverProjectFacts(root) {
       packageManager = resolvedManagers[0].manager;
     }
   }
-  const viteNames = new Set([
-    "vite.config.ts",
-    "vite.config.mts",
-    "vite.config.js",
-    "vite.config.mjs",
-    "vite.config.cjs",
-    "vite.config.cts",
-  ]);
-  const configs = await walk(resolvedRoot, (filePath) => viteNames.has(path.basename(filePath)));
+  const configs = await walk(resolvedRoot, (filePath) =>
+    APP_CONFIG_NAMES.has(path.basename(filePath)),
+  );
   const appRoots = [
     ...new Set(
       configs.map((filePath) => path.relative(resolvedRoot, path.dirname(filePath)) || "."),
@@ -641,7 +646,22 @@ function differsFrom(value, expected) {
   return value !== undefined && !same(value, expected);
 }
 
-export function compactFromLegacy(legacy, { preset = "vite-react@1" } = {}) {
+// The preset whose adapter name and major version match the legacy profile.
+function presetNameFor(adapter) {
+  const major = adapter?.version?.split(".")[0];
+  return (
+    Object.keys(PRESETS).find((name) => {
+      const candidate = PRESETS[name].adapter;
+      return (
+        candidate !== undefined &&
+        candidate.name === adapter?.name &&
+        candidate.version.split(".")[0] === major
+      );
+    }) ?? "vite-react@1"
+  );
+}
+
+export function compactFromLegacy(legacy, { preset = presetNameFor(legacy.adapter) } = {}) {
   const presetData = PRESETS[preset];
   if (!presetData) throw new Error(`Unknown CSS Modules preset ${preset}`);
   if (legacy.methodologyVersion !== presetData.methodologyVersion) {
@@ -756,7 +776,7 @@ function diffValues(left, right, field = "", output = []) {
 
 export function planLegacyToCompact(
   legacy,
-  { discoveredFacts = {}, preset = "vite-react@1" } = {},
+  { discoveredFacts = {}, preset = presetNameFor(legacy.adapter) } = {},
 ) {
   const errors = [];
   let candidate;
@@ -840,17 +860,7 @@ export function formatResolvedContract(contract) {
 }
 
 function parseArgs(argv) {
-  const options = { root: process.cwd(), profilePath: ".agents/css-modules.json", format: "human" };
-  for (let index = 0; index < argv.length; index += 1) {
-    const argument = argv[index];
-    if (argument === "--root") options.root = argv[++index];
-    else if (argument === "--profile") options.profilePath = argv[++index];
-    else if (argument === "--format") options.format = argv[++index];
-    else if (argument === "--help" || argument === "-h") options.help = true;
-    else throw new Error(`Unknown argument: ${argument}`);
-  }
-  if (!["human", "json"].includes(options.format)) throw new Error("format must be human or json");
-  return options;
+  return parseCliArgs(argv, COMMON_CLI_OPTIONS);
 }
 
 function usage() {
@@ -883,6 +893,6 @@ async function main() {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+if (isEntryPoint(import.meta.url)) {
   await main();
 }

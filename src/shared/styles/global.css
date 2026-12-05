@@ -38,23 +38,27 @@
     color: var(--color-fg-primary);
     text-rendering: optimizelegibility;
 
+    color-scheme: light dark;
+    accent-color: var(--color-accent-primary);
     background-color: var(--color-bg-canvas);
 
     -webkit-font-smoothing: antialiased;
   }
 
   :root {
-    --font-display: var(--font-cherry-bomb-one), cursive;
+    --font-brand: var(--font-cherry-bomb-one), cursive;
+    --font-display: var(--font-brand);
+    --font-display-weight: 400;
     --font-sans: -apple-system, blinkmacsystemfont, "Helvetica Neue", helvetica, arial, sans-serif;
     --font-mono: ui-monospace, "SF Mono", menlo, monospace;
     --site-header-max-width: 1177px;
+    --site-header-min-height: 16px;
     --site-header-gutter: 24px;
     --site-header-font-size: calc(
       (min(100vw, var(--site-header-max-width)) - 2 * var(--site-header-gutter)) / 9.8
     );
     --site-header-stretch: 1;
-
-    /* Full header height, for page offset and anchor targets. */
+    --site-header-bar-width: calc(var(--site-header-font-size) * 9.614);
     --site-header-full-height: calc(
       var(--site-header-font-size) * 0.9 * var(--site-header-stretch) + 16px
     );
@@ -73,13 +77,30 @@
     );
   }
 
+  /* The display font has no kanji, hanzi, or Arabic, so those titles use the bold system font. */
+  :root:lang(ja),
+  :root:lang(zh),
+  :root:lang(ar) {
+    --font-display: var(--font-sans);
+    --font-display-weight: 900;
+  }
+
+  /* The mono fonts have no Arabic, and the generic monospace fallback spaces Arabic letters apart. */
+  :root:lang(ar) {
+    --font-mono: ui-monospace, "SF Mono", menlo, var(--font-sans);
+  }
+
   body {
     --squish-progress: clamp(0, var(--scroll-progress), 1);
 
     min-block-size: 100dvh;
     color: var(--color-fg-primary);
-    background-color: var(--color-fg-primary);
+    background-color: var(--color-bg-inverse);
     transition: --squish-progress 480ms var(--spring-easing);
+  }
+
+  [id] {
+    scroll-margin-block-start: calc(var(--site-header-full-height) + 1.5rem);
   }
 
   @media (width <= 48rem) {
@@ -109,7 +130,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    /* Keep the overscroll color. Stop only the header animation. */
     :root {
       animation-name: overscroll-bounce-bg;
     }
@@ -131,14 +151,13 @@
     }
   }
 
-  /* Overscroll area color: canvas at the top, footer color at the bottom. */
   @keyframes overscroll-bounce-bg {
     from {
       background-color: var(--color-bg-canvas);
     }
 
     to {
-      background-color: var(--color-fg-primary);
+      background-color: var(--color-bg-inverse);
     }
   }
 }
