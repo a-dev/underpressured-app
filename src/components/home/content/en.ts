@@ -1,4 +1,5 @@
 import { siteConfig } from "../../../shared/config/site";
+import type { Outro } from "./types";
 
 export const links = {
   appStore: siteConfig.urls.appStore,
@@ -201,9 +202,9 @@ export const faq = {
   ],
 } as const;
 
-export const outro = {
+export const outro: Outro = {
   before: "That's it. Easy as ",
   word: "fuck",
   wordHint: "blurred word, click to toggle",
   after: ". Just works.",
-} as const;
+};

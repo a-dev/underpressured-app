@@ -19,7 +19,7 @@ export const page = {
     {
       id: "support-include",
       title: "Qué incluir",
-      text: "Cuéntanos qué intentabas hacer, qué pasó y qué esperabas que pasara. Añade tus versiones de macOS y de Underpressured, el formato de la imagen y el preajuste o los ajustes que usaste. Si viste un mensaje de error, copia su texto exacto. Estos detalles nos ayudan a reproducir el problema rápidamente.",
+      text: "Cuéntanos qué intentabas hacer, qué pasó y qué esperabas que pasara. Añade la versión de macOS y de Underpressured, el formato de la imagen y el preajuste o los ajustes que usaste. Si viste un mensaje de error, copia su texto exacto. Estos detalles nos ayudan a reproducir el problema antes.",
     },
     {
       id: "support-samples",
@@ -37,7 +37,7 @@ export const page = {
     requiredNote: "Todos los campos son obligatorios.",
     submit: "Enviar mensaje",
     notice:
-      "Este formulario envía tu nombre, tu correo electrónico y tu mensaje al soporte de Underpressured a través de Web3Forms. No incluyas contraseñas ni otra información sensible.",
+      "Este formulario envía tu nombre, tu correo electrónico y tu mensaje al soporte de Underpressured a través de Web3Forms. No incluyas contraseñas ni otra información confidencial.",
     noScript: "Sin JavaScript, al enviar el formulario se abrirá el servicio de formularios.",
     status: {
       sendingButton: "Enviando mensaje",

@@ -207,9 +207,4 @@ export const faq = {
   ],
 } as const;
 
-export const outro = {
-  before: "É isso. Fácil pra ",
-  word: "caralho",
-  wordHint: "palavra borrada, clique para mostrar ou esconder",
-  after: ". Funciona e pronto.",
-} as const;
+export const outro = "É isso. Fácil demais. Funciona e pronto.";

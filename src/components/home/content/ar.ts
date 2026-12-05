@@ -204,9 +204,4 @@ export const faq = {
   ],
 } as const;
 
-export const outro = {
-  before: "هذا كل شيء. سهل بشكل ",
-  word: "لعين",
-  wordHint: "كلمة مموهة، انقر لإظهارها أو إخفائها",
-  after: ". ويعمل وحسب.",
-} as const;
+export const outro = "هذا كل شيء. أبسط مما تتخيل. يعمل وحسب.";

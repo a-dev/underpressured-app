@@ -33,7 +33,7 @@ export const intro = [
 
 export const note = {
   disclosure:
-    "Yo desarrollo Underpressured. Nadie ha pagado por aparecer ni por quedar fuera. Cada dato sobre otra app procede de su propio sitio web (enlazado al final de su descripción) y de mi propia experiencia.",
+    "Yo desarrollo Underpressured. Nadie ha pagado por aparecer ni por quedar fuera. Cada dato sobre las demás apps procede de su sitio web, enlazado al final de su descripción, y de mi propia experiencia.",
   checkedLabel: "Última revisión:",
   checkedFollowUp:
     "Los precios cambian, así que consulta cada sitio antes de comprar. Si ves un error, [avísame](/support) y lo corregiré.",
@@ -183,10 +183,10 @@ export const tools: readonly Tool[] = [
     url: "https://imageoptim.com/mac",
     icon: "/images/compare/imageoptim.png",
     summary:
-      "ImageOptim es probablemente el optimizador de imágenes más conocido para Mac. Es gratuito y de código abierto (GPL) y lleva años en circulación. Arrastras imágenes y las recomprime en su sitio con un conjunto de herramientas conocidas: MozJPEG, pngquant, Zopfli, Pngcrush, SVGO y otras. Por defecto trabaja sin pérdida, y la compresión con pérdida es un ajuste.",
+      "ImageOptim es probablemente el optimizador de imágenes más conocido para Mac. Es gratuito y de código abierto (GPL) y lleva años en circulación. Arrastras imágenes y las recomprime sobre los originales con varias herramientas muy probadas: MozJPEG, pngquant, Zopfli, Pngcrush, SVGO y otras. Por defecto trabaja sin pérdida, y la compresión con pérdida es una opción.",
     good: [
       "Optimización sin pérdida de JPEG, PNG, GIF y SVG.",
-      "Tiene muchos ajustes para PNG. Según mi experiencia, si estás dispuesto a dedicar tiempo a experimentar con ellos, puedes dejar los PNG casi tan pequeños como es posible.",
+      "Tiene muchos ajustes para PNG. Según mi experiencia, si estás dispuesto a dedicar tiempo a experimentar con ellos, puedes reducir los PNG casi al mínimo posible.",
       "Gratuito y sin límites.",
       "Una herramienta de línea de comandos, un menú de Servicios de Finder e integración con Sketch.",
       "Funciona en macOS 11 y posteriores, incluidos los Mac con Intel.",
@@ -216,10 +216,10 @@ export const tools: readonly Tool[] = [
     url: "https://lowtechguys.com/clop/",
     icon: "/images/compare/clop.png",
     summary:
-      "Una utilidad para Mac que comprime archivos mientras los copias y arrastras. Copias una imagen y Clop la comprime en el propio portapapeles, así que pegas un archivo más pequeño. Arrastra archivos a su zona de soltar, que puedes abrir junto al cursor, para comprimirlos o convertirlos. También trabaja con vídeo y PDF, y todo se ejecuta en local.",
+      "Una utilidad para Mac que comprime archivos mientras los copias y arrastras. Copias una imagen y Clop la comprime en el propio portapapeles, así que pegas un archivo más pequeño. Arrastra archivos a su zona para soltar archivos, que puedes abrir junto al cursor, para comprimirlos o convertirlos. También trabaja con vídeo y PDF, y todo se ejecuta en local.",
     good: [
       "La compresión en el portapapeles y la zona de arrastrar y soltar, ambas muy bien pensadas.",
-      "Carpetas vigiladas para tareas que configuras y te olvidas.",
+      "Carpetas vigiladas que configuras una vez y funcionan solas.",
       "Compresión de vídeo y PDF, y salida en WebP, AVIF y JPEG XL.",
       "Flujos y zonas de preajustes para tareas repetidas, además de atajos de teclado para redimensionar.",
       "Tiene una versión gratuita, y Pro cuesta 15 € en un único pago.",
@@ -288,7 +288,7 @@ export const tools: readonly Tool[] = [
     good: [
       "No hay nada que instalar, así que funciona en cualquier ordenador.",
       "Buena compresión PNG con pérdida, y salida en AVIF, WebP, JPEG XL, PNG, JPEG y SVG.",
-      "La API encaja con sitios que procesan subidas automáticamente.",
+      "La API sirve para sitios que procesan subidas automáticamente.",
     ],
     mind: [
       "Tus imágenes se suben a los servidores de TinyPNG, y el sitio indica que las conserva hasta 48 horas.",
@@ -303,7 +303,7 @@ export const tools: readonly Tool[] = [
     summary:
       "Una app web gratuita y de código abierto (Apache 2.0) de Google Chrome Labs. Se ejecuta en tu navegador y no envía tu imagen a ningún servidor, aunque el sitio usa Google Analytics para datos básicos de visitas.",
     good: [
-      "Ajustar una sola imagen a ojo, con un control deslizante que muestra el original y el resultado lado a lado.",
+      "Ajustar una sola imagen a ojo, con un control deslizante que muestra el original y el resultado uno junto al otro.",
       "Formatos modernos como AVIF y WebP, en cualquier sistema operativo.",
     ],
     mind: ["Trabaja con una imagen cada vez, porque la app web no tiene modo por lotes."],
@@ -330,10 +330,10 @@ export const tools: readonly Tool[] = [
     url: "https://www.macrumors.com/how-to/convert-images-macos-finder/",
     icon: "/images/compare/finder.png",
     summary:
-      "Puede que no necesites ninguna otra app. Desde macOS 12 Monterey, Finder tiene una acción rápida Convertir imagen. Selecciona imágenes, haz clic con el botón derecho y elige Acciones rápidas y después Convertir imagen. Elige JPEG, PNG o HEIF, un tamaño (pequeño, mediano, grande o tamaño real) y si quieres conservar los metadatos. Vista Previa puede exportar una sola imagen con un control de calidad.",
+      "Puede que no necesites ninguna otra app. Desde macOS 12 Monterey, Finder tiene una acción rápida Convertir imagen. Selecciona imágenes, haz clic con el botón derecho y elige Acciones rápidas y después Convertir imagen. Escoge JPEG, PNG o HEIF, el tamaño (pequeño, mediano, grande o tamaño real) y si quieres conservar los metadatos. Vista Previa puede exportar una sola imagen con un control de calidad.",
     good: [
       "Gratis y ya instalado en macOS 12 y posteriores.",
-      "Suficiente para unos pocos archivos de vez en cuando, y Vista Previa ofrece la exportación de imágenes sueltas desde hace mucho más tiempo.",
+      "Suficiente para unos pocos archivos de vez en cuando, y Vista Previa permite exportar imágenes sueltas desde hace mucho más tiempo.",
     ],
     mind: [
       "Pocos controles: Convertir imagen no permite un tamaño exacto en píxeles ni un ajuste de calidad.",
@@ -353,7 +353,7 @@ export const underpressured = {
     "Los preajustes reúnen formato, calidad, límite de tamaño y metadatos. Incluye cuatro, puedes guardar hasta 20 y cambiar entre ellos con ⌘1 a ⌘9.",
     "Tú decides qué pasa con los originales: reemplazarlos, moverlos a la Papelera o dejarlos como están y exportar copias a otra carpeta con las mismas subcarpetas. Los nombres repetidos reciben un sufijo, así que nada se sobrescribe por sorpresa.",
     "Cada resultado se guarda primero en un archivo temporal, y los archivos guardados conservan sus fechas, etiquetas de Finder y permisos originales.",
-    "Codifica JPEG con jpegli, PNG con pérdida con quantizr y PNG sin pérdida con oxipng, y redimensiona con Lanczos en luz lineal.",
+    "Usa jpegli para JPEG, quantizr para PNG con pérdida, oxipng para PNG sin pérdida y Lanczos en luz lineal para redimensionar.",
     "Lee HEIC, WebP, AVIF, TIFF y JPEG XL y guarda en JPEG o PNG, así que también convierte fotos del iPhone.",
     "Si un resultado fuera más grande que el original, se queda el original, y los archivos que ya optimizó se omiten la próxima vez.",
     "No hay límites, cuentas ni analíticas, y todo se ejecuta en tu Mac.",
@@ -368,7 +368,7 @@ export const underpressured = {
 } as const;
 
 export const fit =
-  "Creé Underpressured para reducir una carpeta de imágenes tomando las menos decisiones posibles. Es para quienes procesan fotos o capturas de pantalla una y otra vez y quieren el mismo resultado siempre. Guarda tus ajustes como preajuste una vez y luego arrastra una carpeta. Redimensiona, convierte y comprime de una pasada, conserva la estructura de carpetas al exportar copias y nunca agranda un archivo. Es gratuita y de código abierto, y no sube nada.";
+  "Creé Underpressured para reducir una carpeta de imágenes con las mínimas decisiones posibles. Es para quienes procesan fotos o capturas de pantalla una y otra vez y quieren el mismo resultado siempre. Guarda tus ajustes como preajuste una vez y luego arrastra una carpeta. Redimensiona, convierte y comprime de una pasada, conserva la estructura de carpetas al exportar copias y nunca agranda un archivo. Es gratuita y de código abierto, y no sube nada.";
 
 export const limits: readonly string[] = [
   "**Tu Mac tiene un chip Intel o usa macOS 26 o anterior.** Underpressured no funcionará, pero ImageOptim, Clop, Zipic y XnConvert sí.",
@@ -414,4 +414,4 @@ export const faq: readonly Faq[] = [
 export const outro =
   "Si aún dudas, ejecuta dos apps sobre copias de la misma carpeta y compara los resultados. Underpressured muestra el cambio de tamaño de cada archivo.";
 
-export const tryDownload = `Descarga Underpressured desde el [Mac App Store](${siteConfig.urls.appStore}) o desde las [versiones de GitHub](${siteConfig.urls.githubReleases}). Si no encaja con tu trabajo, espero que esta página te haya ayudado a encontrar la app que sí lo hace.`;
+export const tryDownload = `Descarga Underpressured desde el [Mac App Store](${siteConfig.urls.appStore}) o desde las [versiones de GitHub](${siteConfig.urls.githubReleases}). Si no encaja con tu trabajo, espero que esta página te haya ayudado a encontrar la que sí necesitas.`;

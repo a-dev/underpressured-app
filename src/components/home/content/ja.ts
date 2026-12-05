@@ -204,9 +204,4 @@ export const faq = {
   ],
 } as const;
 
-export const outro = {
-  before: "以上です。",
-  word: "クソ",
-  wordHint: "ぼかした言葉。クリックで表示を切り替え",
-  after: "簡単。ちゃんと動きます。",
-} as const;
+export const outro = "以上です。拍子抜けするほど簡単。ちゃんと動きます。";

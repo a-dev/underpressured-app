@@ -25,7 +25,7 @@ export const intro =
   "Estas pruebas comparan los métodos de procesamiento de imágenes de Underpressured. Miden el tamaño de archivo, la calidad y el tiempo de procesamiento en un solo equipo y con un único conjunto de 40 imágenes, así que tus resultados pueden variar. [SSIMULACRA2] y [Butteraugli] puntúan cada resultado frente a su archivo de origen.";
 
 export const stats = [
-  { value: "−11 %", label: "archivos JPEG más pequeños que con [ImageIO] a la misma calidad" },
+  { value: "−11 %", label: "más pequeños los archivos JPEG que con [ImageIO] a la misma calidad" },
   {
     value: "4,45 s",
     label: "tarda Underpressured en redimensionar y codificar 100 fotos de 12 MP",
@@ -48,7 +48,7 @@ export const setup = [
   },
   {
     term: "SSIMULACRA2",
-    text: "Mide cuánto se parece el resultado al original. Más alto es mejor, y 100 significa idéntico. A partir de 90 no se aprecia diferencia a zoom 1:1.",
+    text: "Mide cuánto se parece el resultado al original. Más alto es mejor, y 100 significa idéntico. A partir de 90 no se aprecia diferencia con zoom 1:1.",
   },
   {
     term: "Butteraugli",
@@ -86,7 +86,7 @@ export const sections: readonly Section[] = [
     },
     notes: [
       "Con puntuación 90, ImageIO no alcanzó el objetivo en 11 de 20 fotos, ni siquiera con Calidad 100. jpegli no lo alcanzó en 7.",
-      "A la misma puntuación SSIMULACRA2, jpegli también obtiene la menor distancia Butteraugli. Así que los archivos más pequeños no son un efecto de una sola métrica.",
+      "A la misma puntuación SSIMULACRA2, jpegli también obtiene la menor distancia Butteraugli. Así que los archivos más pequeños no se deben a una sola métrica.",
       "Las dos escalas de Calidad son distintas. Con SSIMULACRA2 80, la Calidad 85 de jpegli da más o menos el mismo resultado que la Calidad 59 de ImageIO.",
     ],
   },
@@ -94,7 +94,7 @@ export const sections: readonly Section[] = [
     id: "png-lossy",
     label: "PNG, con pérdida",
     title: "quantizr frente a pngquant",
-    lead: "Ambos cuantizadores se ejecutaron sobre 10 capturas de pantalla y 5 PNG con transparencia. Cada ejecución usó una paleta de 16, 32, 64, 128 o 256 colores y un nivel de tramado de 0, 0,5 o 1. Después, [oxipng] optimizó cada resultado. Para cada archivo, el resultado es el más pequeño que alcanzó el objetivo.",
+    lead: "Ambos cuantizadores se ejecutaron sobre 10 capturas de pantalla y 5 PNG con transparencia. Cada ejecución usó una paleta de 16, 32, 64, 128 o 256 colores y un nivel de tramado de 0, 0,5 o 1. Después, [oxipng] optimizó cada resultado. Para cada archivo, se tomó la salida más pequeña que alcanzó el objetivo.",
     verdict:
       "Cuando ambos alcanzan el objetivo, los archivos de [quantizr] son entre un 11 y un 13 % más pequeños con puntuaciones 80 y 85. Además, quantizr tiene una licencia permisiva.",
     chart: {
@@ -146,10 +146,10 @@ export const sections: readonly Section[] = [
       caption: "Capturas de pantalla, 10 archivos, 9,5 MB",
       columns: [
         "Nivel",
-        "Ahorro mediano",
+        "Mediana de ahorro",
         "Ahorro total",
-        "ms medianos, todos los núcleos",
-        "ms medianos, un núcleo",
+        "Mediana (ms), todos los núcleos",
+        "Mediana (ms), un núcleo",
       ],
       rows: [
         ["-o 2 (predeterminado)", "33,8 %", "28,4 %", "1269", "1544"],
@@ -183,7 +183,7 @@ export const sections: readonly Section[] = [
     },
     table: {
       caption:
-        "Mediana de SSIMULACRA2 con la puntuación más baja entre paréntesis, y ms medianos por foto",
+        "Mediana de SSIMULACRA2 con la puntuación más baja entre paréntesis, y mediana de ms por foto",
       columns: ["Método", "Fotos 2048", "Fotos 1280", "Capturas 1280", "ms por foto, 2048"],
       rows: [
         ["vImage, luz lineal", "92,9 (91,6)", "93,9 (90,7)", "90,8 (87,6)", "169"],
@@ -205,7 +205,7 @@ export const sections: readonly Section[] = [
     lead: "Underpressured decodificó 100 fotos de unos 12 MP, de cuatro en cuatro. Redimensionó cada foto a 2048 px en luz lineal, la codificó con jpegli a Calidad 80 y la guardó en disco.",
     verdict: "Underpressured tarda 4,45 s en un M2. El objetivo es 30 s en un M1 básico.",
     chart: {
-      title: "Tiempo mediano por foto y fase",
+      title: "Mediana de tiempo por foto y fase",
       note: "Milisegundos, con cuatro fotos en proceso a la vez.",
       max: 100,
       bars: [
@@ -247,7 +247,7 @@ export const tools = {
 } as const satisfies Table;
 
 export const caveats = [
-  "La mayoría de los tiempos proceden de ejecuciones únicas en un equipo que también ejecutaba otras pruebas. Considera ruido cualquier diferencia inferior al 10 %. Las clasificaciones se mantuvieron entre ejecuciones.",
+  "La mayoría de los tiempos proceden de una sola medición en un equipo que también corría otras pruebas. Considera ruido cualquier diferencia inferior al 10 %. El orden de los resultados se mantuvo entre pruebas.",
   "Las puntuaciones miden cuánto se acerca cada resultado a su original. No miden el gusto. También revisé a ojo los resultados PNG.",
   "Todas las entradas estaban en la caché de disco. Las pruebas no cubrieron la decodificación de HEIC ni de RAW.",
 ];

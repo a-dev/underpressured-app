@@ -46,7 +46,7 @@ export const sections: readonly PrivacySection[] = [
     id: "notifications",
     title: "Mitteilungen",
     paragraphs: [
-      "Wenn du Mitteilungen erlaubst, zeigt die App eine lokale Mitteilung an, sobald ein Stapel im Hintergrund fertig ist. Die Mitteilung entsteht auf deinem Mac und läuft über keinen Server.",
+      "Wenn du Mitteilungen erlaubst, zeigt die App eine lokale Mitteilung an, sobald ein Durchlauf im Hintergrund fertig ist. Die Mitteilung entsteht auf deinem Mac und läuft über keinen Server.",
     ],
   },
   {

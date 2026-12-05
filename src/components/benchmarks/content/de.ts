@@ -51,7 +51,7 @@ export const setup = [
   },
   {
     term: "SSIMULACRA2",
-    text: "Misst, wie ähnlich die Ausgabe der Quelle sieht. Höher ist besser, 100 heißt identisch. Ab 90 ist bei 100 % Zoom kein Unterschied zu sehen.",
+    text: "Misst, wie ähnlich die Ausgabe der Quelle ist. Höher ist besser, 100 heißt identisch. Ab 90 ist bei 100 % Zoom kein Unterschied zu sehen.",
   },
   {
     term: "Butteraugli",
@@ -221,7 +221,7 @@ export const sections: readonly Section[] = [
     },
     notes: [
       "Wer gamma-codierte Pixel skaliert, macht feine Details dunkler oder heller, etwa Text, Laub und Spitzlichter. Je stärker die Verkleinerung, desto größer der Fehler.",
-      "Lineares Licht kostet 60 bis 70 ms pro Foto. Bei einem 50-MP-Foto liegt der Spitzenspeicher bei 1,3 GB, im Gamma-Raum bei 602 MB.",
+      "Lineares Licht kostet 60 bis 70 ms pro Foto. Bei einem 50-MP-Foto liegt der maximale Speicherbedarf bei 1,3 GB, im Gamma-Raum bei 602 MB.",
     ],
   },
   {
@@ -233,7 +233,7 @@ export const sections: readonly Section[] = [
       "Underpressured braucht auf dem M2 4,45 s. Das Ziel sind 30 s auf einem M1 in der Grundausstattung.",
     chart: {
       title: "Median-Zeit pro Foto nach Arbeitsschritt",
-      note: "Millisekunden, vier Fotos gleichzeitig in Arbeit.",
+      note: "Millisekunden, vier Fotos gleichzeitig verarbeitet.",
       max: 100,
       bars: [
         { label: "Decodieren", value: 31.8, display: "31,8 ms" },
@@ -254,7 +254,7 @@ export const sections: readonly Section[] = [
       pickRow: 3,
     },
     notes: [
-      "Das sind etwa 22 Fotos pro Sekunde. Der Spitzenspeicher liegt bei rund 0,8 GB.",
+      "Das sind etwa 22 Fotos pro Sekunde. Der maximale Speicherbedarf liegt bei rund 0,8 GB.",
       "Für einen M1 in der Grundausstattung liegt die Schätzung für denselben Stapel bei 5,3 s. Bremst die Speicherbandbreite stärker als erwartet, sind es geschätzt 6,7 s. Beides ist weniger als ein Viertel der angepeilten 30 s.",
       "Die Warteschlange ist kein Engpass. Sie plant 10.000 Einträge in 89 ms ein.",
     ],
@@ -262,7 +262,7 @@ export const sections: readonly Section[] = [
 ];
 
 export const tools = {
-  caption: "Festgelegte Versionen",
+  caption: "Verwendete Versionen",
   columns: ["Werkzeug", "Version", "Lizenz"],
   rows: [
     ["SSIMULACRA2, Butteraugli", "[libjxl] 0.12.0", "BSD-3"],

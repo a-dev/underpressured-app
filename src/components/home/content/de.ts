@@ -30,13 +30,13 @@ export const hero = {
   stickers: { free: "Gratis", new: "NEU: Vorschauen in der Dateiliste" },
   shot: {
     name: "05-finished",
-    alt: "Das Fenster von Underpressured nach einem Stapel: eine Liste von Fotos, jedes mit Vorschau, alter und neuer Größe und eingespartem Anteil in Prozent. In der Fußzeile steht: 19 Bilder, 32 MB eingespart.",
+    alt: "Das Fenster von Underpressured nach einem Durchlauf: eine Liste von Fotos, jedes mit Vorschau, alter und neuer Größe und eingespartem Anteil in Prozent. In der Fußzeile steht: 19 Bilder, 32 MB eingespart.",
   },
 } as const;
 
 export const moves = {
   title: "Drei Handgriffe",
-  lead: "Die meisten Stapel brauchen drei Handgriffe und ein paar Sekunden.",
+  lead: "Die meisten Durchläufe brauchen drei Handgriffe und ein paar Sekunden.",
   steps: [
     {
       title: "Voreinstellung wählen",
@@ -51,7 +51,7 @@ export const moves = {
       text: "Zieh Dateien oder ganze Ordner auf das Fenster. Versteckte Dateien und alles, was kein Bild ist, überspringt die App.",
       shot: {
         name: "04-processing",
-        alt: "Ein laufender Stapel: 11 von 19 Bildern sind fertig, jede fertige Zeile zeigt ihre Einsparung.",
+        alt: "Während der Verarbeitung: 11 von 19 Bildern sind fertig, jede fertige Zeile zeigt ihre Einsparung.",
       },
     },
     {
@@ -59,7 +59,7 @@ export const moves = {
       text: "Jede Zeile zeigt eine Vorschau, die neue Größe und die Einsparung in Prozent. Deine Voreinstellung bleibt ausgewählt, beim nächsten Mal sind es also nur zwei Handgriffe.",
       shot: {
         name: "05-finished",
-        alt: "Der fertige Stapel: Jede Zeile zeigt eine Vorschau, die neue Größe und die Einsparung in Prozent.",
+        alt: "Der fertige Durchlauf: Jede Zeile zeigt eine Vorschau, die neue Größe und die Einsparung in Prozent.",
       },
     },
   ],
@@ -67,7 +67,7 @@ export const moves = {
 
 export const formats = {
   titleLines: ["Rein: fast alles", "Raus: JPEG oder PNG"],
-  lead: "Leg eines von sieben gängigen Formaten ab und erhalte JPEG oder PNG zurück. Beides öffnet jeder Browser, jede App und jedes CMS. JPEG- und PNG-Dateien können auch ihr Format behalten.",
+  lead: "Leg eines von sieben gängigen Formaten ab, heraus kommt JPEG oder PNG. Beides öffnet jeder Browser, jede App und jedes CMS. JPEG- und PNG-Dateien können auch ihr Format behalten.",
   inputLabel: "Du legst ab",
   outputLabel: "Du bekommst",
   inputs: [
@@ -131,12 +131,12 @@ export const bands = [
   },
   {
     id: "results",
-    title: "Sieh, was du bekommen hast",
+    title: "Sieh dir das Ergebnis an",
     text: "Die Dateiliste zeigt für jedes optimierte Bild eine Vorschau, die neue Größe und die Einsparung in Prozent. Öffne es mit Quick Look, in einer App oder zeig es im Finder.",
     bullets: [
       "Wurde eine Ausgabedatei verschoben oder gelöscht, steht das in ihrer Zeile.",
       "Filtere nach fehlgeschlagenen oder übersprungenen Dateien und lies in klaren Worten, warum.",
-      "Lass dich per Mitteilung oder hüpfendem Dock-Symbol benachrichtigen, wenn ein langer Stapel im Hintergrund fertig ist.",
+      "Lass dich per Mitteilung oder hüpfendem Dock-Symbol benachrichtigen, wenn ein längerer Durchlauf im Hintergrund fertig ist.",
     ],
     shot: {
       name: "07-missing-output",
@@ -163,7 +163,7 @@ export const whatsNew = {
   title: `Neu in ${siteConfig.currentVersion}`,
   items: [
     "Vorschauen aller optimierten Bilder in der Dateiliste",
-    "Auf Wunsch hüpft das Dock-Symbol, wenn ein Stapel fertig ist",
+    "Auf Wunsch hüpft das Dock-Symbol, wenn ein Durchlauf fertig ist",
     "Mitteilungen auf Wunsch auch, wenn die App im Vordergrund ist",
     "„Abbrechen“ stoppt das Durchsuchen eines Ordners sofort",
     "Große verlustbehaftete PNGs bleiben im Speicherbudget",

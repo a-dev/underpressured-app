@@ -19,7 +19,7 @@ export const page = {
     {
       id: "support-include",
       title: "Was in die Nachricht gehört",
-      text: "Schreib, was du tun wolltest, was passiert ist und was du stattdessen erwartet hast. Nenne deine macOS- und Underpressured-Version, das Bildformat und die verwendete Voreinstellung oder Einstellungen. Wenn eine Fehlermeldung erschienen ist, kopiere ihren genauen Wortlaut. Mit diesen Angaben können wir das Problem schnell nachstellen.",
+      text: "Schreib, was du tun wolltest, was passiert ist und was du stattdessen erwartet hast. Nenne deine macOS- und Underpressured-Version, das Bildformat und die verwendete Voreinstellung oder deine Einstellungen. Wenn eine Fehlermeldung erschienen ist, kopiere ihren genauen Wortlaut. Mit diesen Angaben können wir das Problem schnell nachstellen.",
     },
     {
       id: "support-samples",

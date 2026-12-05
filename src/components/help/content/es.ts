@@ -46,7 +46,7 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        text: "Dentro de una carpeta arrastrada, la app omite los archivos ocultos, los enlaces simbólicos y los paquetes, como los paquetes de apps. También omite los archivos que no son imágenes y los cuenta en el resumen. Un archivo oculto que arrastras por sí solo sí se procesa. Si un archivo ya está en espera o en proceso, la segunda copia se omite como «Ya está en la cola».",
+        text: "Dentro de una carpeta arrastrada, la app omite los archivos ocultos, los enlaces simbólicos y los paquetes, como los paquetes de apps. También omite los archivos que no son imágenes y los cuenta en el resumen. Un archivo oculto que arrastres por separado sí se procesa. Si un archivo ya está en espera o en proceso, la segunda copia se omite como «Ya está en la cola».",
       },
       {
         type: "p",
@@ -69,7 +69,7 @@ export const sections: readonly Section[] = [
     blocks: [
       {
         type: "p",
-        text: "Un preajuste es un conjunto de ajustes de procesamiento con nombre. Las etiquetas de la parte superior de la ventana son tus preajustes, y la azul es la activa. Cada preajuste guarda estos ajustes:",
+        text: "Un preajuste agrupa opciones de procesamiento bajo un nombre. Las etiquetas de la parte superior de la ventana son tus preajustes, y la azul es la activa. Cada preajuste guarda:",
       },
       {
         type: "list",
@@ -129,7 +129,7 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        text: "Deshacer (<kbd>⌘Z</kbd>) y Rehacer (<kbd>⇧⌘Z</kbd>) cubren todos los cambios de preajustes: añadir, duplicar, eliminar, mover y editar un ajuste. Un arrastre del control de Calidad cuenta como un paso. El historial de deshacer dura hasta que sales de la app.",
+        text: "Deshacer (<kbd>⌘Z</kbd>) y Rehacer (<kbd>⇧⌘Z</kbd>) cubren todos los cambios de preajustes: añadir, duplicar, eliminar, mover y editar un ajuste. Un arrastre del control de Calidad cuenta como un paso. El historial de deshacer se conserva hasta que cierras la app.",
       },
       {
         type: "p",
@@ -138,7 +138,7 @@ export const sections: readonly Section[] = [
       { type: "h3", text: "Redimensionar" },
       {
         type: "p",
-        text: "Elige Anchura máxima, Altura máxima o Lado largo máximo, e introduce un límite en píxeles. Las imágenes conservan su proporción y nunca se agrandan, así que una imagen pequeña pasa con su propio tamaño. La fila muestra las dimensiones anteriores y las nuevas.",
+        text: "Elige Anchura máxima, Altura máxima o Lado largo máximo, e introduce un límite en píxeles. Las imágenes conservan su proporción y nunca se agrandan, así que una imagen pequeña se queda con su tamaño original. La fila muestra las dimensiones anteriores y las nuevas.",
       },
       { type: "h3", text: "Qué hace Sin pérdida" },
       {
@@ -195,7 +195,7 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        text: "Una imagen que ya es todo lo pequeña que puede ser se copia igualmente sin cambios a la carpeta de exportación, para que la carpeta quede completa. Los archivos no compatibles no se copian.",
+        text: "Una imagen que ya no se puede reducir más se copia igualmente sin cambios a la carpeta de exportación, para que la carpeta quede completa. Los archivos no compatibles no se copian.",
       },
       { type: "h3", text: "Cómo se guardan los archivos" },
       {
@@ -267,7 +267,7 @@ export const sections: readonly Section[] = [
         type: "list",
         items: [
           "Los archivos JPEG se guardan con [jpegli], un codificador JPEG de Google. Escribe JPEG progresivos con la calidad del preajuste.",
-          "El PNG con pérdida usa quantizr para reducir el número de colores. La app conserva la versión reducida solo si se mantiene por encima de una calidad mínima que fija la Calidad. Si no, el PNG conserva todos sus colores, y la fila indica «color completo conservado». Con Calidad 98 o superior, la salida PNG es sin pérdida.",
+          "El PNG con pérdida usa quantizr para reducir el número de colores. La app conserva la versión reducida solo si se mantiene por encima de una calidad mínima que fija el control de Calidad. Si no, el PNG conserva todos sus colores, y la fila indica «color completo conservado». Con Calidad 98 o superior, la salida PNG es sin pérdida.",
           "El PNG sin pérdida usa [oxipng], que reduce el archivo sin cambiar ningún píxel.",
           "El redimensionamiento usa vImage de Apple con un filtro Lanczos en luz lineal.",
         ],
@@ -283,7 +283,7 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        text: "Las fotos se mantienen derechas tanto si conservas los metadatos como si no. Cuando la app cambia los píxeles, los gira según la etiqueta de orientación de la cámara.",
+        text: "Las fotos mantienen su orientación tanto si conservas los metadatos como si no. Cuando la app cambia los píxeles, los gira según la etiqueta de orientación de la cámara.",
       },
     ],
   },
@@ -389,12 +389,12 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        text: "Llega una notificación por cada ejecución. Una ejecución dura hasta que todo lo que añadiste ha terminado, así que varias tandas seguidas terminan en una sola notificación. La versión de GitHub también tiene una sección Actualizaciones en esta pestaña.",
+        text: "Llega una notificación por cada ejecución. Una ejecución dura hasta que todo lo que añadiste ha terminado, así que varias tandas seguidas producen una sola notificación. La versión de GitHub también tiene una sección Actualizaciones en esta pestaña.",
       },
       { type: "h3", text: "Soporte" },
       {
         type: "p",
-        text: "La pestaña Soporte enlaza a este sitio web, al correo de soporte, a los issues de GitHub, a las colaboraciones de traducción y a la política de privacidad.",
+        text: "La pestaña Soporte enlaza a este sitio web, al correo de soporte, a las incidencias de GitHub, a las colaboraciones de traducción y a la política de privacidad.",
       },
       {
         type: "pendingScreenshot",
@@ -419,12 +419,12 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        text: "La primera vez que abres la versión del Mac App Store, toma los preajustes y los ajustes de la versión de GitHub. Después, la versión de GitHub empieza con los ajustes predeterminados. Vuelve a elegir tu carpeta de exportación en la versión del Mac App Store para que pueda escribir en ella.",
+        text: "La primera vez que abres la versión del Mac App Store, importa los preajustes y los ajustes de la versión de GitHub. Después, la versión de GitHub empieza con los ajustes predeterminados. Vuelve a elegir tu carpeta de exportación en la versión del Mac App Store para que pueda escribir en ella.",
       },
       { type: "h3", text: "Actualizaciones en la versión de GitHub" },
       {
         type: "p",
-        text: "La app busca actualizaciones solo si permites la comprobación automática o cuando eliges Underpressured > Buscar actualizaciones…. Lee un feed en GitHub Pages y descarga desde GitHub Releases. Siempre pregunta antes de instalar. Si hay imágenes en proceso, espera a que la cola termine antes de instalar y reiniciar.",
+        text: "La app busca actualizaciones solo si permites la comprobación automática o cuando eliges Underpressured > Buscar actualizaciones…. Lee un archivo de actualizaciones en GitHub Pages y descarga desde GitHub Releases. Siempre pregunta antes de instalar. Si hay imágenes en proceso, espera a que la cola termine antes de instalar y reiniciar.",
       },
       {
         type: "pendingScreenshot",
@@ -559,7 +559,7 @@ export const sections: readonly Section[] = [
             ],
             [
               "No se pudo codificar esta imagen (error del códec)",
-              "Vuelve a intentarlo. Si sigue pasando, envía la imagen al soporte.",
+              "Vuelve a intentarlo. Si sigue pasando, envía la imagen a soporte.",
             ],
           ],
         },
@@ -567,17 +567,17 @@ export const sections: readonly Section[] = [
       { type: "h3", text: "Un archivo creció" },
       {
         type: "p",
-        text: "La app conserva automáticamente el original solo cuando el formato y las dimensiones no cambian. Una conversión, por ejemplo de un PNG pequeño a JPEG o de HEIC a PNG, puede producir un archivo más grande, y entonces la fila muestra un porcentaje positivo. Prueba el otro formato de salida o usa Exportar copias para que el original se quede.",
+        text: "La app conserva automáticamente el original solo cuando el formato y las dimensiones no cambian. Una conversión, por ejemplo de un PNG pequeño a JPEG o de HEIC a PNG, puede producir un archivo más grande, y entonces la fila muestra un porcentaje positivo. Prueba el otro formato de salida o usa Exportar copias para conservar el original.",
       },
       { type: "h3", text: "No aparecieron algunos archivos" },
       {
         type: "p",
         text: "Los archivos que no son imágenes, los archivos ocultos y los enlaces simbólicos dentro de una carpeta arrastrada se dejan fuera a propósito. El resumen cuenta los archivos ignorados. Si la app no pudo abrir algo que arrastraste, el pie muestra «No se pudieron leer algunas rutas». Haz clic para ver qué rutas y por qué.",
       },
-      { type: "h3", text: "¿Sigues atascado?" },
+      { type: "h3", text: "¿Sigues sin resolverlo?" },
       {
         type: "p",
-        text: `Escribe a [${siteConfig.supportEmail}](${siteConfig.supportMailto}), usa el [formulario de soporte](/support) o [abre un issue en GitHub](${siteConfig.urls.githubIssues}). Incluye tus versiones de macOS y de la app, el preajuste y el mensaje exacto.`,
+        text: `Escribe a [${siteConfig.supportEmail}](${siteConfig.supportMailto}), usa el [formulario de soporte](/support) o [abre una incidencia en GitHub](${siteConfig.urls.githubIssues}). Incluye la versión de macOS y de la app, el preajuste y el mensaje exacto.`,
       },
     ],
   },

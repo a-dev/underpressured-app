@@ -32,7 +32,7 @@ export const sections: readonly Section[] = [
       {
         type: "shot",
         name: "04-processing",
-        alt: "Das Fenster von Underpressured während eines Stapels. „Ausgewogenes JPEG“ und „Kopien exportieren“ sind ausgewählt. Jedes fertige Foto zeigt alte Größe, neue Größe und Einsparung in Prozent. In der Fußzeile steht: 11 von 19, 13,8 MB eingespart.",
+        alt: "Das Fenster von Underpressured während eines Durchlaufs. „Ausgewogenes JPEG“ und „Kopien exportieren“ sind ausgewählt. Jedes fertige Foto zeigt alte Größe, neue Größe und Einsparung in Prozent. In der Fußzeile steht: 11 von 19, 13,8 MB eingespart.",
       },
       { type: "p", text: "Bilder kannst du auf mehreren Wegen hinzufügen:" },
       {
@@ -45,7 +45,7 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        text: "Jedes Ablegen wird zu einem Stapel. Ein Stapel behält die Voreinstellung und das Ziel, die beim Hinzufügen ausgewählt waren. Du kannst also einen Ordner mit „Web“ ablegen, zu „Klein“ wechseln und den nächsten Ordner ablegen, während der erste noch läuft.",
+        text: "Jedes Ablegen startet einen eigenen Durchlauf. Er behält die Voreinstellung und das Ziel, die beim Hinzufügen ausgewählt waren. Du kannst also einen Ordner mit „Web“ ablegen, zu „Klein“ wechseln und den nächsten Ordner ablegen, während der erste noch läuft.",
       },
       {
         type: "p",
@@ -72,7 +72,7 @@ export const sections: readonly Section[] = [
     blocks: [
       {
         type: "p",
-        text: "Eine Voreinstellung ist ein benannter Satz von Verarbeitungseinstellungen. Die Abzeichen oben im Fenster sind deine Voreinstellungen, die blaue ist aktiv. Jede Voreinstellung speichert diese Einstellungen:",
+        text: "Eine Voreinstellung ist ein benannter Satz von Verarbeitungseinstellungen. Die Schaltflächen oben im Fenster sind deine Voreinstellungen, die aktive ist blau markiert. Jede Voreinstellung speichert diese Einstellungen:",
       },
       {
         type: "list",
@@ -347,8 +347,8 @@ export const sections: readonly Section[] = [
       {
         type: "list",
         items: [
-          "Drück die <kbd>Leertaste</kbd>, um die ausgewählten Dateien in Quick Look anzusehen. Solange Quick Look offen ist, bewegst du dich mit den Pfeiltasten durch die Liste.",
-          "Drück <kbd>Return</kbd> oder doppelklicke, um die Dateien zu öffnen.",
+          "Drücke die <kbd>Leertaste</kbd>, um die ausgewählten Dateien in Quick Look anzusehen. Solange Quick Look offen ist, bewegst du dich mit den Pfeiltasten durch die Liste.",
+          "Drücke <kbd>Return</kbd> oder doppelklicke, um die Dateien zu öffnen.",
           "Klicke bei gedrückter Control-Taste auf eine Zeile und wähle „Im Finder anzeigen“.",
         ],
       },
@@ -368,7 +368,7 @@ export const sections: readonly Section[] = [
       { type: "h3", text: "Leeren" },
       {
         type: "p",
-        text: "„Leeren“ räumt die Liste, wenn gerade nichts verarbeitet wird. Dateien bleiben dabei unverändert, und du kannst es nicht rückgängig machen.",
+        text: "„Leeren“ entfernt alle Einträge aus der Liste, wenn gerade nichts verarbeitet wird. Dateien bleiben dabei unverändert, und du kannst es nicht rückgängig machen.",
       },
     ],
   },
@@ -378,7 +378,7 @@ export const sections: readonly Section[] = [
     blocks: [
       {
         type: "p",
-        text: "Wähle „Underpressured“ > „Einstellungen …“ oder drücke <kbd>⌘,</kbd>.",
+        text: "Wähle „Underpressured“ > „Einstellungen…“ oder drücke <kbd>⌘,</kbd>.",
       },
       {
         type: "shot",

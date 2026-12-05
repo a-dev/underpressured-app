@@ -232,7 +232,7 @@ export const tools: readonly Tool[] = [
     mind: [
       "Laut Preistabelle verarbeitet die Gratisversion bis zu 5 abgelegte Dateien auf einmal. Stapelverarbeitung und automatische Optimierung der Zwischenablage gibt es nur in Pro.",
       "Die App ist Closed Source, die verwendeten Encoder sind allerdings Open Source.",
-      "Mir gefallen einige Ideen von Clop. Die Panels und Optionen verlangen mir aber mehr Aufmerksamkeit ab, als ich einer schnellen Aufgabe geben will. Das ist Geschmackssache. Probier die Gratisversion aus und entscheide selbst.",
+      "Mir gefallen einige Ideen von Clop. Die Panels und Optionen verlangen mir aber mehr Aufmerksamkeit ab, als ich für eine schnelle Aufgabe aufwenden will. Das ist Geschmackssache. Probier die Gratisversion aus und entscheide selbst.",
     ],
   },
   {
@@ -307,7 +307,7 @@ export const tools: readonly Tool[] = [
     url: "https://squoosh.app/",
     icon: "/images/compare/squoosh.png",
     summary:
-      "Eine kostenlose Open-Source-Web-App (Apache 2.0) von Google Chrome Labs. Sie läuft im Browser und schickt dein Bild an keinen Server. Für einfache Besuchsdaten nutzt die Website allerdings Google Analytics.",
+      "Eine kostenlose Open-Source-Web-App (Apache 2.0) von Google Chrome Labs. Sie läuft im Browser und schickt dein Bild nicht an einen Server. Für einfache Besuchsdaten nutzt die Website allerdings Google Analytics.",
     good: [
       "Ein einzelnes Bild nach Augenmaß abstimmen, mit einem Schieberegler, der Original und Ergebnis nebeneinander zeigt.",
       "Moderne Formate wie AVIF und WebP, auf jedem Betriebssystem.",

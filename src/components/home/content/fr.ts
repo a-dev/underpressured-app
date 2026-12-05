@@ -207,9 +207,4 @@ export const faq = {
   ],
 } as const;
 
-export const outro = {
-  before: "Voilà. Simple, ",
-  word: "putain",
-  wordHint: "mot flouté, cliquez pour l’afficher ou le masquer",
-  after: ". Ça marche, point.",
-} as const;
+export const outro = "Voilà. Simple comme tout. Ça marche, point.";

@@ -18,7 +18,7 @@ export const meta = {
 
 export const hero = {
   titleLines: ["Comprímelas", "todas"],
-  lead: "Underpressured reduce una carpeta entera de imágenes en tu Mac de una sola vez. Comprime, convierte a JPEG o PNG y redimensiona, y luego muestra cuánto ahorró cada archivo.",
+  lead: "Underpressured reduce una carpeta entera de imágenes en tu Mac de una sola vez. Comprime, convierte a JPEG o PNG y redimensiona. Luego muestra cuánto ahorró cada archivo.",
   promise: "Sin cuenta, sin subidas, sin suscripción.",
   appStoreAlt: "Descargar en el Mac App Store",
   github: "Descargar desde GitHub",
@@ -37,7 +37,7 @@ export const moves = {
   steps: [
     {
       title: "Elige un preajuste",
-      text: "JPEG equilibrado, Web, Pequeño, Capturas de pantalla PNG o uno tuyo. Cambia entre ellos con ⌘1, ⌘2 y así sucesivamente.",
+      text: "JPEG equilibrado, Web, Pequeño, Capturas de pantalla PNG o uno tuyo. Cambia entre ellos con ⌘1, ⌘2, etc.",
       shot: {
         name: "02-preset-web",
         alt: "La barra de preajustes con Web seleccionado, sobre una zona vacía para arrastrar archivos.",
@@ -64,7 +64,7 @@ export const moves = {
 
 export const formats = {
   titleLines: ["Entra: casi todo", "Sale: JPEG o PNG"],
-  lead: "Arrastra cualquiera de siete formatos habituales y obtén JPEG o PNG, que cualquier navegador, app o CMS puede abrir. Los archivos JPEG y PNG también pueden conservar su formato.",
+  lead: "Arrastra imágenes en cualquiera de los siete formatos habituales y obtén JPEG o PNG, que cualquier navegador, app o CMS puede abrir. Los archivos JPEG y PNG también pueden conservar su formato.",
   inputLabel: "Arrastras",
   outputLabel: "Obtienes",
   inputs: [
@@ -117,7 +117,7 @@ export const bands = [
     title: "Reemplazar, mover a la Papelera o conservar ambos",
     text: "Sobrescribe los originales, envíalos a la Papelera o déjalos como están y guarda copias en una carpeta de exportación. Las carpetas que arrastres conservan su estructura dentro de ella.",
     bullets: [
-      "Cada archivo se guarda primero en una copia temporal y solo se sustituye cuando el guardado sale bien, así que un fallo deja el original intacto.",
+      "Cada archivo se escribe primero en una copia temporal y solo reemplaza al original si termina bien, así que un fallo deja el original intacto.",
       "Se conservan las fechas, las etiquetas de Finder y los permisos.",
       "Si un nombre ya existe, el archivo nuevo recibe un número, como foto-2.jpg. La app nunca sobrescribe un archivo ajeno.",
     ],
@@ -132,7 +132,7 @@ export const bands = [
     text: "La lista de archivos muestra una vista previa de cada imagen optimizada, su nuevo tamaño y el porcentaje ahorrado. Ábrela con Quick Look, ábrela en otra app o muéstrala en Finder.",
     bullets: [
       "Si un archivo de salida se movió o se eliminó, su fila te lo indica.",
-      "Filtra los archivos fallidos u omitidos y lee el motivo, en palabras claras.",
+      "Filtra los archivos fallidos u omitidos y lee el motivo en lenguaje claro.",
       "Recibe una notificación o un rebote en el Dock cuando un lote largo termina en segundo plano.",
     ],
     shot: {
@@ -174,7 +174,7 @@ export const faq = {
     {
       question: "¿Se verán peor mis fotos?",
       answer:
-        "Con los ajustes iniciales no deberías notar diferencia a zoom 1:1. El modo sin pérdida no cambia ni un píxel.",
+        "Con los ajustes iniciales no deberías notar diferencia con zoom 1:1. El modo sin pérdida no cambia ni un píxel.",
     },
     {
       question: "¿Sube mis imágenes a algún sitio?",
@@ -201,9 +201,4 @@ export const faq = {
   ],
 } as const;
 
-export const outro = {
-  before: "Y ya está. Fácil de ",
-  word: "cojones",
-  wordHint: "palabra difuminada, haz clic para mostrarla u ocultarla",
-  after: ". Funciona sin más.",
-} as const;
+export const outro = "Y ya está. Más fácil imposible. Funciona sin más.";

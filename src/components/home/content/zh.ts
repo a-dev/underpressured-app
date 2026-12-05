@@ -201,9 +201,4 @@ export const faq = {
   ],
 } as const;
 
-export const outro = {
-  before: "就这些。",
-  word: "他妈的",
-  wordHint: "已模糊的词，点按可切换显示",
-  after: "简单。装上就能用。",
-} as const;
+export const outro = "就这些。巨简单。装上就能用。";
