@@ -3,11 +3,12 @@ import type { Localized } from "../../../shared/lib/i18n";
 import * as de from "./de";
 import * as en from "./en";
 import * as es from "./es";
+import * as fr from "./fr";
 import * as pt from "./pt";
 
 export type * from "./types";
 export type CompareContent = Localized<typeof en>;
 
-const byLang: Record<Lang, CompareContent> = { en, es, de, pt };
+const byLang: Record<Lang, CompareContent> = { en, es, de, pt, fr };
 
 export const compareContent = (lang: Lang): CompareContent => byLang[lang];

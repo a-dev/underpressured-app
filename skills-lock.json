@@ -14,6 +14,13 @@
       "source": "a-dev/skills",
       "sourceType": "github"
     },
+    "humaniseur-fr": {
+      "commit": "e5d716ee487337a59875121469094e8fa0e84fbe",
+      "computedHash": "dfb3e52bbe43b0bcedaf87de4d37679dd8d8d5d4435868dd471201eaebf24958",
+      "skillPath": "skills/humaniseur-fr/SKILL.md",
+      "source": "samber/cc-skills",
+      "sourceType": "github"
+    },
     "humanizer-de": {
       "commit": "0d6f4f9e93ae6475eb4a7a7b3b2da8687ff12158",
       "computedHash": "3384cef4ec2bf405fba01f4980235b76c92ccde0534c0c5614cecccd2589a540",

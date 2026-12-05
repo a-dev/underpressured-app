@@ -4,12 +4,13 @@ import type { ScreenshotName } from "../../screenshots";
 import * as de from "./de";
 import * as en from "./en";
 import * as es from "./es";
+import * as fr from "./fr";
 import * as pt from "./pt";
 import type { Block } from "./types";
 
 export type * from "./types";
 export type HelpContent = Localized<typeof en, ScreenshotName | Block["type"]>;
 
-const byLang: Record<Lang, HelpContent> = { en, es, de, pt };
+const byLang: Record<Lang, HelpContent> = { en, es, de, pt, fr };
 
 export const helpContent = (lang: Lang): HelpContent => byLang[lang];
