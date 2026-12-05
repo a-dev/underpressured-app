@@ -48,6 +48,7 @@
     --font-sans: -apple-system, blinkmacsystemfont, "Helvetica Neue", helvetica, arial, sans-serif;
     --font-mono: ui-monospace, "SF Mono", menlo, monospace;
     --site-header-max-width: 1177px;
+    --site-header-min-height: 16px;
     --site-header-gutter: 24px;
     --site-header-font-size: calc(
       (min(100vw, var(--site-header-max-width)) - 2 * var(--site-header-gutter)) / 9.8
@@ -83,6 +84,10 @@
     color: var(--color-fg-primary);
     background-color: var(--color-fg-primary);
     transition: --squish-progress 480ms var(--spring-easing);
+  }
+
+  [id] {
+    scroll-margin-block-start: calc(var(--site-header-full-height) + 1.5rem);
   }
 
   @media (width <= 48rem) {
