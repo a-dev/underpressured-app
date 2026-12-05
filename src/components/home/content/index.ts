@@ -5,10 +5,11 @@ import * as de from "./de";
 import * as en from "./en";
 import * as es from "./es";
 import * as fr from "./fr";
+import * as ja from "./ja";
 import * as pt from "./pt";
 
 export type HomeContent = Localized<typeof en, ScreenshotName>;
 
-const byLang: Record<Lang, HomeContent> = { en, es, de, pt, fr };
+const byLang: Record<Lang, HomeContent> = { en, es, de, pt, fr, ja };
 
 export const homeContent = (lang: Lang): HomeContent => byLang[lang];

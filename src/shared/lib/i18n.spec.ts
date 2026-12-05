@@ -46,6 +46,7 @@ describe("langStaticPaths", () => {
       { params: { lang: "de" } },
       { params: { lang: "pt" } },
       { params: { lang: "fr" } },
+      { params: { lang: "ja" } },
     ]);
   });
 });

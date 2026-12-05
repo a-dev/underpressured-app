@@ -46,7 +46,9 @@
   }
 
   :root {
-    --font-display: var(--font-cherry-bomb-one), cursive;
+    --font-brand: var(--font-cherry-bomb-one), cursive;
+    --font-display: var(--font-brand);
+    --font-display-weight: 400;
     --font-sans: -apple-system, blinkmacsystemfont, "Helvetica Neue", helvetica, arial, sans-serif;
     --font-mono: ui-monospace, "SF Mono", menlo, monospace;
     --site-header-max-width: 1177px;
@@ -73,6 +75,13 @@
       0.97 86%,
       1
     );
+  }
+
+  /* The display font has no kanji or hanzi, so CJK titles use the bold system font. */
+  :root:lang(ja),
+  :root:lang(zh) {
+    --font-display: var(--font-sans);
+    --font-display-weight: 900;
   }
 
   body {

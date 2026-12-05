@@ -28,6 +28,13 @@
       "source": "marmbiz/humanizer-de",
       "sourceType": "github"
     },
+    "humanizer-ja": {
+      "commit": "a1e343696e43aa50e7218891f3319ab22cde3464",
+      "computedHash": "8892610bf6ea7dff28e97be9136b35043c6b7bb687c3d2a336e0587a94c3d5ee",
+      "skillPath": "SKILL.md",
+      "source": "gonta223/humanizer-ja",
+      "sourceType": "github"
+    },
     "humanizer-pt-br": {
       "commit": "ada3599ae2732725585f1d93770eeae98c922ff0",
       "computedHash": "0b9503d639c1496d0007a7b472f1521a1ac11463a439bbfc0c68c92f55f8363d",
