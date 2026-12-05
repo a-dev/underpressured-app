@@ -14,13 +14,12 @@
     padding-block-start: 1rem;
   }
 
-  /* The site header shrinks as the page scrolls, so the sidebar follows its current height. */
   .sidebar {
+    --_fade-height: 1.5rem;
+
     scrollbar-gutter: stable;
 
     position: sticky;
-
-    /* The list padding below matches the fades, so the resting position is unchanged. */
     inset-block-start: var(--_header-now);
 
     /* rtl puts the scrollbar on the left; children restore ltr. The gutter keeps it off the items. */
@@ -33,7 +32,6 @@
     padding-left: 1rem;
   }
 
-  /* Sticky fades soften the cut where items scroll under the top and bottom edges. */
   .sidebar::before,
   .sidebar::after {
     pointer-events: none;
@@ -44,45 +42,30 @@
 
     display: block;
 
-    block-size: 1.5rem;
+    block-size: var(--_fade-height);
   }
 
   .sidebar::before {
     inset-block-start: 0;
-    margin-block-end: -1.5rem;
+    margin-block-end: calc(-1 * var(--_fade-height));
     background: linear-gradient(var(--color-bg-canvas), transparent);
   }
 
   .sidebar::after {
     inset-block-end: 0;
-    margin-block-start: -1.5rem;
+    margin-block-start: calc(-1 * var(--_fade-height));
     background: linear-gradient(transparent, var(--color-bg-canvas));
   }
 
-  /* Items start and end clear of the fades and only meet them once scrolled. */
   .sidebar > * {
     direction: ltr;
-    padding-block: 1.5rem;
+    padding-block: var(--_fade-height);
   }
 
   .article {
     display: flex;
     flex-direction: column;
     gap: 5rem;
-  }
-
-  /* The page keeps an h1 for screen readers and search, without showing it. */
-  .title {
-    position: absolute;
-
-    overflow: hidden;
-
-    inline-size: 1px;
-    block-size: 1px;
-
-    white-space: nowrap;
-
-    clip-path: inset(50%);
   }
 
   @media (width <= 60rem) {

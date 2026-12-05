@@ -41,8 +41,6 @@
 
   .page {
     display: grid;
-
-    /* The content matches the header bar at full width; the side gutters only show on narrower screens. */
     grid-template-columns:
       [full-start] minmax(2rem, 1fr)
       [content-start] minmax(0, var(--site-header-bar-width))

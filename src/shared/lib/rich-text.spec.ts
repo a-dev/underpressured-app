@@ -37,7 +37,7 @@ const helpTexts = help.sections.flatMap((section) =>
       case "table":
         return tableTexts(block.table);
       case "shot":
-      case "pending":
+      case "pendingScreenshot":
         return [];
     }
   }),

@@ -1,8 +1,3 @@
-/**
- * All help page text. Keep it plain data so an i18n pass can move it into
- * one file per locale. Inline markup uses the validated rich-text grammar.
- */
-
 import { siteConfig } from "../../shared/config/site";
 import type { Table } from "../../shared/types/table";
 import type { ScreenshotName } from "../screenshots";
@@ -13,8 +8,7 @@ export type Block =
   | { type: "list"; items: readonly string[] }
   | { type: "table"; table: Table }
   | { type: "shot"; name: ScreenshotName; alt: string }
-  /** A screenshot that docs/help-screenshots.md asks for and the repo does not have yet. */
-  | { type: "pending"; file: string; caption: string };
+  | { type: "pendingScreenshot"; file: string; caption: string };
 
 export type Section = { id: string; title: string; blocks: readonly Block[] };
 
@@ -200,7 +194,7 @@ export const sections: readonly Section[] = [
         text: "The folder button next to Export Copies opens a menu with Choose Another Folder…, Show in Finder, and Forget Folder. Forget Folder switches back to Replace Originals. If the Export folder is on a disk that is disconnected, images fail with “Export folder unavailable”. Reconnect the disk, or choose another folder.",
       },
       {
-        type: "pending",
+        type: "pendingScreenshot",
         file: "11-export-folder-menu.png",
         caption:
           "The Export folder menu: Choose Another Folder…, Show in Finder, and Forget Folder.",
@@ -228,7 +222,7 @@ export const sections: readonly Section[] = [
         text: "The app doesn’t ask when you drop a whole folder, when you use Export Copies, or when the format stays the same. It asks for the Export folder only once, if it can’t write to the folder you used before, for example after you move from the GitHub version.",
       },
       {
-        type: "pending",
+        type: "pendingScreenshot",
         file: "12-grant-access.png",
         caption:
           "The panel that asks for access to a folder, with the message “To save converted images next to the originals, Underpressured needs access to…” and the Grant Access button.",
@@ -260,7 +254,7 @@ export const sections: readonly Section[] = [
         text: "With Original, a HEIC or WebP image is skipped with a message such as “Can’t write HEIC yet. Choose JPEG or PNG to convert”. Pick a preset that saves JPEG or PNG and drop the image again.",
       },
       {
-        type: "pending",
+        type: "pendingScreenshot",
         file: "13-conversion-hint.png",
         caption:
           "The file list with the Web preset after dropping HEIC photos. The rows are skipped with “Can’t write HEIC yet. Choose JPEG or PNG to convert”.",
@@ -405,7 +399,7 @@ export const sections: readonly Section[] = [
         text: "The Support tab links to this website, the support email, GitHub issues, translation contributions, and the privacy policy.",
       },
       {
-        type: "pending",
+        type: "pendingScreenshot",
         file: "14-settings-support.png",
         caption:
           "Settings, Support tab: Documentation, Email, Report an Issue on GitHub…, Contribute a Translation…, and Privacy Policy.",
@@ -435,7 +429,7 @@ export const sections: readonly Section[] = [
         text: "The app checks for updates only if you allow automatic checks, or when you choose Underpressured > Check for Updates…. It reads a feed on GitHub Pages and downloads from GitHub Releases. It always asks before installing. If images are processing, it waits until the queue is done before it installs and restarts.",
       },
       {
-        type: "pending",
+        type: "pendingScreenshot",
         file: "15-settings-updates.png",
         caption:
           "Settings, General tab in the GitHub version, with the Updates section and Automatically check for updates.",

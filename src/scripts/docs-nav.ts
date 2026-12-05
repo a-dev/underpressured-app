@@ -3,7 +3,6 @@ function getFadeHeight(pane: HTMLElement): number {
   return Number.isFinite(fontSize) ? fontSize * 1.5 : 0;
 }
 
-// A long list scrolls inside the sticky sidebar, so the current link must stay clear of its sticky fades.
 export function revealNavLink(link: HTMLAnchorElement) {
   const pane = link.closest("aside");
   if (!pane || link.offsetParent !== pane || pane.scrollHeight <= pane.clientHeight) return;

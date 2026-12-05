@@ -141,14 +141,13 @@ describe("revealNavLink", () => {
 
   it("scrolls up with 1.5rem fade clearance when the active link sits behind the top fade", () => {
     const pane = new PaneAdapter();
-    pane.scrollTop = 100; // top fade covers [100, 124)
+    pane.scrollTop = 100;
     const link = new AnchorAdapter("#intro", pane);
     link.offsetTop = 110;
     link.offsetHeight = 36;
 
     revealNavLink(link as unknown as HTMLAnchorElement);
 
-    // 110 - 24 = 86, leaving 24px above the link for .sidebar::before
     expect(pane.scrollTop).toBe(86);
   });
 
@@ -166,20 +165,19 @@ describe("revealNavLink", () => {
 
   it("scrolls down with 1.5rem fade clearance when the active link sits behind the bottom fade", () => {
     const pane = new PaneAdapter();
-    pane.scrollTop = 0; // visible [0, 400], bottom fade covers (376, 400]
+    pane.scrollTop = 0;
     const link = new AnchorAdapter("#later", pane);
     link.offsetTop = 360;
-    link.offsetHeight = 36; // bottom = 396 > 400 - 24 = 376
+    link.offsetHeight = 36;
 
     revealNavLink(link as unknown as HTMLAnchorElement);
 
-    // 396 + 24 - 400 = 20, leaving 24px below the link for .sidebar::after
     expect(pane.scrollTop).toBe(20);
   });
 
   it("does not adjust scrollTop when the active link is clear of both sticky fades", () => {
     const pane = new PaneAdapter();
-    pane.scrollTop = 100; // safe zone [124, 476]
+    pane.scrollTop = 100;
     const link = new AnchorAdapter("#middle", pane);
     link.offsetTop = 200;
     link.offsetHeight = 40;
@@ -206,7 +204,7 @@ describe("initializeDocsNav", () => {
     const l1 = new AnchorAdapter("#one", pane);
     l1.offsetTop = 24;
     const l2 = new AnchorAdapter("#two", pane);
-    l2.offsetTop = 390; // behind bottom fade when scrollTop = 0
+    l2.offsetTop = 390;
     const l3 = new AnchorAdapter("#three", pane);
     l3.offsetTop = 740;
 
@@ -219,7 +217,6 @@ describe("initializeDocsNav", () => {
     expect(l1.getAttribute("aria-current")).toBe("location");
     expect(l2.getAttribute("aria-current")).toBeNull();
 
-    // Scroll so section two passes the 35% viewport line (350px).
     s1.top = -100;
     s2.top = 300;
     windowState.dispatchEvent(new Event("scroll"));
@@ -230,10 +227,8 @@ describe("initializeDocsNav", () => {
 
     expect(l1.getAttribute("aria-current")).toBeNull();
     expect(l2.getAttribute("aria-current")).toBe("location");
-    // l2 bottom = 426, plus 24 fade - 400 clientHeight = 50
     expect(pane.scrollTop).toBe(50);
 
-    // Reach bottom of document -> activates final section.
     windowState.scrollY = 2000;
     windowState.dispatchEvent(new Event("resize"));
     flushAnimationFrame();
@@ -241,7 +236,6 @@ describe("initializeDocsNav", () => {
     expect(l3.getAttribute("aria-current")).toBe("location");
     expect(pane.scrollTop).toBe(400);
 
-    // Pending frame is cancelled on cleanup and further scroll events are ignored.
     s2.top = 100;
     s3.top = 600;
     windowState.scrollY = 500;

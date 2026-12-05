@@ -1,4 +1,3 @@
-/** The one place to switch the site locale. Screenshot folders use these names. */
 export const locales = [
   "en-US",
   "es-ES",

@@ -1,14 +1,11 @@
 @layer base {
   :root {
-    /* Base hues. Keep these values: the rest of the site depends on them. */
     --palette-white-50: #fff9f2;
     --palette-orange-100: #ffe8cc;
     --palette-red-300: #ffa68c;
     --palette-red-400: #ff7e6b;
     --palette-purple-100: #eae5ff;
     --palette-purple-800: #462e54;
-
-    /* Tints and shades, mixed in oklch from the base hues. */
     --palette-white-100: color-mix(
       in oklch,
       var(--palette-white-50) 60%,

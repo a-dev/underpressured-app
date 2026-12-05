@@ -1,9 +1,3 @@
-/**
- * All home page text. Keep it plain data so an i18n pass can move it into
- * one file per locale. Headings are written in sentence case; CSS sets the
- * capitals, so languages without letter case are not affected.
- */
-
 import { siteConfig } from "../../shared/config/site";
 
 export const links = {

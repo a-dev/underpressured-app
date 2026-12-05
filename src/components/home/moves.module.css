@@ -3,7 +3,6 @@
     margin-block-start: 6rem;
   }
 
-  /* The outset paints the coral to the viewport edges without widening the page. */
   .band {
     display: grid;
     gap: 1rem;

@@ -1,4 +1,3 @@
-/* Animated by the scroll position, so each fade shows only while content hides on its side. */
 @property --_fade-start {
   inherits: false;
 
@@ -23,7 +22,6 @@
     min-inline-size: 0;
   }
 
-  /* Edge fades, as in the docs sidebar, soften the cut where columns scroll out of view. */
   .scroller {
     overflow-x: auto;
   }

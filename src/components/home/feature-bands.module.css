@@ -3,11 +3,8 @@
     margin-block-start: 6rem;
   }
 
-  /* The outset paints the band to the viewport edges without widening the page. */
   .band {
     --_band: var(--color-bg-canvas);
-
-    /* Distance from the content edge to the viewport edge, minus a gutter. */
     --_bleed: max(0px, calc((100vw - 100cqi) / 2 - 2rem));
 
     scroll-margin-block-start: var(--site-header-full-height);
@@ -64,8 +61,6 @@
     rotate: 2deg;
 
     inline-size: 55%;
-
-    /* Overlap the lower part of the main shot so the band keeps its height. */
     margin-block-start: -22%;
     margin-inline-end: -1.5rem;
   }

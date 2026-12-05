@@ -54,11 +54,7 @@
       (min(100vw, var(--site-header-max-width)) - 2 * var(--site-header-gutter)) / 9.8
     );
     --site-header-stretch: 1;
-
-    /* The header bar is as wide as the wordmark, measured in its em. */
     --site-header-bar-width: calc(var(--site-header-font-size) * 9.614);
-
-    /* Full header height, for page offset and anchor targets. */
     --site-header-full-height: calc(
       var(--site-header-font-size) * 0.9 * var(--site-header-stretch) + 16px
     );
@@ -117,7 +113,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    /* Keep the overscroll color. Stop only the header animation. */
     :root {
       animation-name: overscroll-bounce-bg;
     }
@@ -139,7 +134,6 @@
     }
   }
 
-  /* Overscroll area color: canvas at the top, footer color at the bottom. */
   @keyframes overscroll-bounce-bg {
     from {
       background-color: var(--color-bg-canvas);

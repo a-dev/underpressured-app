@@ -6,7 +6,6 @@ import sitemap from "@astrojs/sitemap";
 
 import { sharedViteConfig } from "./vite.shared.ts";
 
-// https://astro.build/config
 export default defineConfig({
   integrations: [sitemap()],
   fonts: [

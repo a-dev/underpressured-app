@@ -13,8 +13,6 @@
     --color-accent-primary: var(--palette-red-400);
     --color-accent-secondary: var(--palette-red-300);
     --color-accent-highlight: var(--palette-purple-100);
-
-    /* Accent text on canvas and surfaces. Coral itself is too light for small text. */
     --color-fg-accent: var(--palette-red-600);
     --color-bg-inverse: var(--palette-purple-800);
     --color-fg-on-inverse: var(--palette-white-50);

@@ -16,7 +16,6 @@
     align-items: flex-start;
   }
 
-  /* Tracks out "Them all" to match the measured width of "Compress". */
   .title > :last-child {
     letter-spacing: 0.0237em;
   }
@@ -42,7 +41,6 @@
     margin-block-start: 0.5rem;
   }
 
-  /* The badge SVG is a square-cornered rectangle; the border clips it round. */
   .app-store {
     overflow: hidden;
     display: inline-flex;
@@ -114,10 +112,6 @@
     background-color: var(--color-accent-primary);
   }
 
-  /*
-   * Price tag: a clipped dark shape with a clipped fill inset by the border
-   * width, so the outline follows the pointed end. The dot is the string hole.
-   */
   .sticker-free {
     --_point: 1.5rem;
     --_shape: polygon(var(--_point) 0, 100% 0, 100% 100%, var(--_point) 100%, 0 50%);

@@ -12,49 +12,54 @@ export function initializeSupportForm({
   status: HTMLElement;
   button: HTMLButtonElement;
 }) {
-  let pending = false;
+  let pending: Promise<void> | null = null;
 
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (pending || !form.reportValidity()) return;
 
     const body = new FormData(form);
-    pending = true;
     button.disabled = true;
     button.setAttribute("aria-busy", "true");
     button.textContent = "Sending message";
     status.textContent = "Sending your message.";
 
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body,
-        signal: AbortSignal.timeout(15_000),
-      });
-      const data: unknown = await response.json();
-      if (
-        typeof data !== "object" ||
-        data === null ||
-        !("success" in data) ||
-        typeof data.success !== "boolean"
-      ) {
+    pending = (async () => {
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body,
+          signal: AbortSignal.timeout(15_000),
+        });
+        const data: unknown = await response.json();
+        if (
+          typeof data !== "object" ||
+          data === null ||
+          !("success" in data) ||
+          typeof data.success !== "boolean"
+        ) {
+          status.textContent = uncertainMessage;
+        } else if (response.ok && data.success) {
+          status.textContent = "Your message was submitted.";
+          form.reset();
+        } else {
+          status.textContent = rejectedMessage;
+        }
+      } catch {
         status.textContent = uncertainMessage;
-      } else if (response.ok && data.success) {
-        status.textContent = "Your message was submitted.";
-        form.reset();
-      } else {
-        status.textContent = rejectedMessage;
+      } finally {
+        pending = null;
+        button.disabled = false;
+        button.removeAttribute("aria-busy");
+        button.textContent = "Send message";
       }
-    } catch {
-      status.textContent = uncertainMessage;
-    } finally {
-      pending = false;
-      button.disabled = false;
-      button.removeAttribute("aria-busy");
-      button.textContent = "Send message";
-    }
+    })();
   });
+
+  return {
+    whenIdle: () => pending ?? Promise.resolve(),
+  };
 }
 
 const form = document.querySelector("[data-support-form]");

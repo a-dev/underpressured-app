@@ -76,7 +76,6 @@
     background-color: var(--color-accent-secondary);
   }
 
-  /* The actions sticker sits on the connector line, which runs behind it. */
   .process {
     display: grid;
     place-items: center;
@@ -113,7 +112,6 @@
     background-color: var(--color-border-strong);
   }
 
-  /* Arrowhead, pointing down when the chart is stacked. */
   .line::after {
     content: "";
 
@@ -215,7 +213,6 @@
     background-color: var(--color-accent-primary);
   }
 
-  /* Wide: inputs, a bracket, the process line, a split, and two outputs. */
   @media (width >= 56rem) {
     .chart {
       display: grid;
@@ -269,7 +266,6 @@
       border-block-start: var(--_line);
     }
 
-    /* Bracket: joins the first and last chip at the center of their rows. */
     .chips::after {
       content: "";
 
@@ -306,7 +302,6 @@
       grid-auto-rows: 1fr;
     }
 
-    /* Split: joins the centers of the two cards. */
     .cards::before {
       content: "";
 

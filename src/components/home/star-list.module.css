@@ -6,7 +6,6 @@
     list-style: none;
   }
 
-  /* A grid star keeps wrapped lines aligned with the first line of text. */
   .item {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);

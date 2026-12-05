@@ -40,7 +40,7 @@ const shotSizes = "(width <= 60rem) calc(100vw - 4rem), 52rem";
           return (
             <Screenshot class={styles.shot} name={block.name} alt={block.alt} sizes={shotSizes} />
           );
-        case "pending":
+        case "pendingScreenshot":
           return (
             <figure class={styles.pending}>
               <p class={styles.pendingLabel}>

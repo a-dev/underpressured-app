@@ -11,7 +11,6 @@
     text-wrap: balance;
   }
 
-  /* Sized to the nearest container, so the longest word fits its column. */
   .size-hero {
     font-size: min(7.5rem, 19cqi);
     line-height: 0.92;
