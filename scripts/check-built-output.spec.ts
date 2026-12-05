@@ -14,18 +14,26 @@ afterEach(async () => {
 async function checkOutput({
   body = '<a href="#target">Target</a><h1 id="target">Home</h1>',
   head = '<link rel="canonical" href="https://underpressured.app/">',
-  sitemap = "https://underpressured.app/",
-}: { body?: string; head?: string; sitemap?: string } = {}) {
+  sitemap = ["https://underpressured.app/"],
+  extraFiles = {},
+}: {
+  body?: string;
+  head?: string;
+  sitemap?: string | string[];
+  extraFiles?: Record<string, string>;
+} = {}) {
   const directory = await mkdtemp(path.join(tmpdir(), "underpressured-output-"));
   directories.push(directory);
+  const sitemapUrls = Array.isArray(sitemap) ? sitemap : [sitemap];
+  const urlEntries = sitemapUrls.map((loc) => `<url><loc>${loc}</loc></url>`).join("");
   await Promise.all([
     writeFile(
       path.join(directory, "index.html"),
       `<html><head><title>Home</title><meta name="description" content="Description">${head}</head><body>${body}</body></html>`,
     ),
-    writeFile(
-      path.join(directory, "sitemap.xml"),
-      `<urlset><url><loc>${sitemap}</loc></url></urlset>`,
+    writeFile(path.join(directory, "sitemap.xml"), `<urlset>${urlEntries}</urlset>`),
+    ...Object.entries(extraFiles).map(([name, content]) =>
+      writeFile(path.join(directory, name), content),
     ),
   ]);
   return spawnSync(process.execPath, ["scripts/check-built-output.mjs", directory], {
@@ -46,6 +54,11 @@ describe("built output validator", () => {
     ["missing fragment", '<a href="#missing">Missing</a>', 'fragment target "missing"'],
     ["duplicate id", '<h1 id="same">One</h1><p id="same">Two</p>', 'duplicate id "same"'],
     ["missing image", '<img src="/missing.png">', "local asset does not exist"],
+    [
+      "missing image after > in quoted attribute",
+      '<img alt="Settings > General" src="/missing.png">',
+      "local asset does not exist",
+    ],
     ["missing poster", '<video poster="/missing.png"></video>', "local asset does not exist"],
     ["missing srcset image", '<img srcset="/missing.png 1x">', "local asset does not exist"],
   ])("rejects %s", async (_name, body, message) => {
@@ -88,5 +101,31 @@ describe("built output validator", () => {
     const result = await checkOutput({ sitemap: "https://underpressured.app/missing/" });
     expect(result.status).toBe(1);
     expect(result.stderr).toContain("canonical URL is missing from the sitemap");
+  });
+
+  it("rejects llms.txt URLs with a trailing slash under format: file", async () => {
+    const result = await checkOutput({
+      sitemap: ["https://underpressured.app/", "https://underpressured.app/compare"],
+      extraFiles: {
+        "compare.html":
+          '<html><head><title>Compare</title><meta name="description" content="Compare"><link rel="canonical" href="https://underpressured.app/compare"></head><body><h1>Compare</h1></body></html>',
+        "llms.txt": "- [Comparison](https://underpressured.app/compare/)",
+      },
+    });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("llms.txt URL has a trailing slash");
+  });
+
+  it("accepts llms.txt when every URL resolves without a trailing slash", async () => {
+    const result = await checkOutput({
+      sitemap: ["https://underpressured.app/", "https://underpressured.app/compare"],
+      extraFiles: {
+        "compare.html":
+          '<html><head><title>Compare</title><meta name="description" content="Compare"><link rel="canonical" href="https://underpressured.app/compare"></head><body><h1>Compare</h1></body></html>',
+        "llms.txt":
+          "- [Home](https://underpressured.app/)\n- [Comparison](https://underpressured.app/compare)",
+      },
+    });
+    expect(result.status).toBe(0);
   });
 });

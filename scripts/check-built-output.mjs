@@ -84,7 +84,7 @@ for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   htmlByFile.set(file, html);
   const ids = new Set();
-  const elements = html.match(/<[a-z][^>]*>/gi) ?? [];
+  const elements = html.match(/<[a-z](?:"[^"]*"|'[^']*'|[^>"'])*>/gi) ?? [];
   const titles = [...html.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/gi)];
   const descriptions = elements
     .map((tag) => ({ tag, attrs: attributes(tag) }))
@@ -171,6 +171,22 @@ for (const file of htmlFiles) {
   idsByFile.set(file, ids);
 }
 
+function validateFragment(sourceFile, target, url, rawHref) {
+  if (!url.hash) return;
+  let fragment;
+  try {
+    fragment = decodeURIComponent(url.hash.slice(1));
+  } catch {
+    fail(sourceFile, `invalid fragment encoding in "${rawHref}"`);
+    return;
+  }
+  if (!idsByFile.get(target)?.has(fragment))
+    fail(
+      sourceFile,
+      `fragment target "${fragment}" does not exist in ${path.relative(outputDirectory, target)}`,
+    );
+}
+
 for (const { file, value } of internalLinks) {
   const href = decoded(value.trim());
   if (!href) continue;
@@ -187,20 +203,7 @@ for (const { file, value } of internalLinks) {
     fail(file, `internal link has no built page: ${href}`);
     continue;
   }
-  if (url.hash) {
-    let fragment;
-    try {
-      fragment = decodeURIComponent(url.hash.slice(1));
-    } catch {
-      fail(file, `invalid fragment encoding in "${href}"`);
-      continue;
-    }
-    if (!idsByFile.get(target)?.has(fragment))
-      fail(
-        file,
-        `fragment target "${fragment}" does not exist in ${path.relative(outputDirectory, target)}`,
-      );
-  }
+  validateFragment(file, target, url, href);
 }
 
 for (const { file, value } of localAssetReferences) {
@@ -275,6 +278,30 @@ if (sitemapFiles.length === 0) {
     const canonical = new URL(decoded(attributes(canonicalTag).get("href") ?? ""), siteOrigin);
     if (!pageUrls.has(canonical.href))
       fail(file, `canonical URL is missing from the sitemap: ${canonical.href}`);
+  }
+}
+
+const llmsFile = path.join(outputDirectory, "llms.txt");
+if (allFiles.includes(llmsFile)) {
+  const llmsText = await readFile(llmsFile, "utf8");
+  for (const [rawUrl] of llmsText.matchAll(/https:\/\/underpressured\.app[^\s)\]>'"`]*/gi)) {
+    let end = rawUrl.length;
+    while (end > 0 && ".,:;!?".includes(rawUrl[end - 1])) end -= 1;
+    const cleaned = rawUrl.slice(0, end);
+    let url;
+    try {
+      url = new URL(cleaned);
+    } catch {
+      fail(llmsFile, `invalid URL "${cleaned}"`);
+      continue;
+    }
+    const target = htmlFileForUrl(url);
+    if (!target) fail(llmsFile, `llms.txt URL has no built page: ${url.href}`);
+    else if (noindexPages.has(target))
+      fail(llmsFile, `noindex page is included in llms.txt: ${url.href}`);
+    if (url.pathname !== "/" && url.pathname.endsWith("/"))
+      fail(llmsFile, `llms.txt URL has a trailing slash: ${url.href}`);
+    if (target) validateFragment(llmsFile, target, url, url.href);
   }
 }
 

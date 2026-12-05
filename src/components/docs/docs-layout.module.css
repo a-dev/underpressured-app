@@ -15,15 +15,19 @@
 
   /* The site header shrinks as the page scrolls, so the sidebar follows its current height. */
   .sidebar {
+    scrollbar-gutter: stable;
+
     position: sticky;
+
     /* The list padding below matches the fades, so the resting position is unchanged. */
     inset-block-start: var(--_header-now);
-    overflow-y: auto;
-    max-block-size: calc(100dvh - var(--_header-now));
 
     /* rtl puts the scrollbar on the left; children restore ltr. The gutter keeps it off the items. */
     direction: rtl;
-    scrollbar-gutter: stable;
+    overflow-y: auto;
+
+    max-block-size: calc(100dvh - var(--_header-now));
+
     /* Physical side: in rtl, inline-start is the right edge. */
     padding-left: 1rem;
   }
@@ -31,12 +35,15 @@
   /* Sticky fades soften the cut where items scroll under the top and bottom edges. */
   .sidebar::before,
   .sidebar::after {
+    pointer-events: none;
     content: "";
+
     position: sticky;
     z-index: 1;
+
     display: block;
+
     block-size: 1.5rem;
-    pointer-events: none;
   }
 
   .sidebar::before {

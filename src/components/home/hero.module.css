@@ -45,7 +45,6 @@
   /* Offset shadow that presses in on hover, shared by both download links. */
   .raised {
     box-shadow: 0.25rem 0.25rem 0 var(--color-border-strong);
-
     transition:
       translate 150ms ease,
       box-shadow 150ms ease;
