@@ -28,14 +28,15 @@ The Astro checker runs with pinned TypeScript 6 packages, following Quizbun’s 
 
 ## Project map
 
-| Path                                                 | Content                                               |
-| ---------------------------------------------------- | ----------------------------------------------------- |
-| `src/pages/`                                         | Routes: `/`, `/benchmarks`, `/support`, 404.          |
-| `src/components/home/`, `src/components/benchmarks/` | Page sections. Each `content.ts` holds the page text. |
-| `src/assets/screenshots/<locale>/light/`             | App screenshots, already compressed.                  |
-| `src/shared/styles/`                                 | Palette, colors, and global CSS.                      |
-| `src/shared/config/support.ts`                       | Web3Forms access key.                                 |
-| `docs/design/`                                       | Icon, palette, and original video recordings.         |
+| Path                                     | Content                                                                                                                                                                                                       |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/pages/`                             | Routes: `/`, `/compare`, `/benchmarks`, `/help`, `/support`, `/privacy`, 404.                                                                                                                                 |
+| `src/components/`                        | Shared UI (`display-heading`, `data-table`, `rich-text`, `screenshot`, etc.) and route feature folders (`home/`, `compare/`, `benchmarks/`, `help/`, `support/`, `privacy/`, `docs/`) with `content.ts` copy. |
+| `src/assets/screenshots/<locale>/light/` | App screenshots, already compressed.                                                                                                                                                                          |
+| `src/shared/styles/`                     | Palette, semantic colors, global CSS, and `atoms.module.css`.                                                                                                                                                 |
+| `src/shared/config/`                     | Site constants, reference links, locale config, and Web3Forms access key.                                                                                                                                     |
+| `src/shared/lib/`, `src/scripts/`        | Shared rich-text parser, interactive scripts, and unit tests.                                                                                                                                                 |
+| `docs/design/`                           | Icon, palette, and original video recordings.                                                                                                                                                                 |
 
 ## Docs
 
