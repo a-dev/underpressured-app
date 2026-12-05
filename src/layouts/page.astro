@@ -115,9 +115,10 @@ const pageJsonLd = structuredData
     <Font cssVariable="--font-cherry-bomb-one" preload />
   </head>
   <body>
+    <a class={styles.skipLink} href="#main-content">Skip to content</a>
     <Header />
     <div class={styles.pageWrapper}>
-      <main class={styles.page}>
+      <main id="main-content" class={styles.page}>
         <slot />
       </main>
     </div>

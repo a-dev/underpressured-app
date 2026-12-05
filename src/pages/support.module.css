@@ -28,28 +28,6 @@
     gap: 0.5rem;
   }
 
-  .subheading {
-    font-size: 1.375rem;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-
-  .text {
-    font-size: 1.125rem;
-    line-height: 1.65;
-  }
-
-  .link {
-    color: var(--color-fg-primary);
-    text-decoration-color: var(--color-accent-primary);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2em;
-  }
-
-  .link:hover {
-    color: var(--color-fg-accent);
-  }
-
   .form {
     display: flex;
     flex-direction: column;
@@ -114,19 +92,6 @@
     background-color: var(--color-accent-primary);
   }
 
-  /* Same pressed-in offset shadow as the download links on the home page. */
-  .raised {
-    box-shadow: 0.25rem 0.25rem 0 var(--color-border-strong);
-    transition:
-      translate 150ms ease,
-      box-shadow 150ms ease;
-  }
-
-  .raised:hover:enabled {
-    translate: 0.125rem 0.125rem;
-    box-shadow: 0.125rem 0.125rem 0 var(--color-border-strong);
-  }
-
   .input:focus-visible,
   .message:focus-visible,
   .submit:focus-visible {
@@ -151,16 +116,17 @@
   }
 
   .status:empty {
-    display: none;
+    position: absolute;
+
+    overflow: hidden;
+
+    inline-size: 1px;
+    block-size: 1px;
+
+    clip-path: inset(50%);
   }
 
   .notice {
     font-size: 0.875rem;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .raised {
-      transition: none;
-    }
   }
 }

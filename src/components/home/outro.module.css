@@ -24,14 +24,14 @@
     transition: filter 0.3s ease;
   }
 
-  .censored:hover,
-  .censored[aria-pressed="true"] {
-    filter: blur(0);
-  }
-
   .censored:focus-visible {
     outline: 2px solid var(--color-fg-primary);
     outline-offset: 2px;
+  }
+
+  .censored:not([data-toggled-off]):hover,
+  .censored[aria-pressed="true"] {
+    filter: blur(0);
   }
 
   @media (prefers-reduced-motion: reduce) {

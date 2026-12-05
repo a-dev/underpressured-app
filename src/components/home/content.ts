@@ -206,3 +206,10 @@ export const faq = {
     },
   ],
 } as const;
+
+export const outro = {
+  before: "That's it. Easy as ",
+  word: "fuck",
+  wordHint: "blurred word, click to toggle",
+  after: ". Just works.",
+} as const;

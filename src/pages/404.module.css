@@ -1,0 +1,24 @@
+@layer ui {
+  .column {
+    justify-self: center;
+    inline-size: 100%;
+    max-inline-size: 44rem;
+    padding-block: 3rem;
+  }
+
+  .title {
+    margin-block-start: 2rem;
+  }
+
+  .text {
+    margin-block-start: 1rem;
+    color: var(--color-fg-muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-block-start: 2rem;
+  }
+}

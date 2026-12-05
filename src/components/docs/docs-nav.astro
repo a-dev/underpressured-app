@@ -30,47 +30,5 @@ const { label, items, extraLink } = Astro.props;
 </nav>
 
 <script>
-  // Marks the section the reader is in. Without JavaScript, the links still jump.
-  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-docs-nav] a")];
-  const targets = links.flatMap((link) => {
-    const target = document.getElementById(link.hash.slice(1));
-    return target ? [{ link, target }] : [];
-  });
-
-  // A long list scrolls inside the sticky sidebar, so the current link must stay visible there.
-  function reveal(link: HTMLAnchorElement) {
-    const pane = link.closest("aside");
-    if (!pane || link.offsetParent !== pane || pane.scrollHeight <= pane.clientHeight) return;
-    const top = link.offsetTop;
-    const bottom = top + link.offsetHeight;
-    if (top < pane.scrollTop) pane.scrollTop = top;
-    else if (bottom > pane.scrollTop + pane.clientHeight) pane.scrollTop = bottom - pane.clientHeight;
-  }
-
-  let frame = 0;
-  let shown: HTMLAnchorElement | undefined;
-  function update() {
-    frame = 0;
-    const line = window.innerHeight * 0.35;
-    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    const current = atBottom
-      ? targets.at(-1)
-      : (targets.findLast(({ target }) => target.getBoundingClientRect().top <= line) ?? targets[0]);
-    for (const { link } of targets) {
-      if (link === current?.link) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    }
-    if (current && current.link !== shown) {
-      shown = current.link;
-      reveal(shown);
-    }
-  }
-
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(update);
-  }
-
-  window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule, { passive: true });
-  update();
+  import "../../scripts/docs-nav";
 </script>

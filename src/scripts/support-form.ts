@@ -1,7 +1,7 @@
-const uncertainMessage =
-  "We do not know whether the form service accepted your message. Please try again or email support@underpressured.app.";
-const rejectedMessage =
-  "The form service could not accept your message. Please try again or email support@underpressured.app.";
+import { siteConfig } from "../shared/config/site";
+
+const uncertainMessage = `We do not know whether the form service accepted your message. Please try again or email ${siteConfig.supportEmail}.`;
+const rejectedMessage = `The form service could not accept your message. Please try again or email ${siteConfig.supportEmail}.`;
 
 export function initializeSupportForm({
   form,
@@ -21,17 +21,16 @@ export function initializeSupportForm({
     const body = new FormData(form);
     pending = true;
     button.disabled = true;
+    button.setAttribute("aria-busy", "true");
     button.textContent = "Sending message";
     status.textContent = "Sending your message.";
 
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 15_000);
     try {
       const response = await fetch(form.action, {
         method: "POST",
         headers: { Accept: "application/json" },
         body,
-        signal: controller.signal,
+        signal: AbortSignal.timeout(15_000),
       });
       const data: unknown = await response.json();
       if (
@@ -50,9 +49,9 @@ export function initializeSupportForm({
     } catch {
       status.textContent = uncertainMessage;
     } finally {
-      window.clearTimeout(timeout);
       pending = false;
       button.disabled = false;
+      button.removeAttribute("aria-busy");
       button.textContent = "Send message";
     }
   });

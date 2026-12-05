@@ -1,8 +1,7 @@
 @layer ui {
   .root {
-    --site-header-min-height: 16px;
-    --site-header-min-scale: 0;
-    --effective-squish: clamp(-0.22, var(--squish-progress), 1.12);
+    --_min-scale: 0;
+    --_effective-squish: clamp(-0.22, var(--squish-progress), 1.12);
 
     will-change: block-size;
 
@@ -16,7 +15,7 @@
     inline-size: 100%;
     block-size: calc(
       var(--site-header-full-height) -
-        (var(--site-header-full-height) - var(--site-header-min-height)) * var(--effective-squish)
+        (var(--site-header-full-height) - var(--site-header-min-height)) * var(--_effective-squish)
     );
     padding-inline: var(--site-header-gutter);
 
@@ -27,6 +26,10 @@
   .root:focus-visible,
   .root:focus-within {
     outline: none;
+  }
+
+  .root:focus-within {
+    --_effective-squish: 0;
   }
 
   .inner {
@@ -78,7 +81,7 @@
       scaleY(
         calc(
           var(--site-header-stretch) *
-            max(0, 1 - (1 - var(--site-header-min-scale)) * var(--effective-squish))
+            max(0, 1 - (1 - var(--_min-scale)) * var(--_effective-squish))
         )
       );
 
@@ -100,9 +103,20 @@
     text-decoration: none;
   }
 
+  .link:focus-visible {
+    outline: 3px solid var(--color-border-strong);
+    outline-offset: -3px;
+  }
+
   @media (width <= 48rem) {
     .inner {
       inline-size: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .root .line {
+      transition: none;
     }
   }
 }

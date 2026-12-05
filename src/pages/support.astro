@@ -1,43 +1,37 @@
 ---
+import atoms from "#styles/atoms.module.css";
 import Page from "../layouts/page.astro";
 import { web3formsAccessKey } from "../shared/config/support";
 import DisplayHeading from "../components/display-heading.astro";
+import { meta, page } from "../components/support/content";
 import styles from "./support.module.css";
 ---
 
 <Page
-  title="Underpressured support and bug reports"
-  description="Get help with Underpressured. Send a message through the support form or email support@underpressured.app to report a problem or suggest an improvement."
-  socialTitle="Help with Underpressured"
-  socialDescription="Contact Underpressured support through the form or by email. Describe a problem or suggest an improvement."
+  title={meta.title}
+  description={meta.description}
+  socialTitle={meta.socialTitle}
+  socialDescription={meta.socialDescription}
 >
   <article class={styles.column}>
     <header class={styles.header}>
-      <DisplayHeading as="h1">Help with Underpressured</DisplayHeading>
+      <DisplayHeading as="h1">{page.title}</DisplayHeading>
       <p class={styles.lead}>
-        Something not working as expected, or have an idea to make the app better? Write to us
-        through the form below or email{" "}
-        <a class={styles.link} href="mailto:support@underpressured.app">support@underpressured.app</a>.
+        {page.lead}{" "}
+        <a class={atoms.link} href={page.email.href}>{page.email.text}</a>.
       </p>
     </header>
 
-    <section class={styles.section} aria-labelledby="support-include">
-      <h2 id="support-include" class={styles.subheading}>What to include</h2>
-      <p class={styles.text}>
-        Tell us what you tried to do, what happened, and what you expected instead. Add your macOS
-        and Underpressured versions, the image format, and the preset or settings you used. If you
-        saw an error message, copy its exact wording. These details help us reproduce the problem
-        quickly.
-      </p>
-    </section>
-
-    <section class={styles.section} aria-labelledby="support-samples">
-      <h2 id="support-samples" class={styles.subheading}>Sample images</h2>
-      <p class={styles.text}>
-        If a sample image would make the problem clearer, attach it to an email instead of the form.
-        Send only images you have permission to share, and remove any private information first.
-      </p>
-    </section>
+    {
+      page.sections.map((section) => (
+        <section class={styles.section} aria-labelledby={section.id}>
+          <h2 id={section.id} class={atoms.subheading}>
+            {section.title}
+          </h2>
+          <p class={atoms.bodyText}>{section.text}</p>
+        </section>
+      ))
+    }
 
     <form
       class={styles.form}
@@ -48,7 +42,7 @@ import styles from "./support.module.css";
       <input type="hidden" name="access_key" value={web3formsAccessKey} />
 
       <div class={styles.field}>
-        <label class={styles.label} for="support-name">Name</label>
+        <label class={styles.label} for="support-name">{page.form.nameLabel}</label>
         <input
           class={styles.input}
           id="support-name"
@@ -60,9 +54,9 @@ import styles from "./support.module.css";
       </div>
 
       <div class={styles.field}>
-        <label class={styles.label} for="support-email">Email address</label>
+        <label class={styles.label} for="support-email">{page.form.emailLabel}</label>
         <p class={styles.hint} id="support-email-hint">
-          Enter the email address where you want to receive a reply.
+          {page.form.emailHint}
         </p>
         <input
           class={styles.input}
@@ -79,9 +73,9 @@ import styles from "./support.module.css";
       </div>
 
       <div class={styles.field}>
-        <label class={styles.label} for="support-message">Message</label>
+        <label class={styles.label} for="support-message">{page.form.messageLabel}</label>
         <p class={styles.hint} id="support-message-hint">
-          Describe the problem or suggestion. Include your app version, macOS version, image format, and preset or settings if you know them.
+          {page.form.messageHint}
         </p>
         <textarea
           class={styles.message}
@@ -93,9 +87,9 @@ import styles from "./support.module.css";
         ></textarea>
       </div>
 
-      <p class={styles.requiredNote}>All fields are required.</p>
-      <button class:list={[styles.submit, styles.raised]} data-support-submit type="submit">
-        Send message
+      <p class={styles.requiredNote}>{page.form.requiredNote}</p>
+      <button class:list={[styles.submit, atoms.raised]} data-support-submit type="submit">
+        {page.form.submit}
       </button>
     </form>
 
@@ -103,12 +97,12 @@ import styles from "./support.module.css";
       <p class={styles.status} data-support-status role="status" aria-live="polite" aria-atomic="true"></p>
 
       <p class={styles.notice}>
-        This form sends your name, email address, and message through Web3Forms to Underpressured support. Do not include passwords or other sensitive information.
+        {page.form.notice}
       </p>
 
       <noscript>
         <p class={styles.noScript}>
-          Without JavaScript, submitting the form takes you to the form service.
+          {page.form.noScript}
         </p>
       </noscript>
     </div>

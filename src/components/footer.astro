@@ -1,4 +1,5 @@
 ---
+import { siteConfig } from "../shared/config/site";
 import styles from "./footer.module.css";
 
 const links = [
@@ -15,7 +16,7 @@ const links = [
     <ul class={styles.cards}>
       {
         links.map(({ href, label, hint }) => (
-          <li>
+          <li class={styles.cardItem}>
             <a class={styles.card} href={href}>
               <span class={styles.cardLabel}>
                 {label}
@@ -32,8 +33,8 @@ const links = [
   <p class={styles.text}>
     <span>MIT License, 2026</span>
     <span aria-hidden="true">•</span>
-    <span>built by <a class={styles.link} href="https://github.com/a-dev">@a-dev</a></span>
+    <span>built by <a class={styles.link} href={siteConfig.urls.author}>@a-dev</a></span>
     <span aria-hidden="true">•</span>
-    <a class={styles.link} href="https://github.com/a-dev/underpressured">GitHub</a>
+    <a class={styles.link} href={siteConfig.urls.githubRepo}>GitHub</a>
   </p>
 </footer>

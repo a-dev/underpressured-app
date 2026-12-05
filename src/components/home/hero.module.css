@@ -42,19 +42,6 @@
     margin-block-start: 0.5rem;
   }
 
-  /* Offset shadow that presses in on hover, shared by both download links. */
-  .raised {
-    box-shadow: 0.25rem 0.25rem 0 var(--color-border-strong);
-    transition:
-      translate 150ms ease,
-      box-shadow 150ms ease;
-  }
-
-  .raised:hover {
-    translate: 0.125rem 0.125rem;
-    box-shadow: 0.125rem 0.125rem 0 var(--color-border-strong);
-  }
-
   /* The badge SVG is a square-cornered rectangle; the border clips it round. */
   .app-store {
     overflow: hidden;

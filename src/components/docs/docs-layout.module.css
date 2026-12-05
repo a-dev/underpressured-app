@@ -1,7 +1,8 @@
 @layer ui {
   .layout {
     --_header-now: calc(
-      var(--site-header-full-height) - (var(--site-header-full-height) - 16px) *
+      var(--site-header-full-height) -
+        (var(--site-header-full-height) - var(--site-header-min-height)) *
         clamp(0, var(--squish-progress), 1)
     );
 

@@ -38,6 +38,7 @@
   .label {
     font-family: var(--font-display);
     font-size: 1.5rem;
+    font-weight: 400;
     line-height: 1.1;
     color: var(--color-fg-primary);
     text-align: center;
@@ -212,16 +213,6 @@
     text-decoration: none;
 
     background-color: var(--color-accent-primary);
-    box-shadow: 0.25rem 0.25rem 0 var(--color-border-strong);
-
-    transition:
-      translate 150ms ease,
-      box-shadow 150ms ease;
-  }
-
-  .measured:hover {
-    translate: 0.125rem 0.125rem;
-    box-shadow: 0.125rem 0.125rem 0 var(--color-border-strong);
   }
 
   /* Wide: inputs, a bracket, the process line, a split, and two outputs. */
@@ -283,7 +274,7 @@
       content: "";
 
       position: absolute;
-      inset-block: calc(100% / 14);
+      inset-block: calc(100% / (var(--_count) * 2));
       inset-inline-end: calc(-1 * var(--_stub));
 
       border-inline-end: var(--_line);
@@ -320,7 +311,7 @@
       content: "";
 
       position: absolute;
-      inset-block: calc((100% - var(--_card-gap)) / 4);
+      inset-block: calc((100% - var(--_card-gap)) / (var(--_count) * 2));
       inset-inline-start: calc(-1 * var(--_split));
 
       border-inline-start: var(--_line);

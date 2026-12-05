@@ -16,6 +16,19 @@ class FormElementAdapter extends EventTarget {
 
 class ElementAdapter {
   textContent: string | null = "";
+  readonly #attributes = new Map<string, string>();
+
+  getAttribute(name: string): string | null {
+    return this.#attributes.get(name) ?? null;
+  }
+
+  setAttribute(name: string, value: string): void {
+    this.#attributes.set(name, value);
+  }
+
+  removeAttribute(name: string): void {
+    this.#attributes.delete(name);
+  }
 }
 
 class ButtonElementAdapter extends ElementAdapter {
@@ -38,7 +51,6 @@ beforeAll(async () => {
   vi.stubGlobal("HTMLButtonElement", ButtonElementAdapter);
   vi.stubGlobal("FormData", FormDataAdapter);
   vi.stubGlobal("document", { querySelector: () => null });
-  vi.stubGlobal("window", globalThis);
 
   ({ initializeSupportForm } = await import("./support-form"));
 });
@@ -184,30 +196,38 @@ describe("support form controlled responses", () => {
 
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(button.disabled).toBe(true);
+    expect(button.getAttribute("aria-busy")).toBe("true");
     expect(button.textContent).toBe("Sending message");
 
     resolveFetch?.(successResponse());
     for (let step = 0; step < 8; step += 1) await Promise.resolve();
     expect(button.disabled).toBe(false);
+    expect(button.getAttribute("aria-busy")).toBeNull();
   });
 
   it("aborts a timed out request, preserves values, and permits retry", async () => {
+    vi.useFakeTimers();
+    const timeoutSpy = vi.spyOn(AbortSignal, "timeout").mockImplementation((ms) => {
+      const controller = new AbortController();
+      setTimeout(() => controller.abort(new DOMException("Timed out", "TimeoutError")), ms);
+      return controller.signal;
+    });
     const fetch = vi
       .fn<(url: RequestInfo | URL, init?: RequestInit) => Promise<Response>>()
       .mockImplementationOnce(
         (_url: RequestInfo | URL, init?: RequestInit) =>
           new Promise<Response>((_resolve, reject) => {
             init?.signal?.addEventListener("abort", () =>
-              reject(new DOMException("Aborted", "AbortError")),
+              reject(init.signal?.reason ?? new DOMException("Aborted", "TimeoutError")),
             );
           }),
       )
       .mockResolvedValueOnce(successResponse());
     vi.stubGlobal("fetch", fetch);
-    vi.useFakeTimers();
     const { form, status, button } = createFixture();
 
     form.dispatchEvent(new Event("submit", { cancelable: true }));
+    expect(timeoutSpy).toHaveBeenCalledWith(15_000);
     await vi.advanceTimersByTimeAsync(15_000);
     for (let step = 0; step < 8; step += 1) await Promise.resolve();
 
@@ -215,8 +235,10 @@ describe("support form controlled responses", () => {
       "We do not know whether the form service accepted your message.",
     );
     expect(button.disabled).toBe(false);
+    expect(button.getAttribute("aria-busy")).toBeNull();
 
     await submit(form);
     expect(fetch).toHaveBeenCalledTimes(2);
+    timeoutSpy.mockRestore();
   });
 });
