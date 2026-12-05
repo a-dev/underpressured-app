@@ -54,6 +54,9 @@
     );
     --site-header-stretch: 1;
 
+    /* The header bar is as wide as the wordmark, measured in its em. */
+    --site-header-bar-width: calc(var(--site-header-font-size) * 9.614);
+
     /* Full header height, for page offset and anchor targets. */
     --site-header-full-height: calc(
       var(--site-header-font-size) * 0.9 * var(--site-header-stretch) + 16px

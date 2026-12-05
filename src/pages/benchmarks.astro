@@ -31,7 +31,7 @@ const navItems = [
   socialTitle={meta.socialTitle}
   socialDescription={meta.socialDescription}
 >
-  <DocsLayout title={page.title} navLabel={page.navLabel} items={navItems} extraLink={page.back}>
+  <DocsLayout title={page.title} navLabel={page.navLabel} items={navItems}>
     <DocsSection {...page.overview}>
       <p class={styles.text}><Text text={intro} /></p>
       <dl class={styles.stats}>

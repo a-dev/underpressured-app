@@ -7,7 +7,7 @@ export type NavLink = { text: string; href: string };
 type Props = {
   label: string;
   items: readonly NavItem[];
-  extraLink: NavLink;
+  extraLink?: NavLink;
   numbered?: boolean;
 };
 
@@ -32,7 +32,7 @@ const { label, items, extraLink, numbered = true } = Astro.props;
       ))
     }
   </ol>
-  <a class={styles.extra} href={extraLink.href}>{extraLink.text}</a>
+  {extraLink && <a class={styles.extra} href={extraLink.href}>{extraLink.text}</a>}
 </nav>
 
 <script>

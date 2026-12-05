@@ -16,9 +16,45 @@
   /* The site header shrinks as the page scrolls, so the sidebar follows its current height. */
   .sidebar {
     position: sticky;
-    inset-block-start: calc(var(--_header-now) + 1.5rem);
+    /* The list padding below matches the fades, so the resting position is unchanged. */
+    inset-block-start: var(--_header-now);
     overflow-y: auto;
-    max-block-size: calc(100dvh - var(--_header-now) - 3rem);
+    max-block-size: calc(100dvh - var(--_header-now));
+
+    /* rtl puts the scrollbar on the left; children restore ltr. The gutter keeps it off the items. */
+    direction: rtl;
+    scrollbar-gutter: stable;
+    /* Physical side: in rtl, inline-start is the right edge. */
+    padding-left: 1rem;
+  }
+
+  /* Sticky fades soften the cut where items scroll under the top and bottom edges. */
+  .sidebar::before,
+  .sidebar::after {
+    content: "";
+    position: sticky;
+    z-index: 1;
+    display: block;
+    block-size: 1.5rem;
+    pointer-events: none;
+  }
+
+  .sidebar::before {
+    inset-block-start: 0;
+    margin-block-end: -1.5rem;
+    background: linear-gradient(var(--color-bg-canvas), transparent);
+  }
+
+  .sidebar::after {
+    inset-block-end: 0;
+    margin-block-start: -1.5rem;
+    background: linear-gradient(transparent, var(--color-bg-canvas));
+  }
+
+  /* Items start and end clear of the fades and only meet them once scrolled. */
+  .sidebar > * {
+    direction: ltr;
+    padding-block: 1.5rem;
   }
 
   .article {
@@ -51,6 +87,16 @@
       position: static;
       overflow-y: visible;
       max-block-size: none;
+      padding-left: 0;
+    }
+
+    .sidebar > * {
+      padding-block: 0;
+    }
+
+    .sidebar::before,
+    .sidebar::after {
+      display: none;
     }
   }
 }

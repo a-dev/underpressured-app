@@ -15,7 +15,7 @@ export type Table = {
 export const meta = {
   title: "Underpressured image compression benchmarks",
   description:
-    "Compare image compression and resizing in Underpressured. Read the file sizes, quality scores, processing times, test conditions, and limits.",
+    "Compare image compression and resizing in Underpressured. See file sizes, quality scores, and processing times, with the test setup and its limits.",
   socialTitle: "How Underpressured's image processing compares",
   socialDescription:
     "Compare JPEG and PNG compression, linear-light resizing, and batch processing results. Read how the tests work and where their results apply.",
@@ -24,7 +24,6 @@ export const meta = {
 export const page = {
   title: "Benchmarks",
   navLabel: "Benchmark topics",
-  back: { text: "← Underpressured overview", href: "/" },
   overview: { id: "overview", title: "Overview" },
   setup: { id: "setup", title: "Test setup" },
   method: { id: "method", title: "Method and limits" },
@@ -32,7 +31,7 @@ export const page = {
 } as const;
 
 export const intro =
-  "These tests compare the image-processing methods in Underpressured. The results include file sizes, quality scores, and processing times. Each comparison includes the test conditions and limits. The measurements describe this test set and machine. Results on your images and Mac may differ. [SSIMULACRA2] and [Butteraugli] score each output against its source file.";
+  "These tests compare the image-processing methods in Underpressured. They measure file size, quality, and processing time on one machine and one set of 40 images, so your results may differ. [SSIMULACRA2] and [Butteraugli] score each output against its source file.";
 
 export const stats = [
   { value: "−11%", label: "smaller JPEG files than [ImageIO] at the same quality" },
@@ -98,7 +97,7 @@ export const sections: readonly Section[] = [
     },
     notes: [
       "At score 90, ImageIO missed the target on 11 of 20 photos, even at Quality 100. jpegli missed the target on 7.",
-      "At the same SSIMULACRA2 score, jpegli also has the lower Butteraugli distance. The size gain does not depend on one metric.",
+      "At the same SSIMULACRA2 score, jpegli also has the lower Butteraugli distance. So the smaller files are not an artifact of one metric.",
       "The two Quality scales are different. At SSIMULACRA2 80, jpegli Quality 85 gives about the same result as ImageIO Quality 59.",
     ],
   },

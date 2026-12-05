@@ -6,8 +6,51 @@
     min-inline-size: 0;
   }
 
+  /* Animated by the scroll position, so each fade shows only while content hides on its side. */
+  @property --_fade-start {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  @property --_fade-end {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  /* Edge fades, as in the docs sidebar, soften the cut where columns scroll out of view. */
   .scroller {
     overflow-x: auto;
+
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--_fade-start),
+      #000 calc(100% - var(--_fade-end)),
+      transparent
+    );
+
+    animation: edge-fades linear both;
+    animation-timeline: scroll(self inline);
+  }
+
+  @keyframes edge-fades {
+    0% {
+      --_fade-start: 0px;
+      --_fade-end: 1.5rem;
+    }
+
+    10%,
+    90% {
+      --_fade-start: 1.5rem;
+      --_fade-end: 1.5rem;
+    }
+
+    100% {
+      --_fade-start: 1.5rem;
+      --_fade-end: 0px;
+    }
   }
 
   .scroller:focus-visible {

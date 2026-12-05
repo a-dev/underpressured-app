@@ -78,10 +78,8 @@ const navItems = [
   page.overview,
   page.features,
   ...[...tools, underpressured].map(({ id, name, icon }) => ({ id, title: name, icon })),
-  page.fit,
-  page.limits,
+  page.choice,
   page.faq,
-  page.try,
 ];
 
 ---
@@ -93,7 +91,7 @@ const navItems = [
   socialDescription="Underpressured and ten other Mac image tools side by side: price, formats, privacy, and when to pick one of the others."
   structuredData={structuredData}
 >
-  <DocsLayout title={title} navLabel={page.navLabel} items={navItems} extraLink={page.back} numbered={false}>
+  <DocsLayout title={title} navLabel={page.navLabel} items={navItems} numbered={false}>
     <DocsSection {...page.overview}>
       {intro.map((paragraph) => <p class={styles.text}>{paragraph}</p>)}
       <aside class={styles.note}>
@@ -127,27 +125,43 @@ const navItems = [
       link={{ text: "Benchmarks: setup, numbers, and limits", href: "/benchmarks" }}
     />
 
-    <DocsSection {...page.fit}>
-      <p class={styles.text}>{fit}</p>
-    </DocsSection>
-
-    <DocsSection {...page.limits}>
-      <ul class={styles.list}>
-        {
-          limits.map((limit) => (
-            <li>
-              <strong>{limit.when}</strong> {limit.instead}
-            </li>
-          ))
-        }
-      </ul>
+    <DocsSection {...page.choice}>
+      <div class={styles.groups}>
+        <div class={styles.group}>
+          <h3 class={styles.subheading} id={page.fit.id}>{page.fit.title}</h3>
+          <p class={styles.text}>{fit}</p>
+        </div>
+        <div class={styles.group}>
+          <h3 class={styles.subheading} id={page.limits.id}>{page.limits.title}</h3>
+          <ul class={styles.list}>
+            {
+              limits.map((limit) => (
+                <li>
+                  <strong>{limit.when}</strong> {limit.instead}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class={styles.group}>
+          <h3 class={styles.subheading} id={page.try.id}>{page.try.title}</h3>
+          <p class={styles.text}>{outro}</p>
+          <p class={styles.text}>
+            Get Underpressured from the{" "}
+            <a class={styles.link} href={appStoreUrl} target="_blank" rel="noopener">Mac App Store</a>
+            {" "}or{" "}
+            <a class={styles.link} href={releasesUrl} target="_blank" rel="noopener">GitHub releases</a>.
+            If it doesn't fit your work, I hope this page helped you find the app that does.
+          </p>
+        </div>
+      </div>
     </DocsSection>
 
     <DocsSection {...page.faq}>
-      <div class={styles.faq}>
+      <div class={styles.groups}>
         {
           faq.map((item) => (
-            <div class={styles.faqItem}>
+            <div class={styles.group}>
               <h3 class={styles.subheading}>{item.question}</h3>
               <p class={styles.text}>
                 {item.answer}
@@ -165,17 +179,6 @@ const navItems = [
           ))
         }
       </div>
-    </DocsSection>
-
-    <DocsSection {...page.try}>
-      <p class={styles.text}>{outro}</p>
-      <p class={styles.text}>
-        Get Underpressured from the{" "}
-        <a class={styles.link} href={appStoreUrl} target="_blank" rel="noopener">Mac App Store</a>
-        {" "}or{" "}
-        <a class={styles.link} href={releasesUrl} target="_blank" rel="noopener">GitHub releases</a>.
-        If it doesn't fit your work, I hope this page helped you find the app that does.
-      </p>
     </DocsSection>
   </DocsLayout>
 </Page>

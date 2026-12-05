@@ -6,9 +6,9 @@ export const title = "Which Mac image compressor should you use?";
 
 export const page = {
   navLabel: "Comparison topics",
-  back: { text: "← Underpressured overview", href: "/" },
   overview: { id: "overview", title: "Overview" },
   features: { id: "features", title: "Features list" },
+  choice: { id: "choice", title: "Your choice" },
   fit: { id: "fit", title: "Where Underpressured fits" },
   limits: { id: "limits", title: "When another app is a better choice" },
   faq: { id: "questions", title: "Questions" },
@@ -16,7 +16,7 @@ export const page = {
 } as const;
 
 export const intro = [
-  "This page compares ten tools that make images smaller on a Mac, including ImageOptim, Clop, Zipic, and Squoosh. For each one, you'll find what it does well and how much it costs. Underpressured, the app I make, is included too, and so are the cases where you'd be better off with something else.",
+  "This page compares ten tools that make images smaller on a Mac, including ImageOptim, Clop, Zipic, and Squoosh. Each entry lists what the app does well, what to watch for, and the price. Underpressured is the app I make, and the page also says when another app suits you better.",
 ] as const;
 
 export const disclosure =
@@ -176,7 +176,7 @@ export const tools: readonly Tool[] = [
     url: "https://imazing.com/converter",
     icon: "/images/compare/imazing-converter.png",
     summary:
-      "A free converter from the makers of iMazing. It solves one problem very well: iPhone photos in HEIC and videos in HEVC that other apps and people can't open.",
+      "A free converter from the makers of iMazing. It converts iPhone photos in HEIC and videos in HEVC into formats that other apps and people can open.",
     good: [
       "HEIC to JPEG or PNG, and HEVC video to H.264 MP4.",
       "Quality and resolution settings, a choice to keep or strip EXIF, and wide-gamut color profiles.",
@@ -190,7 +190,7 @@ export const tools: readonly Tool[] = [
     url: "https://lowtechguys.com/clop/",
     icon: "/images/compare/clop.png",
     summary:
-      "A Mac utility built around compressing files on the move. Copy an image and Clop compresses it right on the clipboard, so you paste a smaller file. Drag files onto its drop zone, which you can call up at the cursor, to compress or convert them. It also handles video and PDFs, and everything runs locally.",
+      "A Mac utility that compresses files as you copy and drag them. Copy an image and Clop compresses it right on the clipboard, so you paste a smaller file. Drag files onto its drop zone, which you can call up at the cursor, to compress or convert them. It also handles video and PDFs, and everything runs locally.",
     good: [
       "Clipboard compression and the drag-and-drop zone, both well thought out.",
       "Watched folders for set-and-forget jobs.",
@@ -260,7 +260,7 @@ export const tools: readonly Tool[] = [
       "Probably the best-known online compressor. It also has an API and plugins for WordPress and Figma.",
     good: [
       "Nothing to install, so it works on any computer.",
-      "Strong PNG results, and output in AVIF, WebP, JPEG XL, PNG, JPEG, and SVG.",
+      "Good lossy PNG compression, and output in AVIF, WebP, JPEG XL, PNG, JPEG, and SVG.",
       "The API suits sites that process uploads automatically.",
     ],
     mind: [
@@ -286,7 +286,7 @@ export const tools: readonly Tool[] = [
     name: "XnConvert",
     url: "https://www.xnview.com/en/xnconvert/",
     icon: "/images/compare/xnconvert.png",
-    summary: "A powerful cross-platform batch converter from the makers of XnView.",
+    summary: "A batch converter for Windows, macOS, and Linux from the makers of XnView.",
     good: [
       "Reads more than 500 formats and writes about 70.",
       "Over 80 batch actions: resize, crop, rotate, color, watermarks, metadata, watched folders.",
@@ -320,7 +320,7 @@ export const underpressured = {
   name: "Underpressured",
   icon: "/icon-192.png",
   summary:
-    "A free, open-source (MIT) Mac app that does one job: makes a batch of images smaller. You pick a preset, choose where the results go, and drop in files or folders, and there isn't much more to it than that.",
+    "A free, open-source (MIT) Mac app that makes a batch of images smaller. You pick a preset, choose where the results go, and drop in files or folders.",
   good: [
     "The interface is simple, with one window and a few choices, so there's nothing to learn before your first batch.",
     "Presets keep format, quality, size limit, and metadata together. Four come built in, and you can keep up to 20 and switch between them with ⌘1 to ⌘9.",
@@ -341,7 +341,7 @@ export const underpressured = {
 } as const;
 
 export const fit =
-  "I built Underpressured to do one task well and nothing more: make a folder of images smaller with as few decisions as possible. It's for people who process photos or screenshots again and again and want the same result every time. Save your settings as a preset once, then drop a folder. It resizes, converts, and compresses in one pass, keeps your folder structure when you export copies, and never makes a file bigger. It's free and open source, and it doesn't upload anything.";
+  "I built Underpressured to make a folder of images smaller with as few decisions as possible. It's for people who process photos or screenshots again and again and want the same result every time. Save your settings as a preset once, then drop a folder. It resizes, converts, and compresses in one pass, keeps your folder structure when you export copies, and never makes a file bigger. It's free and open source, and it doesn't upload anything.";
 
 export const limits: readonly { when: string; instead: string }[] = [
   {
