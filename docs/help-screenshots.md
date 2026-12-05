@@ -4,7 +4,7 @@ The help page (`/help`) shows a dashed placeholder for each screenshot below unt
 
 1. Capture it for every locale in `src/assets/screenshots/<locale>/light/`, with the file name given here.
 2. Add the name to `screenshotNames` and to the glob in `src/components/screenshots.ts`.
-3. In `src/components/help/content.ts`, replace the `pending` block with a `shot` block, and write its `alt` text from what the image shows.
+3. In each `src/components/help/content/<lang>.ts`, replace the `pendingScreenshot` block with a `shot` block, and write its `alt` text in that language from what the image shows.
 
 Match the existing screenshots. Use light mode, the window size of `05-finished.png`, and the Trip photos sample folder. Crop to the window and compress before you commit.
 

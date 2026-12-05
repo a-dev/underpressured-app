@@ -1,10 +1,14 @@
 ---
 import atoms from "#styles/atoms.module.css";
 import DisplayHeading from "../display-heading.astro";
-import { formats } from "./content";
+import { homeContent } from "./content";
+import { localizePath, toLang } from "../../shared/lib/i18n";
 import styles from "./formats.module.css";
 
 const cardTones = [styles.cardJpeg, styles.cardPng];
+
+const lang = toLang(Astro.currentLocale);
+const { formats } = homeContent(lang);
 ---
 
 <section class={styles.root} aria-labelledby="formats-title">
@@ -56,7 +60,7 @@ const cardTones = [styles.cardJpeg, styles.cardPng];
 
   <div class={styles.footer}>
     <p>{formats.unsupported}</p>
-    <a class:list={[styles.measured, atoms.raised]} href={formats.measured.href}>
+    <a class:list={[styles.measured, atoms.raised]} href={localizePath(formats.measured.href, lang)}>
       {formats.measured.text}
     </a>
   </div>

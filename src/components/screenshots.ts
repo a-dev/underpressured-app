@@ -1,5 +1,7 @@
 import type { ImageMetadata } from "astro";
 
+import type { Locale } from "../shared/config/locale";
+
 export const screenshotNames = [
   "02-preset-web",
   "03-preset-popover",
@@ -13,14 +15,14 @@ export const screenshotNames = [
 
 export type ScreenshotName = (typeof screenshotNames)[number];
 
-/** `#screenshots` points at the site locale's folder (see `vite.shared.ts`). List only used files: unused matches still ship. */
+/** List only the site languages and the used files: every match ships, used or not. */
 export const screenshotFiles = import.meta.glob<{ default: ImageMetadata }>(
-  "#screenshots/{02-preset-web,03-preset-popover,04-processing,05-finished,07-missing-output,08-filter-failed,09-replace-originals,10-settings-general}.png",
+  "../assets/screenshots/{en-US,es-ES}/light/{02-preset-web,03-preset-popover,04-processing,05-finished,07-missing-output,08-filter-failed,09-replace-originals,10-settings-general}.png",
   { eager: true },
 );
 
-export function screenshot(name: ScreenshotName): ImageMetadata {
-  const entry = Object.entries(screenshotFiles).find(([path]) => path.endsWith(`/${name}.png`));
-  if (!entry) throw new Error(`Missing screenshot for the site locale: ${name}.png`);
-  return entry[1].default;
+export function screenshot(locale: Locale, name: ScreenshotName): ImageMetadata {
+  const file = screenshotFiles[`../assets/screenshots/${locale}/light/${name}.png`];
+  if (!file) throw new Error(`Missing screenshot for ${locale}: ${name}.png`);
+  return file.default;
 }

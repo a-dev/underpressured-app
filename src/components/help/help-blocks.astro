@@ -3,12 +3,14 @@ import atoms from "#styles/atoms.module.css";
 import DataTable from "../data-table.astro";
 import RichText from "../rich-text.astro";
 import Screenshot from "../screenshot.astro";
-import type { Block } from "./content";
+import { toLang } from "../../shared/lib/i18n";
+import { helpContent, type Block } from "./content";
 import styles from "./help-blocks.module.css";
 
 type Props = { blocks: readonly Block[] };
 
 const { blocks } = Astro.props;
+const { intro } = helpContent(toLang(Astro.currentLocale));
 const shotSizes = "(width <= 60rem) calc(100vw - 4rem), 52rem";
 ---
 
@@ -44,7 +46,7 @@ const shotSizes = "(width <= 60rem) calc(100vw - 4rem), 52rem";
           return (
             <figure class={styles.pending}>
               <p class={styles.pendingLabel}>
-                Screenshot coming: <code>{block.file}</code>
+                {intro.pendingScreenshot} <code>{block.file}</code>
               </p>
               <figcaption class={styles.pendingCaption}>{block.caption}</figcaption>
             </figure>

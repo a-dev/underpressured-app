@@ -4,7 +4,8 @@ import DocsSection from "../docs/docs-section.astro";
 import BarChart from "./bar-chart.astro";
 import DataTable from "../data-table.astro";
 import RichText from "../rich-text.astro";
-import type { Section } from "./content";
+import { toLang } from "../../shared/lib/i18n";
+import { benchmarksContent, type Section } from "./content";
 import styles from "./bench-section.module.css";
 
 interface Props {
@@ -12,13 +13,14 @@ interface Props {
 }
 
 const { section } = Astro.props;
+const { page } = benchmarksContent(toLang(Astro.currentLocale));
 ---
 
 <DocsSection id={section.id} title={section.title}>
   <div class:list={[atoms.bodyText, styles.head]}>
     <p><RichText text={section.lead} /></p>
     <p class={styles.verdict}>
-      <span class={styles.verdictKey}>Result</span> <RichText text={section.verdict} />
+      <span class={styles.verdictKey}>{page.resultLabel}</span> <RichText text={section.verdict} />
     </p>
   </div>
   {section.chart && <BarChart {...section.chart} />}

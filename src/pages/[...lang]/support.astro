@@ -1,10 +1,17 @@
 ---
 import atoms from "#styles/atoms.module.css";
-import Page from "../layouts/page.astro";
-import { web3formsAccessKey } from "../shared/config/support";
-import DisplayHeading from "../components/display-heading.astro";
-import { meta, page } from "../components/support/content";
-import styles from "./support.module.css";
+import Page from "../../layouts/page.astro";
+import { web3formsAccessKey } from "../../shared/config/support";
+import DisplayHeading from "../../components/display-heading.astro";
+import { supportContent } from "../../components/support/content";
+import { langStaticPaths, toLang } from "../../shared/lib/i18n";
+import styles from "../../components/support/support-page.module.css";
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = toLang(Astro.currentLocale);
+const { meta, page } = supportContent(lang);
+
 ---
 
 <Page
@@ -36,6 +43,7 @@ import styles from "./support.module.css";
     <form
       class={styles.form}
       data-support-form
+      data-messages={JSON.stringify({ submit: page.form.submit, ...page.form.status })}
       action="https://api.web3forms.com/submit"
       method="POST"
     >
@@ -110,5 +118,5 @@ import styles from "./support.module.css";
 </Page>
 
 <script>
-  import "../scripts/support-form";
+  import "../../scripts/support-form";
 </script>

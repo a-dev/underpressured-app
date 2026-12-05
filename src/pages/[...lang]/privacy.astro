@@ -1,10 +1,17 @@
 ---
 import atoms from "#styles/atoms.module.css";
-import Page from "../layouts/page.astro";
-import DisplayHeading from "../components/display-heading.astro";
-import RichText from "../components/rich-text.astro";
-import { meta, page, sections } from "../components/privacy/content";
-import styles from "./privacy.module.css";
+import Page from "../../layouts/page.astro";
+import DisplayHeading from "../../components/display-heading.astro";
+import RichText from "../../components/rich-text.astro";
+import { privacyContent } from "../../components/privacy/content";
+import { langStaticPaths, toLang } from "../../shared/lib/i18n";
+import styles from "../../components/privacy/privacy-page.module.css";
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = toLang(Astro.currentLocale);
+const { meta, page, sections } = privacyContent(lang);
+
 ---
 
 <Page title={meta.title} description={meta.description}>

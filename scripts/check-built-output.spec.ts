@@ -128,4 +128,35 @@ describe("built output validator", () => {
     });
     expect(result.status).toBe(0);
   });
+
+  const spanishHome = (body: string) =>
+    `<html><head><title>Inicio</title><meta name="description" content="Inicio"><link rel="canonical" href="https://underpressured.app/es"></head><body>${body}</body></html>`;
+
+  it("rejects a link to another language without hreflang", async () => {
+    const result = await checkOutput({
+      sitemap: ["https://underpressured.app/", "https://underpressured.app/es"],
+      extraFiles: { "es.html": spanishHome('<a href="/">Home</a>') },
+    });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("es.html: link leaves the page language without hreflang: /");
+  });
+
+  it("accepts language switcher links and alternates that carry hreflang", async () => {
+    const result = await checkOutput({
+      head: '<link rel="canonical" href="https://underpressured.app/"><link rel="alternate" hreflang="es-ES" href="https://underpressured.app/es">',
+      sitemap: ["https://underpressured.app/", "https://underpressured.app/es"],
+      extraFiles: { "es.html": spanishHome('<a href="/" hreflang="en-US">English</a>') },
+    });
+    expect(result.status).toBe(0);
+  });
+
+  it("rejects an alternate that has no built page", async () => {
+    const result = await checkOutput({
+      head: '<link rel="canonical" href="https://underpressured.app/"><link rel="alternate" hreflang="es-ES" href="https://underpressured.app/es">',
+    });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain(
+      "internal link has no built page: https://underpressured.app/es",
+    );
+  });
 });

@@ -1,5 +1,6 @@
-import { siteConfig } from "../../shared/config/site";
-import type { Table } from "../../shared/types/table";
+import { siteConfig } from "../../../shared/config/site";
+import type { Table } from "../../../shared/types/table";
+import type { Faq, Tool } from "./types";
 
 export const lastChecked = { iso: "2026-11-19", label: "19 November 2026" } as const;
 
@@ -15,6 +16,7 @@ export const meta = {
 } as const;
 
 export const page = {
+  breadcrumb: "Compare",
   navLabel: "Comparison topics",
   overview: { id: "overview", title: "Overview" },
   features: { id: "features", title: "Features list" },
@@ -163,16 +165,6 @@ export const table: Table = {
     ],
   ],
   pickRow: 0,
-};
-
-export type Tool = {
-  id: string;
-  name: string;
-  url: string;
-  icon: string;
-  summary: string;
-  good: readonly string[];
-  mind: readonly string[];
 };
 
 export const tools: readonly Tool[] = [
@@ -376,8 +368,6 @@ export const limits: readonly string[] = [
   "**You edit photos in Lightroom or Photoshop and want to optimize on export.** JPEGmini has plugins for both.",
   "**You only need to convert a few iPhone photos.** Finder's Convert Image action is already on your Mac.",
 ];
-
-export type Faq = { question: string; answer: string };
 
 export const faq: readonly Faq[] = [
   {

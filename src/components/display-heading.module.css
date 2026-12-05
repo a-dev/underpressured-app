@@ -11,8 +11,9 @@
     text-wrap: balance;
   }
 
+  /* 19cqi fits an 8-character line; longer lines in other languages scale down. */
   .size-hero {
-    font-size: min(7.5rem, 19cqi);
+    font-size: min(7.5rem, 19cqi * 8 / max(8, var(--_longest-line, 8)));
     line-height: 0.92;
   }
 

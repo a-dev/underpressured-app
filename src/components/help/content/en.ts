@@ -1,16 +1,5 @@
-import { siteConfig } from "../../shared/config/site";
-import type { Table } from "../../shared/types/table";
-import type { ScreenshotName } from "../screenshots";
-
-export type Block =
-  | { type: "p"; text: string }
-  | { type: "h3"; text: string }
-  | { type: "list"; items: readonly string[] }
-  | { type: "table"; table: Table }
-  | { type: "shot"; name: ScreenshotName; alt: string }
-  | { type: "pendingScreenshot"; file: string; caption: string };
-
-export type Section = { id: string; title: string; blocks: readonly Block[] };
+import { siteConfig } from "../../../shared/config/site";
+import type { Section } from "./types";
 
 export const meta = {
   title: "Underpressured help: presets, formats, and where files go",
@@ -25,6 +14,7 @@ export const intro = {
   title: "Underpressured help",
   whatsNew: { text: `What’s new in ${siteConfig.currentVersion} →`, href: "/#whats-new" },
   navLabel: "Help topics",
+  pendingScreenshot: "Screenshot coming:",
 } as const;
 
 export const sections: readonly Section[] = [

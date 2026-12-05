@@ -1,23 +1,20 @@
 ---
 import { siteConfig } from "../shared/config/site";
+import { localizePath, toLang } from "../shared/lib/i18n";
+import { siteContent } from "./site/content";
 import styles from "./footer.module.css";
 
-const links = [
-  { href: "/help", label: "Help", hint: "Guides and answers" },
-  { href: "/compare", label: "Compare", hint: "How it stacks up" },
-  { href: "/benchmarks", label: "Benchmarks", hint: "Speed and size results" },
-  { href: "/support", label: "Support", hint: "Write to the developer" },
-  { href: "/privacy", label: "Privacy", hint: "What stays on your Mac" },
-];
+const lang = toLang(Astro.currentLocale);
+const { footer } = siteContent(lang);
 ---
 
 <footer class={styles.root}>
-  <nav class={styles.nav} aria-label="Footer">
+  <nav class={styles.nav} aria-label={footer.label}>
     <ul class={styles.cards}>
       {
-        links.map(({ href, label, hint }) => (
+        footer.links.map(({ href, label, hint }) => (
           <li class={styles.cardItem}>
-            <a class={styles.card} href={href}>
+            <a class={styles.card} href={localizePath(href, lang)}>
               <span class={styles.cardLabel}>
                 {label}
                 <span class={styles.arrow} aria-hidden="true">→</span>
@@ -31,9 +28,9 @@ const links = [
   </nav>
 
   <p class={styles.text}>
-    <span>MIT License, 2026</span>
+    <span>{footer.license}</span>
     <span aria-hidden="true">•</span>
-    <span>built by <a class={styles.link} href={siteConfig.urls.author}>@a-dev</a></span>
+    <span>{footer.builtBy} <a class={styles.link} href={siteConfig.urls.author}>@a-dev</a></span>
     <span aria-hidden="true">•</span>
     <a class={styles.link} href={siteConfig.urls.githubRepo}>GitHub</a>
   </p>

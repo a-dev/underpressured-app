@@ -2,7 +2,8 @@
 import atoms from "#styles/atoms.module.css";
 import DocsSection from "../docs/docs-section.astro";
 import RichText from "../rich-text.astro";
-import { appLabels } from "./content";
+import { compareContent } from "./content";
+import { localizePath, toLang } from "../../shared/lib/i18n";
 import styles from "./compare-app.module.css";
 
 type Props = {
@@ -15,6 +16,9 @@ type Props = {
 };
 
 const { id, name, summary, good, mind, link } = Astro.props;
+
+const lang = toLang(Astro.currentLocale);
+const { appLabels } = compareContent(lang);
 ---
 
 <DocsSection id={id} title={name}>
@@ -33,7 +37,7 @@ const { id, name, summary, good, mind, link } = Astro.props;
 
     <a
       class:list={[atoms.link, styles.link]}
-      href={link.href}
+      href={localizePath(link.href, lang)}
       {...(link.external ? { target: "_blank", rel: "noopener" } : {})}
     >
       {link.text}

@@ -1,0 +1,41 @@
+---
+import Page from "../../layouts/page.astro";
+import Hero from "../../components/home/hero.astro";
+import Moves from "../../components/home/moves.astro";
+import Formats from "../../components/home/formats.astro";
+import FeatureBands from "../../components/home/feature-bands.astro";
+import Panels from "../../components/home/panels.astro";
+import Faq from "../../components/home/faq.astro";
+import Outro from "../../components/home/outro.astro";
+import { homeContent } from "../../components/home/content";
+import { langStaticPaths, toLang } from "../../shared/lib/i18n";
+import { siteConfig } from "../../shared/config/site";
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = toLang(Astro.currentLocale);
+const { meta } = homeContent(lang);
+
+---
+
+<Page
+  title={meta.title}
+  description={meta.description}
+  socialTitle={meta.socialTitle}
+  socialDescription={meta.socialDescription}
+  softwareApplication={{
+    name: siteConfig.name,
+    description: meta.description,
+    operatingSystem: siteConfig.operatingSystem,
+    processorRequirements: siteConfig.processorRequirements,
+    installUrl: siteConfig.urls.appStore,
+  }}
+>
+  <Hero />
+  <Moves />
+  <Formats />
+  <FeatureBands />
+  <Panels />
+  <Faq />
+  <Outro />
+</Page>

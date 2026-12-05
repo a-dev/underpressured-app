@@ -1,79 +1,90 @@
 import { describe, expect, it } from "vitest";
 
-import * as benchmarks from "../../components/benchmarks/content";
-import * as compare from "../../components/compare/content";
-import * as help from "../../components/help/content";
-import * as home from "../../components/home/content";
-import * as privacy from "../../components/privacy/content";
+import { benchmarksContent } from "../../components/benchmarks/content";
+import { compareContent } from "../../components/compare/content";
+import { helpContent } from "../../components/help/content";
+import { homeContent } from "../../components/home/content";
+import { privacyContent } from "../../components/privacy/content";
 import { benchmarkLibraryLinks, referenceLinks } from "../config/links";
+import { langs, type Lang } from "../config/locale";
 import type { Table } from "../types/table";
 import { parseRichText, toPlainText } from "./rich-text";
 
 const tableTexts = (table: Table) => [table.caption, ...table.rows.flat()];
 
-const benchmarkTexts = [
-  benchmarks.intro,
-  ...benchmarks.stats.map((stat) => stat.label),
-  ...benchmarks.setup.map((item) => item.text),
-  ...benchmarks.sections.flatMap((section) => [
-    section.lead,
-    section.verdict,
-    ...(section.chart ? [section.chart.title, section.chart.note] : []),
-    ...tableTexts(section.table),
-    ...section.notes,
-  ]),
-  ...tableTexts(benchmarks.tools),
-  ...benchmarks.caveats,
-];
+function benchmarkTexts(lang: Lang) {
+  const benchmarks = benchmarksContent(lang);
+  return [
+    benchmarks.intro,
+    ...benchmarks.stats.map((stat) => stat.label),
+    ...benchmarks.setup.map((item) => item.text),
+    ...benchmarks.sections.flatMap((section) => [
+      section.lead,
+      section.verdict,
+      ...(section.chart ? [section.chart.title, section.chart.note] : []),
+      ...tableTexts(section.table),
+      ...section.notes,
+    ]),
+    ...tableTexts(benchmarks.tools),
+    ...benchmarks.caveats,
+  ];
+}
 
-const helpTexts = help.sections.flatMap((section) =>
-  section.blocks.flatMap((block) => {
-    switch (block.type) {
-      case "p":
-      case "h3":
-        return [block.text];
-      case "list":
-        return [...block.items];
-      case "table":
-        return tableTexts(block.table);
-      case "shot":
-      case "pendingScreenshot":
-        return [];
-    }
-  }),
-);
+function helpTexts(lang: Lang) {
+  return helpContent(lang).sections.flatMap((section) =>
+    section.blocks.flatMap((block) => {
+      switch (block.type) {
+        case "p":
+        case "h3":
+          return [block.text];
+        case "list":
+          return [...block.items];
+        case "table":
+          return tableTexts(block.table);
+        case "shot":
+        case "pendingScreenshot":
+          return [];
+      }
+    }),
+  );
+}
 
-const allSiteTexts = [
-  home.hero.lead,
-  home.hero.promise,
-  home.moves.lead,
-  ...home.moves.steps.map((step) => step.text),
-  home.formats.lead,
-  ...home.formats.outputs.map((output) => output.text),
-  home.formats.unsupported,
-  ...home.bands.flatMap((band) => [band.text, ...band.bullets]),
-  home.privacy.text,
-  ...home.whatsNew.items,
-  ...home.faq.items.map((item) => item.answer),
-  ...compare.intro,
-  compare.note.disclosure,
-  compare.note.checkedFollowUp,
-  ...tableTexts(compare.table),
-  ...compare.tools.flatMap((tool) => [tool.summary, ...tool.good, ...tool.mind]),
-  compare.underpressured.summary,
-  ...compare.underpressured.good,
-  ...compare.underpressured.mind,
-  compare.fit,
-  ...compare.limits,
-  ...compare.faq.map((item) => item.answer),
-  compare.outro,
-  compare.tryDownload,
-  ...benchmarkTexts,
-  benchmarks.page.unpublished,
-  ...helpTexts,
-  privacy.page.intro,
-  ...privacy.sections.flatMap((section) => section.paragraphs),
-];
+function allSiteTexts(lang: Lang) {
+  const home = homeContent(lang);
+  const compare = compareContent(lang);
+  const privacy = privacyContent(lang);
+  return [
+    home.hero.lead,
+    home.hero.promise,
+    home.moves.lead,
+    ...home.moves.steps.map((step) => step.text),
+    home.formats.lead,
+    ...home.formats.outputs.map((output) => output.text),
+    home.formats.unsupported,
+    ...home.bands.flatMap((band) => [band.text, ...band.bullets]),
+    home.privacy.text,
+    ...home.whatsNew.items,
+    ...home.faq.items.map((item) => item.answer),
+    ...compare.intro,
+    compare.note.disclosure,
+    compare.note.checkedFollowUp,
+    ...tableTexts(compare.table),
+    ...compare.tools.flatMap((tool) => [tool.summary, ...tool.good, ...tool.mind]),
+    compare.underpressured.summary,
+    ...compare.underpressured.good,
+    ...compare.underpressured.mind,
+    compare.fit,
+    ...compare.limits,
+    ...compare.faq.map((item) => item.answer),
+    compare.outro,
+    compare.tryDownload,
+    ...benchmarkTexts(lang),
+    benchmarksContent(lang).page.unpublished,
+    ...helpTexts(lang),
+    privacy.page.intro,
+    ...privacy.sections.flatMap((section) => section.paragraphs),
+  ];
+}
 
 const mentionsLibrary = (text: string, name: string) =>
   new RegExp(`(^|[^\\w[])${name}(?![\\w\\]])`).test(text);
@@ -178,9 +189,9 @@ describe("toPlainText", () => {
   });
 });
 
-describe("site-wide rich text content", () => {
+describe.each(langs)("site-wide rich text content (%s)", (lang) => {
   it("parses every rich-text string across all routes without errors", () => {
-    for (const text of allSiteTexts) {
+    for (const text of allSiteTexts(lang)) {
       expect(() => parseRichText(text)).not.toThrow();
     }
   });
@@ -188,12 +199,11 @@ describe("site-wide rich text content", () => {
   it.each(Object.keys(benchmarkLibraryLinks))(
     "links benchmark library %s once at its first mention on /benchmarks",
     (name) => {
-      const linked = benchmarkTexts.filter((text) => text.includes(`[${name}]`));
+      const texts = benchmarkTexts(lang);
+      const linked = texts.filter((text) => text.includes(`[${name}]`));
       expect(linked).toHaveLength(1);
 
-      const first = benchmarkTexts.find(
-        (text) => text.includes(`[${name}]`) || mentionsLibrary(text, name),
-      );
+      const first = texts.find((text) => text.includes(`[${name}]`) || mentionsLibrary(text, name));
       expect(first).toContain(`[${name}]`);
     },
   );

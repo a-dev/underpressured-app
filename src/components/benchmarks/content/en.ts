@@ -1,11 +1,5 @@
-import type { Table } from "../../shared/types/table";
-
-export type Bar = {
-  label: string;
-  value: number;
-  display: string;
-  pick?: boolean;
-};
+import type { Table } from "../../../shared/types/table";
+import type { Section } from "./types";
 
 export const meta = {
   title: "Underpressured image compression benchmarks",
@@ -22,6 +16,7 @@ export const page = {
   overview: { id: "overview", title: "Overview" },
   setup: { id: "setup", title: "Test setup" },
   method: { id: "method", title: "Method and limits" },
+  resultLabel: "Result",
   unpublished: "The benchmark scripts, source images, and full results are not public yet.",
 } as const;
 
@@ -50,17 +45,6 @@ export const setup = [
     text: "Measures how different the output looks from the source. Lower is better.",
   },
 ] as const;
-
-export type Section = {
-  id: string;
-  label: string;
-  title: string;
-  lead: string;
-  verdict: string;
-  chart?: { title: string; note: string; max: number; bars: readonly Bar[] };
-  table: Table;
-  notes: readonly string[];
-};
 
 export const sections: readonly Section[] = [
   {

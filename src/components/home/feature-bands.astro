@@ -2,11 +2,14 @@
 import DisplayHeading from "../display-heading.astro";
 import Screenshot from "../screenshot.astro";
 import StarList from "./star-list.astro";
-import { bands } from "./content";
+import { homeContent } from "./content";
+import { toLang } from "../../shared/lib/i18n";
 import styles from "./feature-bands.module.css";
 
 const tones = [styles.toneSubtle, styles.toneSurface];
 const shotSizes = "(min-width: 56rem) 60vw, calc(100vw - 4rem)";
+
+const { bands } = homeContent(toLang(Astro.currentLocale));
 ---
 
 <div class={styles.root}>

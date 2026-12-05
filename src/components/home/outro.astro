@@ -1,7 +1,10 @@
 ---
 import atoms from "#styles/atoms.module.css";
-import { outro } from "./content";
+import { homeContent } from "./content";
+import { toLang } from "../../shared/lib/i18n";
 import styles from "./outro.module.css";
+
+const { outro } = homeContent(toLang(Astro.currentLocale));
 ---
 
 <p class={styles.root}>

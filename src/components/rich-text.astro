@@ -1,5 +1,6 @@
 ---
 import atoms from "#styles/atoms.module.css";
+import { localizePath, toLang } from "../shared/lib/i18n";
 import { parseRichText } from "../shared/lib/rich-text";
 import styles from "./rich-text.module.css";
 
@@ -7,6 +8,7 @@ interface Props {
   text: string;
 }
 
+const lang = toLang(Astro.currentLocale);
 const segments = parseRichText(Astro.props.text);
 ---
 
@@ -17,7 +19,7 @@ const segments = parseRichText(Astro.props.text);
         return (
           <a
             class={atoms.link}
-            href={segment.href}
+            href={localizePath(segment.href, lang)}
             {...(segment.external ? { target: "_blank", rel: "noopener" } : {})}
           >
             {segment.text}

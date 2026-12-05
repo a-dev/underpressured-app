@@ -1,16 +1,22 @@
-import { siteConfig } from "../shared/config/site";
-
-const uncertainMessage = `We do not know whether the form service accepted your message. Please try again or email ${siteConfig.supportEmail}.`;
-const rejectedMessage = `The form service could not accept your message. Please try again or email ${siteConfig.supportEmail}.`;
+export type SupportFormMessages = {
+  submit: string;
+  sendingButton: string;
+  sending: string;
+  submitted: string;
+  uncertain: string;
+  rejected: string;
+};
 
 export function initializeSupportForm({
   form,
   status,
   button,
+  messages,
 }: {
   form: HTMLFormElement;
   status: HTMLElement;
   button: HTMLButtonElement;
+  messages: SupportFormMessages;
 }) {
   let pending: Promise<void> | null = null;
 
@@ -21,8 +27,8 @@ export function initializeSupportForm({
     const body = new FormData(form);
     button.disabled = true;
     button.setAttribute("aria-busy", "true");
-    button.textContent = "Sending message";
-    status.textContent = "Sending your message.";
+    button.textContent = messages.sendingButton;
+    status.textContent = messages.sending;
 
     pending = (async () => {
       try {
@@ -39,20 +45,20 @@ export function initializeSupportForm({
           !("success" in data) ||
           typeof data.success !== "boolean"
         ) {
-          status.textContent = uncertainMessage;
+          status.textContent = messages.uncertain;
         } else if (response.ok && data.success) {
-          status.textContent = "Your message was submitted.";
+          status.textContent = messages.submitted;
           form.reset();
         } else {
-          status.textContent = rejectedMessage;
+          status.textContent = messages.rejected;
         }
       } catch {
-        status.textContent = uncertainMessage;
+        status.textContent = messages.uncertain;
       } finally {
         pending = null;
         button.disabled = false;
         button.removeAttribute("aria-busy");
-        button.textContent = "Send message";
+        button.textContent = messages.submit;
       }
     })();
   });
@@ -68,7 +74,13 @@ const button = document.querySelector("[data-support-submit]");
 if (
   form instanceof HTMLFormElement &&
   status instanceof HTMLElement &&
-  button instanceof HTMLButtonElement
+  button instanceof HTMLButtonElement &&
+  form.dataset.messages
 ) {
-  initializeSupportForm({ form, status, button });
+  initializeSupportForm({
+    form,
+    status,
+    button,
+    messages: JSON.parse(form.dataset.messages) as SupportFormMessages,
+  });
 }

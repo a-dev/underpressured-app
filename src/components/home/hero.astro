@@ -2,8 +2,11 @@
 import atoms from "#styles/atoms.module.css";
 import DisplayHeading from "../display-heading.astro";
 import Screenshot from "../screenshot.astro";
-import { hero, links } from "./content";
+import { homeContent } from "./content";
+import { toLang } from "../../shared/lib/i18n";
 import styles from "./hero.module.css";
+
+const { hero, links } = homeContent(toLang(Astro.currentLocale));
 ---
 
 <section class={styles.root} aria-labelledby="hero-title">

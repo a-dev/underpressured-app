@@ -1,22 +1,19 @@
 ---
 import atoms from "#styles/atoms.module.css";
-import Page from "../layouts/page.astro";
-import DocsLayout from "../components/docs/docs-layout.astro";
-import DocsSection from "../components/docs/docs-section.astro";
-import BenchSection from "../components/benchmarks/bench-section.astro";
-import DataTable from "../components/data-table.astro";
-import RichText from "../components/rich-text.astro";
-import {
-  caveats,
-  intro,
-  meta,
-  page,
-  sections,
-  setup,
-  stats,
-  tools,
-} from "../components/benchmarks/content";
-import styles from "./benchmarks.module.css";
+import Page from "../../layouts/page.astro";
+import DocsLayout from "../../components/docs/docs-layout.astro";
+import DocsSection from "../../components/docs/docs-section.astro";
+import BenchSection from "../../components/benchmarks/bench-section.astro";
+import DataTable from "../../components/data-table.astro";
+import RichText from "../../components/rich-text.astro";
+import { benchmarksContent } from "../../components/benchmarks/content";
+import { langStaticPaths, toLang } from "../../shared/lib/i18n";
+import styles from "../../components/benchmarks/benchmarks-page.module.css";
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = toLang(Astro.currentLocale);
+const { caveats, intro, meta, page, sections, setup, stats, tools, } = benchmarksContent(lang);
 
 const navItems = [
   page.overview,

@@ -1,6 +1,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import { defaultLang, langs } from "../src/shared/config/locale.ts";
 
 const outputDirectory = path.resolve(process.argv[2] ?? "dist");
 const siteOrigin = "https://underpressured.app";
@@ -45,6 +46,14 @@ function pageBase(file) {
 function urlPathForPage(file) {
   const relativePath = path.relative(outputDirectory, file).replace(/(index)?\.html$/, "");
   return `/${relativePath.replace(/\/$/, "")}`;
+}
+
+function langOfPage(file) {
+  const [first] = path
+    .relative(outputDirectory, file)
+    .replace(/\.html$/, "")
+    .split(path.sep);
+  return langs.find((lang) => lang !== defaultLang && lang === first) ?? defaultLang;
 }
 
 function fail(file, message) {
@@ -150,11 +159,15 @@ for (const file of htmlFiles) {
         (attribute === "href" && attrs.has("download")) ||
         (attribute === "href" && /^<(?:link|use|image|source)\b/i.test(tag))
       ) {
-        if (/^<link\b/i.test(tag) && attrs.get("rel")?.toLowerCase().includes("canonical"))
+        const rel = attrs.get("rel")?.toLowerCase() ?? "";
+        if (/^<link\b/i.test(tag) && rel.includes("canonical")) continue;
+        if (/^<link\b/i.test(tag) && rel.includes("alternate") && attrs.has("hreflang")) {
+          internalLinks.push({ file, value, crossLanguage: true });
           continue;
+        }
         localAssetReferences.push({ file, value });
       } else {
-        internalLinks.push({ file, value });
+        internalLinks.push({ file, value, crossLanguage: attrs.has("hreflang") });
       }
     }
     const imageMetadata = `${attrs.get("property") ?? ""} ${attrs.get("name") ?? ""}`
@@ -187,7 +200,7 @@ function validateFragment(sourceFile, target, url, rawHref) {
     );
 }
 
-for (const { file, value } of internalLinks) {
+for (const { file, value, crossLanguage } of internalLinks) {
   const href = decoded(value.trim());
   if (!href) continue;
   let url;
@@ -203,6 +216,8 @@ for (const { file, value } of internalLinks) {
     fail(file, `internal link has no built page: ${href}`);
     continue;
   }
+  if (!crossLanguage && langOfPage(target) !== langOfPage(file))
+    fail(file, `link leaves the page language without hreflang: ${href}`);
   validateFragment(file, target, url, href);
 }
 

@@ -1,11 +1,6 @@
-import { referenceLinks } from "../../shared/config/links";
-import { siteConfig } from "../../shared/config/site";
-
-export type PrivacySection = {
-  id: string;
-  title: string;
-  paragraphs: readonly string[];
-};
+import { referenceLinks } from "../../../shared/config/links";
+import { siteConfig } from "../../../shared/config/site";
+import type { PrivacySection } from "./types";
 
 export const meta = {
   title: "Underpressured privacy policy",

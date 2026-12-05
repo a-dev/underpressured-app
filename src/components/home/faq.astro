@@ -1,8 +1,11 @@
 ---
 import DisplayHeading from "../display-heading.astro";
 import RichText from "../rich-text.astro";
-import { faq } from "./content";
+import { homeContent } from "./content";
+import { toLang } from "../../shared/lib/i18n";
 import styles from "./faq.module.css";
+
+const { faq } = homeContent(toLang(Astro.currentLocale));
 ---
 
 <section class={styles.root} aria-labelledby="faq-title">

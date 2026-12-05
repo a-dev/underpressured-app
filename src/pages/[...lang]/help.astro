@@ -1,0 +1,31 @@
+---
+import Page from "../../layouts/page.astro";
+import DocsLayout from "../../components/docs/docs-layout.astro";
+import DocsSection from "../../components/docs/docs-section.astro";
+import HelpBlocks from "../../components/help/help-blocks.astro";
+import { helpContent } from "../../components/help/content";
+import { langStaticPaths, toLang } from "../../shared/lib/i18n";
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = toLang(Astro.currentLocale);
+const { intro, meta, sections } = helpContent(lang);
+
+---
+
+<Page
+  title={meta.title}
+  description={meta.description}
+  socialTitle={meta.socialTitle}
+  socialDescription={meta.socialDescription}
+>
+  <DocsLayout title={intro.title} navLabel={intro.navLabel} items={sections} extraLink={intro.whatsNew}>
+    {
+      sections.map((section) => (
+        <DocsSection id={section.id} title={section.title}>
+          <HelpBlocks blocks={section.blocks} />
+        </DocsSection>
+      ))
+    }
+  </DocsLayout>
+</Page>

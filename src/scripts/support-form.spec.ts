@@ -45,6 +45,17 @@ class FormDataAdapter {
 
 let initializeSupportForm: typeof import("./support-form").initializeSupportForm;
 
+const messages = {
+  submit: "Send message",
+  sendingButton: "Sending message",
+  sending: "Sending your message.",
+  submitted: "Your message was submitted.",
+  uncertain:
+    "We do not know whether the form service accepted your message. Please try again or email support@underpressured.app.",
+  rejected:
+    "The form service could not accept your message. Please try again or email support@underpressured.app.",
+};
+
 beforeAll(async () => {
   vi.stubGlobal("HTMLFormElement", FormElementAdapter);
   vi.stubGlobal("HTMLElement", ElementAdapter);
@@ -74,7 +85,7 @@ const createFixture = ({ valid = true }: { valid?: boolean } = {}) => {
   });
   formValidity.set(form, valid);
 
-  const { whenIdle } = initializeSupportForm({ form, status, button });
+  const { whenIdle } = initializeSupportForm({ form, status, button, messages });
 
   return { form, status, button, whenIdle };
 };

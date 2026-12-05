@@ -13,8 +13,13 @@ type Props = {
 const { as: Tag = "h2", id, size = "section", tone = "default", lines, class: className } = Astro.props;
 const sizes = { hero: styles.sizeHero, section: styles.sizeSection, card: styles.sizeCard };
 const tones = { default: undefined, "on-accent": styles.toneOnAccent, "on-inverse": styles.toneOnInverse };
+const longestLine = size === "hero" && lines ? Math.max(...lines.map((line) => line.length)) : undefined;
 ---
 
-<Tag id={id} class:list={[styles.root, sizes[size], tones[tone], className]}>
+<Tag
+  id={id}
+  class:list={[styles.root, sizes[size], tones[tone], className]}
+  style={longestLine ? { "--_longest-line": longestLine } : undefined}
+>
   {lines ? lines.map((line) => <span class={styles.line}>{line}</span>) : <slot />}
 </Tag>

@@ -1,5 +1,7 @@
 ---
 import { Image } from "astro:assets";
+import { siteLanguages } from "../shared/config/locale";
+import { toLang } from "../shared/lib/i18n";
 import { screenshot, type ScreenshotName } from "./screenshots";
 import styles from "./screenshot.module.css";
 
@@ -17,7 +19,7 @@ const { name, alt, sizes, variant = "card", priority = false, class: className }
 
 <Image
   class:list={[styles.root, variant === "thick" && styles.thick, className]}
-  src={screenshot(name)}
+  src={screenshot(siteLanguages[toLang(Astro.currentLocale)].locale, name)}
   alt={alt}
   widths={[480, 880, 1320, 1760]}
   sizes={sizes}

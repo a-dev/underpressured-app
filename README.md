@@ -28,18 +28,19 @@ The Astro checker runs with pinned TypeScript 6 packages, following Quizbun’s 
 
 ## Project map
 
-| Path                                     | Content                                                                                                                                                                                                       |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/pages/`                             | Routes: `/`, `/compare`, `/benchmarks`, `/help`, `/support`, `/privacy`, 404.                                                                                                                                 |
-| `src/components/`                        | Shared UI (`display-heading`, `data-table`, `rich-text`, `screenshot`, etc.) and route feature folders (`home/`, `compare/`, `benchmarks/`, `help/`, `support/`, `privacy/`, `docs/`) with `content.ts` copy. |
-| `src/assets/screenshots/<locale>/light/` | App screenshots, already compressed.                                                                                                                                                                          |
-| `src/shared/styles/`                     | Palette, semantic colors, global CSS, and `atoms.module.css`.                                                                                                                                                 |
-| `src/shared/config/`                     | Site constants, reference links, locale config, and Web3Forms access key.                                                                                                                                     |
-| `src/shared/lib/`, `src/scripts/`        | Shared rich-text parser, interactive scripts, and unit tests.                                                                                                                                                 |
-| `docs/design/`                           | Icon, palette, and original video recordings.                                                                                                                                                                 |
+| Path                                     | Content                                                                                                                                                                                                                                                                  |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/pages/`                             | Routes in `[...lang]/`: `/`, `/compare`, `/benchmarks`, `/help`, `/support`, `/privacy`, each also under `/es`. 404 pages per language.                                                                                                                                  |
+| `src/components/`                        | Shared UI (`display-heading`, `data-table`, `rich-text`, `screenshot`, etc.) and route feature folders (`home/`, `compare/`, `benchmarks/`, `help/`, `support/`, `privacy/`, `docs/`) with `content/<lang>.ts` copy. `site/content/` holds header, footer, and 404 copy. |
+| `src/assets/screenshots/<locale>/light/` | App screenshots, already compressed.                                                                                                                                                                                                                                     |
+| `src/shared/styles/`                     | Palette, semantic colors, global CSS, and `atoms.module.css`.                                                                                                                                                                                                            |
+| `src/shared/config/`                     | Site constants, reference links, site languages (`locale.ts`), and Web3Forms access key.                                                                                                                                                                                 |
+| `src/shared/lib/`, `src/scripts/`        | Shared rich-text parser, interactive scripts, and unit tests.                                                                                                                                                                                                            |
+| `docs/design/`                           | Icon, palette, and original video recordings.                                                                                                                                                                                                                            |
 
 ## Docs
 
 - [Deployment](docs/deployment.md): CI, Cloudflare setup, rollback.
 - [Support form](docs/support-form.md): Web3Forms integration.
+- [Localization](docs/localization.md): site languages and how to add one.
 - [AGENTS.md](AGENTS.md): code and CSS rules.

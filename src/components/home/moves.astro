@@ -1,8 +1,11 @@
 ---
 import DisplayHeading from "../display-heading.astro";
 import Screenshot from "../screenshot.astro";
-import { moves } from "./content";
+import { homeContent } from "./content";
+import { toLang } from "../../shared/lib/i18n";
 import styles from "./moves.module.css";
+
+const { moves } = homeContent(toLang(Astro.currentLocale));
 ---
 
 <section class={styles.root} aria-labelledby="moves-title">

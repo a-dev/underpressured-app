@@ -1,4 +1,4 @@
-import { siteConfig } from "../../shared/config/site";
+import { siteConfig } from "../../../shared/config/site";
 
 export const meta = {
   title: "Underpressured support and bug reports",
@@ -39,5 +39,12 @@ export const page = {
     notice:
       "This form sends your name, email address, and message through Web3Forms to Underpressured support. Do not include passwords or other sensitive information.",
     noScript: "Without JavaScript, submitting the form takes you to the form service.",
+    status: {
+      sendingButton: "Sending message",
+      sending: "Sending your message.",
+      submitted: "Your message was submitted.",
+      uncertain: `We do not know whether the form service accepted your message. Please try again or email ${siteConfig.supportEmail}.`,
+      rejected: `The form service could not accept your message. Please try again or email ${siteConfig.supportEmail}.`,
+    },
   },
 } as const;

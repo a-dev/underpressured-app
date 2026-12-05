@@ -1,0 +1,11 @@
+import type { Lang } from "../../../shared/config/locale";
+import type { Localized } from "../../../shared/lib/i18n";
+import * as en from "./en";
+import * as es from "./es";
+
+export type * from "./types";
+export type BenchmarksContent = Localized<typeof en>;
+
+const byLang: Record<Lang, BenchmarksContent> = { en, es };
+
+export const benchmarksContent = (lang: Lang): BenchmarksContent => byLang[lang];

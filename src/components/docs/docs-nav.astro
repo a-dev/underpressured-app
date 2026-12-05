@@ -1,4 +1,5 @@
 ---
+import { localizePath, toLang } from "../../shared/lib/i18n";
 import styles from "./docs-nav.module.css";
 
 export type NavItem = { id: string; title: string; icon?: string };
@@ -11,6 +12,7 @@ type Props = {
 };
 
 const { label, items, extraLink } = Astro.props;
+const lang = toLang(Astro.currentLocale);
 ---
 
 <nav class={styles.root} aria-label={label}>
@@ -26,7 +28,7 @@ const { label, items, extraLink } = Astro.props;
       ))
     }
   </ol>
-  {extraLink && <a class={styles.extra} href={extraLink.href}>{extraLink.text}</a>}
+  {extraLink && <a class={styles.extra} href={localizePath(extraLink.href, lang)}>{extraLink.text}</a>}
 </nav>
 
 <script>
