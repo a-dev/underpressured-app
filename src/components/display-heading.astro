@@ -21,5 +21,14 @@ const longestLine = size === "hero" && lines ? Math.max(...lines.map((line) => l
   class:list={[styles.root, sizes[size], tones[tone], className]}
   style={longestLine ? { "--_longest-line": longestLine } : undefined}
 >
-  {lines ? lines.map((line) => <span class={styles.line}>{line}</span>) : <slot />}
+  {
+    lines
+      ? lines.map((line, index) => (
+          <>
+            {index > 0 && " "}
+            <span class={styles.line}>{line}</span>
+          </>
+        ))
+      : <slot />
+  }
 </Tag>

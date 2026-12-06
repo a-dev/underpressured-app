@@ -6,6 +6,7 @@ import { negotiate } from "./negotiate";
 type Env = { ASSETS: { fetch(request: Request): Promise<Response> } };
 
 const MARKDOWN_TYPE = "text/markdown; charset=utf-8";
+const CANONICAL_HOST = new URL(siteConfig.origin).host;
 
 const markdownNotFound = `# Not found
 
@@ -41,6 +42,14 @@ export default {
     const readable = request.method === "GET" || request.method === "HEAD";
 
     if (!readable) return env.ASSETS.fetch(request);
+
+    const page = pagePath(pathname);
+    if (url.host === `www.${CANONICAL_HOST}` || page !== pathname) {
+      if (url.host === `www.${CANONICAL_HOST}`) url.host = CANONICAL_HOST;
+      url.pathname = page;
+      return Response.redirect(url.href, 301);
+    }
+
     if (pathname.endsWith(".md"))
       return markdownResponse(await env.ASSETS.fetch(request), pathname);
     if (pathname === "/llms.txt" || pathname === "/llms-full.txt") {
@@ -48,7 +57,6 @@ export default {
     }
     if (pathname.slice(pathname.lastIndexOf("/")).includes(".")) return env.ASSETS.fetch(request);
 
-    const page = pagePath(pathname);
     const representation = negotiate(request.headers.get("Accept"));
 
     if (representation === "none") {

@@ -4,12 +4,16 @@ import DocsLayout from "../../components/docs/docs-layout.astro";
 import DocsSection from "../../components/docs/docs-section.astro";
 import HelpBlocks from "../../components/help/help-blocks.astro";
 import { helpContent } from "../../components/help/content";
+import { siteContent } from "../../components/site/content";
+import { pageUpdated } from "../../shared/config/page-dates";
 import { langStaticPaths, toLang } from "../../shared/lib/i18n";
+import { breadcrumbList } from "../../shared/lib/structured-data";
 
 export const getStaticPaths = langStaticPaths;
 
 const lang = toLang(Astro.currentLocale);
 const { intro, meta, sections } = helpContent(lang);
+const crumb = siteContent(lang).footer.links.find((link) => link.href === "/help")?.label ?? intro.title;
 
 ---
 
@@ -18,8 +22,15 @@ const { intro, meta, sections } = helpContent(lang);
   description={meta.description}
   socialTitle={meta.socialTitle}
   socialDescription={meta.socialDescription}
+  structuredData={breadcrumbList(lang, crumb, "/help")}
 >
-  <DocsLayout title={intro.title} navLabel={intro.navLabel} items={sections} extraLink={intro.whatsNew}>
+  <DocsLayout
+    title={intro.title}
+    navLabel={intro.navLabel}
+    items={sections}
+    extraLink={intro.whatsNew}
+    updated={pageUpdated["/help"]}
+  >
     {
       sections.map((section) => (
         <DocsSection id={section.id} title={section.title}>

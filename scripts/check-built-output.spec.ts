@@ -202,6 +202,7 @@ describe("built output validator", () => {
   it.each([
     ["relative link", "[Help](/help.md)", "Markdown link is not absolute: /help.md"],
     ["missing twin", "[Help](https://underpressured.app/help.md)", "URL has no built file"],
+    ["self-link", "[New](https://underpressured.app/index.md)", "Markdown file links to itself"],
   ])("rejects a Markdown %s", async (_name, link, message) => {
     const result = await checkOutput({ markdown: { "index.md": `Text ${link}\n` } });
     expect(result.status).toBe(1);

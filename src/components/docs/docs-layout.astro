@@ -1,6 +1,7 @@
 ---
 import atoms from "#styles/atoms.module.css";
 import DocsNav, { type NavItem, type NavLink } from "./docs-nav.astro";
+import LastUpdated from "../last-updated.astro";
 import styles from "./docs-layout.module.css";
 
 type Props = {
@@ -8,9 +9,11 @@ type Props = {
   navLabel: string;
   items: readonly NavItem[];
   extraLink?: NavLink;
+  /** `YYYY-MM-DD` shown as a "Last updated" line above the content. */
+  updated?: string;
 };
 
-const { title, navLabel, items, extraLink } = Astro.props;
+const { title, navLabel, items, extraLink, updated } = Astro.props;
 ---
 
 <div class={styles.layout}>
@@ -20,6 +23,7 @@ const { title, navLabel, items, extraLink } = Astro.props;
 
   <article class={styles.article}>
     <h1 class={atoms.visuallyHidden}>{title}</h1>
+    {updated && <LastUpdated iso={updated} />}
     <slot />
   </article>
 </div>

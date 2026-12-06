@@ -28,6 +28,11 @@ export function benchmarksMarkdown(lang: Lang): string {
     doc.table(section.table).list(section.notes);
   }
 
-  doc.heading(2, page.method.title).table(tools).list(caveats).paragraph(page.unpublished);
+  doc
+    .heading(2, page.method.title)
+    .table(tools)
+    .list(caveats)
+    .paragraph(page.unpublished)
+    .paragraph(page.related);
   return doc.toString();
 }

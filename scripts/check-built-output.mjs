@@ -386,7 +386,9 @@ for (const file of agentFiles) {
     if (url.pathname !== "/" && url.pathname.endsWith("/"))
       fail(file, `URL has a trailing slash: ${url.href}`);
     if (/\.(?:md|txt)$/.test(url.pathname)) {
-      if (!builtFileForUrl(url)) fail(file, `URL has no built file: ${url.href}`);
+      const built = builtFileForUrl(url);
+      if (!built) fail(file, `URL has no built file: ${url.href}`);
+      else if (built === file) fail(file, `Markdown file links to itself: ${url.href}`);
       continue;
     }
     const target = htmlFileForUrl(url);

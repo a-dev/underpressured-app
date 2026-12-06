@@ -13,7 +13,13 @@ The site is static. Wrangler uploads `dist/` to the `underpressured-app` Worker 
 
 `src/pages/[...slug].md.ts` builds the twins from the same content modules as the HTML (`src/components/*/*-markdown.ts`). `src/pages/llms-full.txt.ts` joins the English twins. `bun run verify:built` fails if a page has no twin, if its headings differ from the HTML, or if a Markdown link is relative or broken.
 
-`run_worker_first` sends images and `/_astro/*` straight to the asset server. To test the Worker locally, run `bun run preview:cloudflare`. `wrangler dev` rewrites `https://underpressured.app` to `localhost` in response headers.
+The Worker also answers `www.underpressured.app` with a `301` to the apex, and sends `/compare/`, `/compare.html`, and `/index.html` to their canonical forms with a `301`. `worker/index.spec.ts` covers both.
+
+`run_worker_first` sends images and `/_astro/*` straight to the asset server. `public/_headers` gives `/_astro/*` a one-year immutable `Cache-Control`. HTML keeps the default revalidation.
+
+## Page dates
+
+`src/shared/config/page-dates.ts` holds the date each page last changed in substance. The sitemap `<lastmod>`, the JSON-LD dates, and the "Last updated" lines on `/help` and `/benchmarks` read it. Update it when facts, numbers, or instructions change, not for wording or translation fixes. To test the Worker locally, run `bun run preview:cloudflare`. `wrangler dev` rewrites `https://underpressured.app` to `localhost` in response headers.
 
 ## How a deploy happens
 
@@ -32,7 +38,14 @@ The workflow is `.github/workflows/ci.yml`. The deploy job uploads the same `dis
 3. Create an API token from the **Edit Cloudflare Workers** template. Scope it to this account and zone.
 4. In GitHub, create the environment `production`. Add two secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
-Wrangler creates the Worker, DNS record, and certificate on the first deploy. The `workers.dev` route is off. To serve `www`, add a second route in `wrangler.jsonc`.
+Wrangler creates the Worker, the DNS records, and the certificates for the apex and `www` on the first deploy. The `workers.dev` route is off. A custom domain fails if the zone already has another DNS record for that name, so delete any old `www` record first.
+
+## Zone settings
+
+These live in the Cloudflare dashboard, not in this repository:
+
+- SSL/TLS > Edge Certificates: **Always Use HTTPS** on, and **HSTS** on.
+- Caching > Configuration: **Crawler Hints** on. It sends IndexNow pings when content changes.
 
 ## Deploy from your machine
 

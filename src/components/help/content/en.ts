@@ -266,7 +266,7 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        text: "The [benchmarks page](/benchmarks) compares these codecs with Apple’s ImageIO on real photos and screenshots.",
+        text: "The [benchmarks page](/benchmarks#jpeg) compares these codecs with Apple’s ImageIO on real photos and screenshots.",
       },
       { type: "h3", text: "Color and metadata" },
       {

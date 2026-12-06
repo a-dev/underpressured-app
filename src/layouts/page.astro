@@ -7,6 +7,8 @@ import { siteContent } from "../components/site/content";
 import { defaultLang, langs, siteLanguages } from "../shared/config/locale";
 import { localizePath, pagePath, stripLang, toLang } from "../shared/lib/i18n";
 import { markdownPath } from "../shared/lib/markdown-path";
+import { author, entityIds } from "../shared/lib/structured-data";
+import { siteConfig } from "../shared/config/site";
 import styles from "./page.module.css";
 
 interface Props {
@@ -24,6 +26,7 @@ interface Props {
     operatingSystem: string;
     processorRequirements: string;
     installUrl: string;
+    screenshot: string;
   };
   structuredData?: Record<string, unknown>;
 }
@@ -62,18 +65,26 @@ const applicationJsonLd = softwareApplication
       "@graph": [
         {
           "@type": "WebSite",
-          "@id": new URL("/#website", site).href,
-          name: "Underpressured",
+          "@id": entityIds.website,
+          name: siteConfig.name,
           url: site.href,
           inLanguage: siteLanguages[lang].locale,
+          publisher: { "@id": entityIds.author },
         },
+        author,
         {
           "@type": "SoftwareApplication",
-          "@id": new URL("/#app", site).href,
+          "@id": entityIds.app,
           ...softwareApplication,
           url: canonical.href,
           image: absoluteSocialImage.href,
           applicationCategory: "MultimediaApplication",
+          applicationSubCategory: "Image compression",
+          softwareVersion: siteConfig.currentVersion,
+          downloadUrl: [siteConfig.urls.appStore, siteConfig.urls.githubReleases],
+          license: "https://opensource.org/license/mit",
+          author: { "@id": entityIds.author },
+          sameAs: [siteConfig.urls.appStore, siteConfig.urls.githubRepo],
           isAccessibleForFree: true,
           offers: {
             "@type": "Offer",

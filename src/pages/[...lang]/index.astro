@@ -10,11 +10,19 @@ import Outro from "../../components/home/outro.astro";
 import { homeContent } from "../../components/home/content";
 import { langStaticPaths, toLang } from "../../shared/lib/i18n";
 import { siteConfig } from "../../shared/config/site";
+import { siteLanguages } from "../../shared/config/locale";
+import { screenshot } from "../../components/screenshots";
+import { getImage } from "astro:assets";
 
 export const getStaticPaths = langStaticPaths;
 
 const lang = toLang(Astro.currentLocale);
-const { meta } = homeContent(lang);
+const { hero, meta } = homeContent(lang);
+const shot = await getImage({
+  src: screenshot(siteLanguages[lang].locale, hero.shot.name),
+  width: 1320,
+  format: "webp",
+});
 
 ---
 
@@ -29,6 +37,7 @@ const { meta } = homeContent(lang);
     operatingSystem: siteConfig.operatingSystem,
     processorRequirements: siteConfig.processorRequirements,
     installUrl: siteConfig.urls.appStore,
+    screenshot: new URL(shot.src, siteConfig.origin).href,
   }}
 >
   <Hero />

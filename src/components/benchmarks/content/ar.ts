@@ -18,6 +18,8 @@ export const page = {
   method: { id: "method", title: "المنهجية والحدود" },
   resultLabel: "النتيجة",
   unpublished: "لم ننشر بعد سكربتات الاختبار والصور المصدرية والنتائج الكاملة.",
+  related:
+    "تتناول [مقارنة Underpressured بأدوات ضغط الصور الأخرى على Mac](/compare) السعر والصيغ والخصوصية.",
 } as const;
 
 export const intro =

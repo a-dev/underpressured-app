@@ -18,6 +18,8 @@ export const page = {
   method: { id: "method", title: "方法与局限" },
   resultLabel: "结果",
   unpublished: "基准测试脚本、源图像和完整结果尚未公开。",
+  related:
+    "[Underpressured 与其他 Mac 图像压缩工具的对比](/compare)列出了价格、格式和隐私方面的差异。",
 } as const;
 
 export const intro =

@@ -1,0 +1,3 @@
+# Workers static assets apply these rules. Astro hashes every file name in /_astro/, so a changed file gets a new URL.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

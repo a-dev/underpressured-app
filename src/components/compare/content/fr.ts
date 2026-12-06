@@ -12,7 +12,7 @@ export const title = "Quel compresseur d’images choisir sur Mac ?";
 export const meta = {
   title: "Alternatives à ImageOptim sur Mac : le comparatif",
   description:
-    "ImageOptim, Clop, Zipic, iMazing Converter, Squoosh et d’autres, comparés sur le prix, les formats, la confidentialité et la façon de travailler. Avec les cas où Underpressured n’est pas le bon choix.",
+    "ImageOptim, Clop, Zipic, iMazing Converter, Squoosh et d’autres comparés : prix, formats, confidentialité. Et les cas où Underpressured ne convient pas.",
   socialTitle: title,
   socialDescription:
     "Underpressured et dix autres outils d’images pour Mac côte à côte : prix, formats, confidentialité et les cas où préférer une autre app.",

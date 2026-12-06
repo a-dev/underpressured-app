@@ -269,7 +269,7 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        text: "[基准测试页面](/benchmarks)用真实的照片和屏幕截图，把这些编解码器与 Apple 的 ImageIO 做了比较。",
+        text: "[基准测试页面](/benchmarks#jpeg)用真实的照片和屏幕截图，把这些编解码器与 Apple 的 ImageIO 做了比较。",
       },
       { type: "h3", text: "色彩和元数据" },
       {

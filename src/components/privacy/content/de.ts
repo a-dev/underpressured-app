@@ -5,7 +5,7 @@ import type { PrivacySection } from "./types";
 export const meta = {
   title: "Datenschutzerklärung von Underpressured",
   description:
-    "Underpressured erhebt keine personenbezogenen Daten. Bilder bleiben auf deinem Mac. Lies, wie die App mit Dateien, Updates, Absturzberichten und Support-E-Mails umgeht.",
+    "Underpressured erhebt keine personenbezogenen Daten. Bilder bleiben auf deinem Mac. So geht die App mit Dateien, Updates, Absturzberichten und Support um.",
 } as const;
 
 export const page = {

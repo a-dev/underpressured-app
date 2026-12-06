@@ -38,13 +38,17 @@ export class MarkdownDoc {
     readonly page: MarkdownPage,
   ) {}
 
-  /** Rewrites a site href to an absolute URL, pointing pages at their `.md` twins. */
+  /**
+   * Rewrites a site href to an absolute URL, pointing pages at their `.md` twins. Links with a
+   * fragment go to the HTML page, because the twins carry no matching anchors.
+   */
   href(href: string): string {
     if (!href.startsWith("/") && !href.startsWith("#")) return href;
-    const [path = ""] = (href.startsWith("#") ? this.page : href).split("#");
+    const absolute = href.startsWith("#") ? `${this.page}${href}` : href;
+    const [path = "", fragment] = absolute.split("#");
     const target = stripLang(pagePath(path));
-    if (isMarkdownPage(target)) return markdownUrl(target, this.lang);
-    return new URL(localizePath(href, this.lang), siteConfig.origin).href;
+    if (fragment === undefined && isMarkdownPage(target)) return markdownUrl(target, this.lang);
+    return new URL(localizePath(absolute, this.lang), siteConfig.origin).href;
   }
 
   /** Converts the site's rich-text syntax to Markdown with absolute links. */

@@ -1,5 +1,6 @@
 export const layout = {
   skipLink: "Saltar al contenido",
+  lastUpdated: "Última actualización: {date}",
   socialImageAlt:
     "Icono de la app Underpressured con el texto en inglés «Compress, convert, and resize images on Mac. Process a folder of images together.»",
 } as const;

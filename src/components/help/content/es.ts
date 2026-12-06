@@ -2,9 +2,9 @@ import { siteConfig } from "../../../shared/config/site";
 import type { Section } from "./types";
 
 export const meta = {
-  title: "Ayuda de Underpressured: preajustes, formatos y dónde van los archivos",
+  title: "Ayuda de Underpressured: preajustes, formatos y destinos",
   description:
-    "Cómo usar Underpressured en Mac: preajustes, Reemplazar originales y Exportar copias, formatos compatibles, resultados, ajustes, atajos y qué significa cada mensaje.",
+    "Cómo usar Underpressured en Mac: preajustes, Reemplazar originales o Exportar copias, formatos, resultados, ajustes, atajos y qué significa cada mensaje.",
   socialTitle: "Ayuda de Underpressured",
   socialDescription:
     "Aprende cómo Underpressured comprime, convierte y redimensiona imágenes en tu Mac, y qué hacer cuando una imagen se omite o falla.",
@@ -271,7 +271,7 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        text: "La [página de pruebas](/benchmarks) compara estos códecs con ImageIO de Apple en fotos y capturas de pantalla reales.",
+        text: "La [página de pruebas](/benchmarks#jpeg) compara estos códecs con ImageIO de Apple en fotos y capturas de pantalla reales.",
       },
       { type: "h3", text: "Color y metadatos" },
       {

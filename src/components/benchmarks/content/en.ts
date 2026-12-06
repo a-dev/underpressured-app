@@ -18,6 +18,8 @@ export const page = {
   method: { id: "method", title: "Method and limits" },
   resultLabel: "Result",
   unpublished: "The benchmark scripts, source images, and full results are not public yet.",
+  related:
+    "The [comparison with other Mac image compressors](/compare) covers price, formats, and privacy.",
 } as const;
 
 export const intro =
