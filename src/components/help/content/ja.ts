@@ -274,7 +274,7 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        text: "[ベンチマークのページ](/benchmarks)では、実際の写真とスクリーンショットを使って、これらのコーデックをAppleのImageIOと比べています。",
+        text: "[ベンチマークのページ](/benchmarks#jpeg)では、実際の写真とスクリーンショットを使って、これらのコーデックをAppleのImageIOと比べています。",
       },
       { type: "h3", text: "カラーとメタデータ" },
       {

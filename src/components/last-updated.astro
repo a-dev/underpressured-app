@@ -1,0 +1,21 @@
+---
+import { siteLanguages } from "../shared/config/locale";
+import { toLang } from "../shared/lib/i18n";
+import { siteContent } from "./site/content";
+import styles from "./last-updated.module.css";
+
+type Props = { iso: string };
+
+const { iso } = Astro.props;
+const lang = toLang(Astro.currentLocale);
+// The site writes English dates day first, and every language uses Gregorian dates with Latin digits.
+const locale = lang === "en" ? "en-GB" : siteLanguages[lang].locale;
+const date = new Intl.DateTimeFormat(`${locale}-u-ca-gregory-nu-latn`, {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(new Date(iso));
+---
+
+<p class={styles.root}>
+  <time datetime={iso}>{siteContent(lang).layout.lastUpdated.replace("{date}", date)}</time>
+</p>

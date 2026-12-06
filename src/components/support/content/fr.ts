@@ -2,7 +2,7 @@ import { siteConfig } from "../../../shared/config/site";
 
 export const meta = {
   title: "Assistance Underpressured et signalement de bugs",
-  description: `Obtenez de l’aide sur Underpressured. Envoyez un message via le formulaire d’assistance ou écrivez à ${siteConfig.supportEmail} pour signaler un problème ou proposer une amélioration.`,
+  description: `Besoin d’aide avec Underpressured ? Écrivez via le formulaire d’assistance ou à ${siteConfig.supportEmail} pour signaler un problème ou proposer une idée.`,
   socialTitle: "Aide pour Underpressured",
   socialDescription:
     "Contactez l’assistance d’Underpressured via le formulaire ou par e-mail. Décrivez un problème ou proposez une amélioration.",

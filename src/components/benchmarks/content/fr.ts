@@ -4,7 +4,7 @@ import type { Section } from "./types";
 export const meta = {
   title: "Mesures de compression d’images d’Underpressured",
   description:
-    "Comparez la compression et le redimensionnement d’images dans Underpressured. Tailles de fichiers, scores de qualité et temps de traitement, avec le protocole de test et ses limites.",
+    "Tailles de fichier, scores de qualité et temps de traitement d’Underpressured pour compresser et redimensionner des images, protocole et limites compris.",
   socialTitle: "Le traitement d’images d’Underpressured face aux alternatives",
   socialDescription:
     "Comparez les résultats de compression JPEG et PNG, de redimensionnement en lumière linéaire et de traitement par lots, avec le protocole de test et ce que les chiffres montrent.",
@@ -19,6 +19,8 @@ export const page = {
   resultLabel: "Résultat",
   unpublished:
     "Les scripts de mesure, les images sources et les résultats complets ne sont pas encore publics.",
+  related:
+    "Le [comparatif avec les autres compresseurs d’images pour Mac](/compare) passe en revue prix, formats et confidentialité.",
 } as const;
 
 export const intro =

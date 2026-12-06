@@ -1,0 +1,7 @@
+@layer ui {
+  .root {
+    margin-block-end: 1rem;
+    font-size: 1rem;
+    color: var(--color-fg-muted);
+  }
+}

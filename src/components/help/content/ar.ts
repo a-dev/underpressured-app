@@ -2,9 +2,9 @@ import { siteConfig } from "../../../shared/config/site";
 import type { Section } from "./types";
 
 export const meta = {
-  title: "مساعدة Underpressured: الإعدادات المسبقة والصيغ ومكان حفظ الملفات",
+  title: "مساعدة Underpressured: الإعدادات المسبقة والصيغ",
   description:
-    "كيف تستخدم Underpressured على Mac: الإعدادات المسبقة، و«استبدال الملفات الأصلية» و«تصدير نسخ»، والصيغ المدعومة، والنتائج، والإعدادات، والاختصارات، ومعنى كل رسالة.",
+    "كيف تستخدم Underpressured على Mac: الإعدادات المسبقة، و«استبدال الملفات الأصلية» و«تصدير نسخ»، والصيغ المدعومة، والإعدادات، والاختصارات، ومعنى كل رسالة.",
   socialTitle: "مساعدة Underpressured",
   socialDescription:
     "تعرّف كيف يضغط Underpressured الصور ويحوّلها ويغيّر حجمها على جهاز Mac، وماذا تفعل حين يتخطى صورة أو يفشل في معالجتها.",
@@ -269,7 +269,7 @@ export const sections: readonly Section[] = [
       },
       {
         type: "p",
-        text: "تقارن [صفحة اختبارات الأداء](/benchmarks) هذه المرمّزات بمكتبة ImageIO من Apple على صور فوتوغرافية ولقطات شاشة حقيقية.",
+        text: "تقارن [صفحة اختبارات الأداء](/benchmarks#jpeg) هذه المرمّزات بمكتبة ImageIO من Apple على صور فوتوغرافية ولقطات شاشة حقيقية.",
       },
       { type: "h3", text: "الألوان والبيانات الوصفية" },
       {

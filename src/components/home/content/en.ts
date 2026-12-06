@@ -18,7 +18,7 @@ export const meta = {
 } as const;
 
 export const hero = {
-  titleLines: ["Compress", "Them all"],
+  titleLines: ["Compress", "them all"],
   lead: "Underpressured shrinks a whole folder of images on your Mac in one go. It compresses, converts to JPEG or PNG, and resizes, then shows what each file saved.",
   promise: "No account, no uploads, no subscription.",
   appStoreAlt: "Download on the Mac App Store",

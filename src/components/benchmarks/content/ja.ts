@@ -18,6 +18,8 @@ export const page = {
   method: { id: "method", title: "方法と限界" },
   resultLabel: "結果",
   unpublished: "ベンチマークのスクリプト、元画像、全結果はまだ公開していません。",
+  related:
+    "[ほかのMac向け画像圧縮アプリとの比較](/compare)では、価格、対応フォーマット、プライバシーの違いをまとめています。",
 } as const;
 
 export const intro =

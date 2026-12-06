@@ -1,5 +1,6 @@
 export const layout = {
   skipLink: "跳到正文",
+  lastUpdated: "最后更新：{date}",
   socialImageAlt:
     "Underpressured 应用图标，配有英文文字“Compress, convert, and resize images on Mac. Process a folder of images together.”",
 } as const;

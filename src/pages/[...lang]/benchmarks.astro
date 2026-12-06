@@ -7,13 +7,39 @@ import BenchSection from "../../components/benchmarks/bench-section.astro";
 import DataTable from "../../components/data-table.astro";
 import RichText from "../../components/rich-text.astro";
 import { benchmarksContent } from "../../components/benchmarks/content";
-import { langStaticPaths, toLang } from "../../shared/lib/i18n";
+import { siteContent } from "../../components/site/content";
+import { siteLanguages } from "../../shared/config/locale";
+import { siteConfig } from "../../shared/config/site";
+import { pageUpdated } from "../../shared/config/page-dates";
+import { langStaticPaths, localizePath, toLang } from "../../shared/lib/i18n";
+import { author, breadcrumbList, entityIds } from "../../shared/lib/structured-data";
 import styles from "../../components/benchmarks/benchmarks-page.module.css";
 
 export const getStaticPaths = langStaticPaths;
 
 const lang = toLang(Astro.currentLocale);
 const { caveats, intro, meta, page, sections, setup, stats, tools, } = benchmarksContent(lang);
+
+const pageUrl = new URL(localizePath("/benchmarks", lang), siteConfig.origin).href;
+const crumb = siteContent(lang).footer.links.find((link) => link.href === "/benchmarks")?.label ?? page.title;
+const structuredData = {
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": `${pageUrl}#article`,
+      headline: meta.title,
+      description: meta.description,
+      url: pageUrl,
+      inLanguage: siteLanguages[lang].locale,
+      datePublished: pageUpdated["/benchmarks"],
+      dateModified: pageUpdated["/benchmarks"],
+      author,
+      publisher: { "@id": entityIds.author },
+      about: { "@id": entityIds.app },
+    },
+    breadcrumbList(lang, crumb, "/benchmarks"),
+  ],
+};
 
 const navItems = [
   page.overview,
@@ -28,8 +54,9 @@ const navItems = [
   description={meta.description}
   socialTitle={meta.socialTitle}
   socialDescription={meta.socialDescription}
+  structuredData={structuredData}
 >
-  <DocsLayout title={page.title} navLabel={page.navLabel} items={navItems}>
+  <DocsLayout title={page.title} navLabel={page.navLabel} items={navItems} updated={pageUpdated["/benchmarks"]}>
     <DocsSection {...page.overview}>
       <p class={atoms.bodyText}><RichText text={intro} /></p>
       <dl class={styles.stats}>
@@ -65,6 +92,7 @@ const navItems = [
         {caveats.map((caveat) => <li class={atoms.bulletItem}><RichText text={caveat} /></li>)}
       </ul>
       <p class={atoms.bodyText}>{page.unpublished}</p>
+      <p class={atoms.bodyText}><RichText text={page.related} /></p>
     </DocsSection>
   </DocsLayout>
 </Page>

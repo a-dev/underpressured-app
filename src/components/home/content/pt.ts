@@ -10,7 +10,7 @@ export const links = {
 export const meta = {
   title: "Underpressured: compressão de imagens em lote para Mac",
   description:
-    "O Underpressured é um app para Mac gratuito e de código aberto. Comprima, converta e redimensione uma pasta inteira de imagens de uma vez. Sem conta, sem upload, sem assinatura.",
+    "O Underpressured é um app gratuito e de código aberto para Mac que comprime, converte e redimensiona pastas inteiras de imagens. Sem conta e sem upload.",
   socialTitle: "Underpressured: comprime, converte e redimensiona imagens no Mac",
   socialDescription:
     "Comprima, converta e redimensione uma imagem ou uma pasta inteira no seu Mac. O Underpressured é gratuito e de código aberto.",

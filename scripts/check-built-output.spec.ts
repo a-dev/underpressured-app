@@ -16,26 +16,42 @@ async function checkOutput({
   head = '<link rel="canonical" href="https://underpressured.app/">',
   sitemap = ["https://underpressured.app/"],
   extraFiles = {},
+  markdownTwins = true,
+  markdown = {},
 }: {
   body?: string;
   head?: string;
   sitemap?: string | string[];
   extraFiles?: Record<string, string>;
+  /** Writes a `.md` twin and its `<link rel="alternate">` for every indexable HTML page. */
+  markdownTwins?: boolean;
+  /** Overrides generated twins by file name, such as `index.md`. */
+  markdown?: Record<string, string>;
 } = {}) {
   const directory = await mkdtemp(path.join(tmpdir(), "underpressured-output-"));
   directories.push(directory);
   const sitemapUrls = Array.isArray(sitemap) ? sitemap : [sitemap];
   const urlEntries = sitemapUrls.map((loc) => `<url><loc>${loc}</loc></url>`).join("");
-  await Promise.all([
-    writeFile(
-      path.join(directory, "index.html"),
-      `<html><head><title>Home</title><meta name="description" content="Description">${head}</head><body>${body}</body></html>`,
-    ),
-    writeFile(path.join(directory, "sitemap.xml"), `<urlset>${urlEntries}</urlset>`),
-    ...Object.entries(extraFiles).map(([name, content]) =>
-      writeFile(path.join(directory, name), content),
-    ),
-  ]);
+  const files: Record<string, string> = {
+    "index.html": `<html><head><title>Home</title><meta name="description" content="Description">${head}</head><body>${body}</body></html>`,
+    "sitemap.xml": `<urlset>${urlEntries}</urlset>`,
+    ...extraFiles,
+  };
+  if (markdownTwins) {
+    for (const [name, html] of Object.entries(files)) {
+      if (!name.endsWith(".html") || html.includes("noindex")) continue;
+      const twin = name.replace(/\.html$/, ".md");
+      files[name] = html.replace(
+        "</head>",
+        `<link rel="alternate" type="text/markdown" href="/${twin}"></head>`,
+      );
+      files[twin] = "Text\n";
+    }
+  }
+  Object.assign(files, markdown);
+  await Promise.all(
+    Object.entries(files).map(([name, content]) => writeFile(path.join(directory, name), content)),
+  );
   return spawnSync(process.execPath, ["scripts/check-built-output.mjs", directory], {
     cwd: process.cwd(),
     encoding: "utf8",
@@ -113,7 +129,7 @@ describe("built output validator", () => {
       },
     });
     expect(result.status).toBe(1);
-    expect(result.stderr).toContain("llms.txt URL has a trailing slash");
+    expect(result.stderr).toContain("llms.txt: URL has a trailing slash");
   });
 
   it("accepts llms.txt when every URL resolves without a trailing slash", async () => {
@@ -123,7 +139,7 @@ describe("built output validator", () => {
         "compare.html":
           '<html><head><title>Compare</title><meta name="description" content="Compare"><link rel="canonical" href="https://underpressured.app/compare"></head><body><h1>Compare</h1></body></html>',
         "llms.txt":
-          "- [Home](https://underpressured.app/)\n- [Comparison](https://underpressured.app/compare)",
+          "- [Home](https://underpressured.app/index.md)\n- [Comparison](https://underpressured.app/compare)",
       },
     });
     expect(result.status).toBe(0);
@@ -158,5 +174,38 @@ describe("built output validator", () => {
     expect(result.stderr).toContain(
       "internal link has no built page: https://underpressured.app/es",
     );
+  });
+
+  it("rejects an indexable page without a Markdown twin", async () => {
+    const result = await checkOutput({ markdownTwins: false });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("page has no Markdown twin at index.md");
+  });
+
+  it("rejects a Markdown twin whose headings drift from the HTML page", async () => {
+    const result = await checkOutput({
+      body: "<main><h1>Home</h1><h2>Features</h2></main>",
+      markdown: { "index.md": "# Home\n\n## Formats\n" },
+    });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('HTML "Features", Markdown "Formats"');
+  });
+
+  it("accepts a Markdown twin with the same headings as the HTML page", async () => {
+    const result = await checkOutput({
+      body: "<main><h1><span>Compress</span><span>Them all</span></h1><h2>Q &amp; A</h2></main>",
+      markdown: { "index.md": "# Compress Them all\n\n## Q & A\n" },
+    });
+    expect(result.status).toBe(0);
+  });
+
+  it.each([
+    ["relative link", "[Help](/help.md)", "Markdown link is not absolute: /help.md"],
+    ["missing twin", "[Help](https://underpressured.app/help.md)", "URL has no built file"],
+    ["self-link", "[New](https://underpressured.app/index.md)", "Markdown file links to itself"],
+  ])("rejects a Markdown %s", async (_name, link, message) => {
+    const result = await checkOutput({ markdown: { "index.md": `Text ${link}\n` } });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain(message);
   });
 });

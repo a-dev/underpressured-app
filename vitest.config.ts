@@ -7,7 +7,7 @@ export default defineConfig({
   test: {
     name: "unit",
     environment: "node",
-    include: ["*.spec.ts", "src/**/*.spec.ts", "scripts/**/*.spec.ts"],
+    include: ["*.spec.ts", "src/**/*.spec.ts", "scripts/**/*.spec.ts", "worker/**/*.spec.ts"],
     exclude: [...defaultExclude],
   },
 });
