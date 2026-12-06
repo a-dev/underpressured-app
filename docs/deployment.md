@@ -2,6 +2,19 @@
 
 The site is static. Wrangler uploads `dist/` to the `underpressured-app` Worker on Cloudflare. The Worker serves `https://underpressured.app`. `wrangler.jsonc` holds the config.
 
+## Worker and Markdown for agents
+
+`worker/index.ts` runs in front of the static assets. It serves every page in two forms from the same URL:
+
+- Browsers and chat assistants get HTML. The response carries `Link: </help.md>; rel="alternate"; type="text/markdown"`.
+- Clients that prefer `text/markdown` in `Accept`, such as coding agents, get the Markdown twin. `worker/negotiate.ts` compares q-values. Markdown wins a tie only when the client names `text/markdown`. If the client accepts neither type, the Worker returns `406`.
+- `/help.md`, `/de/help.md`, and `/index.md` serve the twins directly, with a `rel="canonical"` link to the HTML page. A missing `.md` returns a Markdown `404` that links to `/llms.txt`.
+- Every page response sets `Vary: Accept`.
+
+`src/pages/[...slug].md.ts` builds the twins from the same content modules as the HTML (`src/components/*/*-markdown.ts`). `src/pages/llms-full.txt.ts` joins the English twins. `bun run verify:built` fails if a page has no twin, if its headings differ from the HTML, or if a Markdown link is relative or broken.
+
+`run_worker_first` sends images and `/_astro/*` straight to the asset server. To test the Worker locally, run `bun run preview:cloudflare`. `wrangler dev` rewrites `https://underpressured.app` to `localhost` in response headers.
+
 ## How a deploy happens
 
 | Event | Validate | Deploy |

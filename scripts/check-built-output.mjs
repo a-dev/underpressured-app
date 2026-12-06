@@ -73,6 +73,45 @@ function htmlFileForUrl(url) {
   return candidates.find((candidate) => htmlFiles.has(candidate));
 }
 
+/** A built non-HTML file, such as `/llms.txt` or `/help.md`, served at exactly this path. */
+function builtFileForUrl(url) {
+  const target = path.resolve(
+    outputDirectory,
+    decodeURIComponent(url.pathname).replace(/^\/+/, ""),
+  );
+  return target.startsWith(`${outputDirectory}${path.sep}`) && allFiles.includes(target)
+    ? target
+    : undefined;
+}
+
+/** `/` → `index.md`, `/de/help` → `de/help.md`, matching `src/shared/lib/markdown-path.ts`. */
+function markdownFileForPage(file) {
+  const urlPath = urlPathForPage(file);
+  return path.join(outputDirectory, urlPath === "/" ? "index.md" : `${urlPath.slice(1)}.md`);
+}
+
+/** Heading texts in document order, tags replaced by spaces and whitespace collapsed. */
+function htmlHeadings(html) {
+  const start = html.indexOf("<main");
+  const main = start === -1 ? "" : html.slice(start, html.indexOf("</main>", start));
+  return [...main.matchAll(/<h[1-6]\b[^>]*>(.*?)<\/h[1-6]>/gis)].map((match) =>
+    decoded(textOf(match[1])).split(/\s/).filter(Boolean).join(" "),
+  );
+}
+
+function textOf(html) {
+  return html
+    .split("<")
+    .map((piece, index) => (index === 0 ? piece : piece.slice(piece.indexOf(">") + 1)))
+    .join(" ");
+}
+
+function markdownHeadings(markdown) {
+  return [...markdown.matchAll(/^#{1,6} (.+)$/gm)].map((match) =>
+    match[1].replace(/\s+/g, " ").trim(),
+  );
+}
+
 let allFiles;
 try {
   allFiles = await filesUnder(outputDirectory);
@@ -213,7 +252,7 @@ for (const { file, value, crossLanguage } of internalLinks) {
   if (url.origin !== siteOrigin) continue;
   const target = htmlFileForUrl(url);
   if (!target) {
-    fail(file, `internal link has no built page: ${href}`);
+    if (!builtFileForUrl(url)) fail(file, `internal link has no built page: ${href}`);
     continue;
   }
   if (!crossLanguage && langOfPage(target) !== langOfPage(file))
@@ -296,10 +335,44 @@ if (sitemapFiles.length === 0) {
   }
 }
 
-const llmsFile = path.join(outputDirectory, "llms.txt");
-if (allFiles.includes(llmsFile)) {
-  const llmsText = await readFile(llmsFile, "utf8");
-  for (const [rawUrl] of llmsText.matchAll(/https:\/\/underpressured\.app[^\s)\]>'"`]*/gi)) {
+for (const file of htmlFiles) {
+  if (noindexPages.has(file)) continue;
+  const markdownFile = markdownFileForPage(file);
+  if (!allFiles.includes(markdownFile)) {
+    fail(file, `page has no Markdown twin at ${path.relative(outputDirectory, markdownFile)}`);
+    continue;
+  }
+  const markdown = await readFile(markdownFile, "utf8");
+  if (!markdown.trim()) fail(markdownFile, "Markdown twin is empty");
+  const markdownHref = `/${path.relative(outputDirectory, markdownFile).split(path.sep).join("/")}`;
+  const alternates = (htmlByFile.get(file).match(/<link\b[^>]*>/gi) ?? [])
+    .map(attributes)
+    .filter((attrs) => attrs.get("type") === "text/markdown");
+  if (alternates.length !== 1 || alternates[0].get("href") !== markdownHref)
+    fail(file, `expected one <link rel="alternate" type="text/markdown" href="${markdownHref}">`);
+  const expected = htmlHeadings(htmlByFile.get(file));
+  const actual = markdownHeadings(markdown);
+  const mismatch = expected.findIndex((heading, index) => heading !== actual[index]);
+  if (mismatch !== -1 || expected.length !== actual.length) {
+    const index = mismatch === -1 ? Math.min(expected.length, actual.length) : mismatch;
+    fail(
+      markdownFile,
+      `headings drift from the HTML page at #${index + 1}: HTML "${expected[index] ?? "(none)"}", Markdown "${actual[index] ?? "(none)"}"`,
+    );
+  }
+}
+
+const agentFiles = allFiles.filter(
+  (file) =>
+    file.endsWith(".md") ||
+    ["llms.txt", "llms-full.txt"].includes(path.relative(outputDirectory, file)),
+);
+for (const file of agentFiles) {
+  const text = await readFile(file, "utf8");
+  for (const [, href] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
+    if (!/^(?:https:\/\/|mailto:)/.test(href)) fail(file, `Markdown link is not absolute: ${href}`);
+  }
+  for (const [rawUrl] of text.matchAll(/https:\/\/underpressured\.app[^\s)\]>'"`]*/gi)) {
     let end = rawUrl.length;
     while (end > 0 && ".,:;!?".includes(rawUrl[end - 1])) end -= 1;
     const cleaned = rawUrl.slice(0, end);
@@ -307,16 +380,22 @@ if (allFiles.includes(llmsFile)) {
     try {
       url = new URL(cleaned);
     } catch {
-      fail(llmsFile, `invalid URL "${cleaned}"`);
+      fail(file, `invalid URL "${cleaned}"`);
+      continue;
+    }
+    if (url.pathname !== "/" && url.pathname.endsWith("/"))
+      fail(file, `URL has a trailing slash: ${url.href}`);
+    if (/\.(?:md|txt)$/.test(url.pathname)) {
+      if (!builtFileForUrl(url)) fail(file, `URL has no built file: ${url.href}`);
       continue;
     }
     const target = htmlFileForUrl(url);
-    if (!target) fail(llmsFile, `llms.txt URL has no built page: ${url.href}`);
-    else if (noindexPages.has(target))
-      fail(llmsFile, `noindex page is included in llms.txt: ${url.href}`);
-    if (url.pathname !== "/" && url.pathname.endsWith("/"))
-      fail(llmsFile, `llms.txt URL has a trailing slash: ${url.href}`);
-    if (target) validateFragment(llmsFile, target, url, url.href);
+    if (target) {
+      if (noindexPages.has(target)) fail(file, `URL points to a noindex page: ${url.href}`);
+      validateFragment(file, target, url, url.href);
+    } else if (!builtFileForUrl(url)) {
+      fail(file, `URL has no built page: ${url.href}`);
+    }
   }
 }
 
@@ -329,5 +408,5 @@ if (errors.length) {
 }
 
 console.log(
-  `Built output check passed: ${htmlFiles.size} pages, ${sitemapFiles.length} sitemap file(s), local references and fragments resolved.`,
+  `Built output check passed: ${htmlFiles.size} pages, ${sitemapFiles.length} sitemap file(s), ${agentFiles.length} Markdown and llms files, local references and fragments resolved.`,
 );

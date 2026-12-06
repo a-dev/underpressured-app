@@ -6,6 +6,7 @@ import Footer from "../components/footer.astro";
 import { siteContent } from "../components/site/content";
 import { defaultLang, langs, siteLanguages } from "../shared/config/locale";
 import { localizePath, pagePath, stripLang, toLang } from "../shared/lib/i18n";
+import { markdownPath } from "../shared/lib/markdown-path";
 import styles from "./page.module.css";
 
 interface Props {
@@ -106,6 +107,7 @@ const pageJsonLd = structuredData
     {pageJsonLd && <script type="application/ld+json" set:html={pageJsonLd} />}
     <meta name="description" content={description} />
     {indexable && <link rel="canonical" href={canonical} />}
+    {indexable && <link rel="alternate" type="text/markdown" href={markdownPath(normalizedPath)} />}
     {
       indexable &&
         alternates.map((alternate) => (

@@ -2,16 +2,22 @@
 
 > Underpressured is a free, open-source (MIT) Mac app that compresses, converts, and resizes images in batches. It needs a Mac with Apple silicon and macOS 27 or later. It reads HEIC, WebP, AVIF, TIFF, JPEG XL, JPEG, and PNG and writes JPEG or PNG. Settings are saved as presets. All processing happens on the Mac, with no account and no analytics.
 
+Every page is available as Markdown: add `.md` to its URL, or request it with `Accept: text/markdown`. Pages also exist in Spanish, Portuguese, German, French, Arabic, Japanese, and Simplified Chinese under `/es`, `/pt`, `/de`, `/fr`, `/ar`, `/ja`, and `/zh`, for example https://underpressured.app/de/help.md.
+
 ## Pages
 
-- [Overview](https://underpressured.app/): features, encoders, and common questions.
-- [Comparison](https://underpressured.app/compare): Underpressured compared with ImageOptim, iMazing Converter, Clop, Zipic, Compresto, JPEGmini, TinyPNG, Squoosh, XnConvert, and Finder's Convert Image, including when another app is a better choice.
-- [Benchmarks](https://underpressured.app/benchmarks): file sizes, quality scores, processing times, test setup, and limits.
-- [Help](https://underpressured.app/help): how to use the app, including presets, destinations, formats, results, settings, keyboard shortcuts, and what each error message means.
-- [Support](https://underpressured.app/support): contact form, email support, and what to include in a bug report.
-- [Privacy Policy](https://underpressured.app/privacy): how the app handles files, updates, crash reports, and support messages.
+- [Overview](https://underpressured.app/index.md): features, encoders, and common questions.
+- [Comparison](https://underpressured.app/compare.md): Underpressured compared with ImageOptim, iMazing Converter, Clop, Zipic, Compresto, JPEGmini, TinyPNG, Squoosh, XnConvert, and Finder's Convert Image, including when another app is a better choice.
+- [Benchmarks](https://underpressured.app/benchmarks.md): file sizes, quality scores, processing times, test setup, and limits.
+- [Help](https://underpressured.app/help.md): how to use the app, including presets, destinations, formats, results, settings, keyboard shortcuts, and what each error message means.
+- [Support](https://underpressured.app/support.md): email support and what to include in a bug report.
+- [Privacy Policy](https://underpressured.app/privacy.md): how the app handles files, updates, crash reports, and support messages.
 
 ## Download
 
 - [Mac App Store](https://apps.apple.com/app/underpressured/id6828201625)
 - [GitHub releases](https://github.com/a-dev/underpressured/releases/latest)
+
+## Optional
+
+- [Full site text](https://underpressured.app/llms-full.txt): all English pages above in one Markdown file.
