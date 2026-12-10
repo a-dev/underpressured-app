@@ -32,7 +32,7 @@ const { bands } = homeContent(toLang(Astro.currentLocale));
               class={styles.extra}
               name={band.extraShot.name}
               alt={band.extraShot.alt}
-              sizes="(min-width: 56rem) 22rem, 66vw"
+              sizes={shotSizes}
             />
           )}
         </div>

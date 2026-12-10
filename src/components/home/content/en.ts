@@ -137,12 +137,12 @@ export const bands = [
       "Get a notification or a Dock bounce when a long batch ends in the background.",
     ],
     shot: {
-      name: "07-missing-output",
-      alt: "Results for a trip photos folder: each row shows a preview, the size before and after, and the percentage saved.",
-    },
-    extraShot: {
       name: "08-filter-failed",
       alt: "The list filtered to failed files: damaged.jpg, with the reason it failed.",
+    },
+    extraShot: {
+      name: "07-missing-output",
+      alt: "Results for a trip photos folder: each row shows a preview, the size before and after, and the percentage saved.",
     },
   },
 ] as const;

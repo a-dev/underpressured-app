@@ -139,12 +139,12 @@ export const bands = [
       "時間のかかる一括処理がバックグラウンドで終わると、通知かDockアイコンの弾みで知らせます。",
     ],
     shot: {
-      name: "07-missing-output",
-      alt: "旅行写真のフォルダの結果。各行にプレビュー、処理前と処理後のサイズ、削減率が表示されている。",
-    },
-    extraShot: {
       name: "08-filter-failed",
       alt: "失敗したファイルで絞り込んだリスト。damaged.jpgと、失敗した理由が表示されている。",
+    },
+    extraShot: {
+      name: "07-missing-output",
+      alt: "旅行写真のフォルダの結果。各行にプレビュー、処理前と処理後のサイズ、削減率が表示されている。",
     },
   },
 ] as const;

@@ -59,8 +59,6 @@
   .extra {
     position: relative;
     rotate: 2deg;
-
-    inline-size: 55%;
     margin-block-start: -22%;
     margin-inline-end: -1.5rem;
   }

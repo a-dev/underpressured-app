@@ -136,12 +136,12 @@ export const bands = [
       "Recibe una notificación o un rebote en el Dock cuando un lote largo termina en segundo plano.",
     ],
     shot: {
-      name: "07-missing-output",
-      alt: "Resultados de una carpeta de fotos de viaje: cada fila muestra una vista previa, el tamaño antes y después y el porcentaje ahorrado.",
-    },
-    extraShot: {
       name: "08-filter-failed",
       alt: "La lista filtrada por archivos fallidos: damaged.jpg, con el motivo del fallo.",
+    },
+    extraShot: {
+      name: "07-missing-output",
+      alt: "Resultados de una carpeta de fotos de viaje: cada fila muestra una vista previa, el tamaño antes y después y el porcentaje ahorrado.",
     },
   },
 ] as const;

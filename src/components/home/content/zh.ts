@@ -139,12 +139,12 @@ export const bands = [
       "耗时较长的批量处理在后台完成时，会发送通知或弹跳 Dock 图标。",
     ],
     shot: {
-      name: "07-missing-output",
-      alt: "旅行照片文件夹的处理结果：每行显示预览、处理前后的大小和节省的百分比。",
-    },
-    extraShot: {
       name: "08-filter-failed",
       alt: "筛选出失败文件的列表：damaged.jpg 及其失败原因。",
+    },
+    extraShot: {
+      name: "07-missing-output",
+      alt: "旅行照片文件夹的处理结果：每行显示预览、处理前后的大小和节省的百分比。",
     },
   },
 ] as const;

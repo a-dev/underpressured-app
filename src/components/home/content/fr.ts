@@ -142,12 +142,12 @@ export const bands = [
       "Recevez une notification, ou faites rebondir l’icône du Dock, quand un long lot se termine en arrière-plan.",
     ],
     shot: {
-      name: "07-missing-output",
-      alt: "Les résultats d’un dossier de photos de voyage : chaque ligne montre un aperçu, la taille avant/après et le pourcentage gagné.",
-    },
-    extraShot: {
       name: "08-filter-failed",
       alt: "La liste filtrée sur les fichiers en échec : damaged.jpg, avec la raison de l’échec.",
+    },
+    extraShot: {
+      name: "07-missing-output",
+      alt: "Les résultats d’un dossier de photos de voyage : chaque ligne montre un aperçu, la taille avant/après et le pourcentage gagné.",
     },
   },
 ] as const;

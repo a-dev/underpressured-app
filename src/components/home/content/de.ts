@@ -139,12 +139,12 @@ export const bands = [
       "Lass dich per Mitteilung oder hüpfendem Dock-Symbol benachrichtigen, wenn ein längerer Durchlauf im Hintergrund fertig ist.",
     ],
     shot: {
-      name: "07-missing-output",
-      alt: "Ergebnisse für einen Ordner mit Urlaubsfotos: Jede Zeile zeigt eine Vorschau, die Größe vorher und nachher und die Einsparung in Prozent.",
-    },
-    extraShot: {
       name: "08-filter-failed",
       alt: "Die Liste, gefiltert nach fehlgeschlagenen Dateien: damaged.jpg mit dem Grund für den Fehler.",
+    },
+    extraShot: {
+      name: "07-missing-output",
+      alt: "Ergebnisse für einen Ordner mit Urlaubsfotos: Jede Zeile zeigt eine Vorschau, die Größe vorher und nachher und die Einsparung in Prozent.",
     },
   },
 ] as const;
